@@ -1,8 +1,8 @@
 item,value,source
-Simon 1P disturbance amplitude / CFD C1-1 mean M_oop per blade (D7),0.05638037962788949,Simon SIL (via brief) / CFD
-Simon fluctuation RMS / CFD C1-1 mean M_oop,0.04064085698177034,Simon SIL (via brief) / CFD
+The controls lead 1P disturbance amplitude / CFD C1-1 mean M_oop per blade (D7),0.05638037962788949,controls SIL (via brief) / CFD
+The controls lead fluctuation RMS / CFD C1-1 mean M_oop,0.04064085698177034,controls SIL (via brief) / CFD
 "rig 1P M_oop amplitude, C5-b-hi 1.5 m (N.m)",0.020423923629721428,BEM in CFD inflow
-Simon 1P disturbance / rig 1P amplitude,5.8754626278259705,ratio
+The controls lead 1P disturbance / rig 1P amplitude,5.8754626278259705,ratio
 "rig flap authority, +-10 deg collective 1P (N.m)",0.18934687679697737,model anchored to CFD
 "rig flap authority, +-10 deg cyclic 1P (N.m)",0.12264133381274386,model anchored to CFD
 rig 1P amplitude / cyclic flap authority at +-10 deg,0.1665337696090773,ratio

@@ -6,12 +6,12 @@ R5.1 torsion
   Strip-theory check (XFOIL + BEM): Delta M_pitch = sum q c^2 [dCm_c/4 + dCl (x_p - 0.25)] dr over the flap span, using the
        XFOIL flapped results at alpha 4 deg (inputs\flap_results.csv, Re 70k) and the BEM section q at D7. That file is
        Ncrit 5: XFOIL 6.99 reproduces it within 0.007 in Cl and 0.0002 in Cd at Ncrit 5, not at Ncrit 9 (review R4.2, 8 Dec).
-  Elastic twist: Delta theta = Delta T L / GJ. Carl's section properties are NOT in the project ("FEM Simulations.pdf" is the
+  Elastic twist: Delta theta = Delta T L / GJ. The structures lead's section properties are NOT in the project ("FEM Simulations.pdf" is the
        plan: "6 mm carbon-fiber tube spar", material data "to be replaced"). The GJ used here is ASSUMED: tube only,
        OD 6 mm, ID 4 mm, G = 4.5 GPa (low, unidirectional-pultruded) and 15 GPa (high, +-45 wrapped); the shell would add
        stiffness, so these twists are upper bounds. L = 0.386 m (root 0.130 m to the flap centre 0.516 m) and 0.57 m
        (whole blade, conservative).
-  Pitch actuator torque: Tyler's BOM is not in the project; Mechanical_review_notes.txt names the servos (D131MW, D145SW)
+  Pitch actuator torque: the electronics lead's BOM is not in the project; Mechanical_review_notes.txt names the servos (D131MW, D145SW)
        without torque ratings -> needed input.
   Propeller (centrifugal) moment: no blade inertia tensor in the project (Mass_properties_by_component.csv is referenced
        but not present). ASSUMED order-of-magnitude: 70 g blade (FEM plan), chordwise radius of gyration 0.25 c with
@@ -165,7 +165,7 @@ def main():
             for _, t in TO.iterrows():
                 tw_rows.append(dict(run=t.run, flap_deg=t.flap_deg, G_Pa=G, J_m4=J, GJ_Nm2=G * J, L_m=L, dT_Nm=t.dT_CFD_Nm,
                                     twist_deg=math.degrees(abs(t.dT_CFD_Nm) * L / (G * J)),
-                                    source="CFD dT; GJ ASSUMED (tube only, OD 6 / ID 4 mm; Carl's properties missing)"))
+                                    source="CFD dT; GJ ASSUMED (tube only, OD 6 / ID 4 mm; the structures lead's properties missing)"))
     Om = TSR * V / R
     for Gm in (0.5, 0.9):
         pass

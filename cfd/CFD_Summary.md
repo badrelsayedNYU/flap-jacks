@@ -25,9 +25,9 @@ All inflow is uniform and axial. The course-track blade has its hinge cove and f
 ## Case 1 — steady rotor (`Case1_steady_rotor\Case1_report.md`)
 1. At D7 (5 m/s, 530.5 rpm, TSR 7) the CFD rotor gives **Cp 0.249 and Ct 0.901 (CFD)**, against BEM 0.390 / 0.826. Ct is +9 %; Cp is −36 %, so it fails Cp ≥ 0.30. Ct is 6.5 % above the NREL band (0.692–0.846).
 2. The Cp shortfall is outboard pressure drag. Transition SST (C1-1) predicts a laminar separation bubble that the fully turbulent run (C1-6) does not have (reversed suction-side shear on 35 % vs 16 % of the area, CFD; review R1). The integrated Cp still differs by only +3 %, so the bubble is **not** what causes the shortfall; its source is open (the suction side has 35–55 chordwise cells against Ansys's 100–150, review R2.3; the XFOIL and panel checks are pending). Mesh refinement (M3) does not close it. The CFD/BEM Cp ratio falls with TSR (0.73 / 0.64 / 0.44 at TSR 5 / 7 / 9, C1-7 / C1-1 / C1-8), as excess drag would cause. **Use CFD for differences between runs, with BEM alongside.**
-3. **Steady flap gain 0.0354 N·m/deg (CFD) — 3.1× the SIL model's 0.0115 (assumed). FLAG for Simon.** The − side is steeper; the two sides differ by 11 % of the mean.
+3. **Steady flap gain 0.0354 N·m/deg (CFD) — 3.1× the SIL model's 0.0115 (assumed). FLAG for the controls lead.** The − side is steeper; the two sides differ by 11 % of the mean.
 4. With the flap at ±10°, power changes by −9 % / −23 % (limit ≤ 5 %) and peak aerodynamic torsion by ±38 % (limit ≤ 10 %) (CFD). Both fail; the power loss is likely overstated by the separation.
-5. Pitch +1.5°: ΔCt −11.0 % (CFD) against −8.6 % (BEM); ΔCp −4.3 % (CFD) against +1.6 % (BEM). Carl's surface export integrates back to within 0.00 %.
+5. Pitch +1.5°: ΔCt −11.0 % (CFD) against −8.6 % (BEM); ΔCp −4.3 % (CFD) against +1.6 % (BEM). The structures lead's surface export integrates back to within 0.00 %.
 
 ## Case 2 — moving flap (`Case2_moving_flap\Case2_report.md`)
 1. Flap step 0 → +10° in 3.1 ms (C2-1, CFD): the root out-of-plane moment rises with the flap. **t63 = 1.9 ms, t90 = 2.8 ms.** It peaks at **0.419 N·m** at 34 ms, then relaxes over about one revolution to 0.337 N·m (dynamic inflow; still drifting at the end).
@@ -40,7 +40,7 @@ All inflow is uniform and axial. The course-track blade has its hinge cove and f
 | Case | Passed | Failed / flagged |
 |---|---|---|
 | 5 | Mesh, mass balance, calibration run (see report) | Target speed not reached with any fan option (rig limit, not a CFD failure) |
-| 1 | Torque positive; y+ mean ≈ 2; Ct within 25 % (+9 %) of BEM; Carl's export integrates to 0.00 % | Cp −36 % vs BEM (waived, GATE 4); torque band 1.8–4.8 % (not flat to 0.5 %); flap gain FLAG; power/torsion spec FAIL |
+| 1 | Torque positive; y+ mean ≈ 2; Ct within 25 % (+9 %) of BEM; the structures lead's export integrates to 0.00 % | Cp −36 % vs BEM (waived, GATE 4); torque band 1.8–4.8 % (not flat to 0.5 %); flap gain FLAG; power/torsion spec FAIL |
 | 2 | Smoke test (δ within 0.01°, axis within 0.01°); δ0 hold within 1.4 % of C1-1; 1st vs 2nd-order time within 2 % (except τᵢ) | Residual drop per step < 2 orders; inflow tail not settled after 1.5 rev; C2-2 diverged (k) at step 532 of 540, fitted on the 2 clean cycles before it |
 
 ## Deviations (details in RUN_LOG and each report, section 8)
@@ -54,13 +54,13 @@ All inflow is uniform and axial. The course-track blade has its hinge cove and f
 - Optional runs (GATE 0 "unless time is left") C1-6/7/8 and C2-2 were run on 6–7 Dec. C2-2 diverged at step 532 of 540, so its fit uses 2 cycles instead of 3 after a 2-rev discard.
 
 ## Hand-offs
-- **Carl (Case 3 FEM):** `Case1_pressure_for_Case3\` — blade surface pressure and shear for C1-1, C1-2 and C1-5, plus a README (frame, units, integration check).
-- **Simon (controls):** `Case2_flap_TF\` — the transfer function (requested form and recommended lead-lag), the time series and a README, plus the C2-2 1P sinusoid fit (`C2_sine_fit_C2-2.csv`, `C2_timeseries_C2-2.csv`). Also the Case 1 steady gain flag.
-- **Jon / Tyler (servo, hinge):** hinge moment peak 0.96 N·mm and RMS 0.85 N·mm (CFD, aerodynamic only), in `Case2_moving_flap\data\C2_hinge_summary.csv`; Case 1 hinge moments in `Case1_steady_rotor\data\C1_hinge_torsion.csv`.
+- **Structures (Case 3 FEM):** `Case1_pressure_for_Case3\` — blade surface pressure and shear for C1-1, C1-2 and C1-5, plus a README (frame, units, integration check).
+- **Controls:** `Case2_flap_TF\` — the transfer function (requested form and recommended lead-lag), the time series and a README, plus the C2-2 1P sinusoid fit (`C2_sine_fit_C2-2.csv`, `C2_timeseries_C2-2.csv`). Also the Case 1 steady gain flag.
+- **CAD and electronics (servo, hinge):** hinge moment peak 0.96 N·mm and RMS 0.85 N·mm (CFD, aerodynamic only), in `Case2_moving_flap\data\C2_hinge_summary.csv`; Case 1 hinge moments in `Case1_steady_rotor\data\C1_hinge_torsion.csv`.
 - **Rig team:** `Case5_inflow\` and the Case 5 fan-sizing numbers.
 
 ## Critical results
-`Critical_results_table.csv` / `.png`. Slide figures are in `Presentation_figures\`, numbered in slide order. The workload slide is for Bebo to provide.
+`Critical_results_table.csv` / `.png`. Slide figures are in `Presentation_figures\`, numbered in slide order. The workload slide is for Badr to provide.
 
 ## Large files kept locally (not uploaded)
 - `C:\FlapJacks_CFD\data\case1\mesh\M1_d0.msh.h5` (19 MB)
@@ -117,4 +117,4 @@ Original CFD numbers are unchanged; details in `results\review\REVIEW_RESPONSE.m
 
 ## Revisions (8 Dec review follow-up)
 - Rotor targets: XFOIL 6.99 drag and the panel-app Cp check added (R2.1-R2.2); the CFD drag excess is called mostly numerical.
-- Critical results table: the absolute torsion row now uses the CFD basis Bebo approved on 8 Dec (proposed |ΔT| ≤ 6 mN·m or twist ≤ 0.25°); status AT LIMIT, twist needs Carl's GJ.
+- Critical results table: the absolute torsion row now uses the CFD basis Badr approved on 8 Dec (proposed |ΔT| ≤ 6 mN·m or twist ≤ 0.25°); status AT LIMIT, twist needs the structures lead's GJ.

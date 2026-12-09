@@ -114,7 +114,7 @@ def main():
                    yplus_mean=float(df["y-plus"].mean()) if "y-plus" in df else np.nan)
         integ = pd.concat([integ[integ.get("run", pd.Series(dtype=str)) != run] if len(integ) else integ, pd.DataFrame([row])])
         print(json.dumps(row, indent=1, default=float))
-        # Carl export: mm, Pa, mm2, unit normals (outward from the blade)
+        # the structures lead export: mm, Pa, mm2, unit normals (outward from the blade)
         nrm = A / Am[:, None]
         tau = -Fv / Am[:, None]   # stress on the wall from the fluid = F_v / |A|
         tau = Fv / Am[:, None]
@@ -130,7 +130,7 @@ def main():
         chk = dict(run=run, thrust_blade_export_N=Tc, thrust_blade_cfd_N=T_blade, d_thrust_pct=100 * (Tc / T_blade - 1),
                    Moop_export_Nm=Mc, Moop_cfd_Nm=M_oop, d_Moop_pct=100 * (Mc / M_oop - 1))
         json.dump(chk, open(os.path.join(CARL, "integration_check_%s.json" % run), "w"), indent=1, default=float)
-        print("Carl export check:", chk)
+        print("the structures lead export check:", chk)
     integ.to_csv(integ_f, index=False)
 
 

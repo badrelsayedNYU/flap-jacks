@@ -1,10 +1,10 @@
-r"""Review deliverable (7 Dec 2026 brief, section 4): results\review\for_Simon\ tables.
+r"""Review deliverable (7 Dec 2026 brief, section 4): results\review\for_controls\ tables.
 
-1. A8 check: reproduce Simon's three plants at 8.842 Hz from his README parameters (as quoted in the brief, appendix A8;
+1. A8 check: reproduce the controls lead's three plants at 8.842 Hz from his README parameters (as quoted in the brief, appendix A8;
    his package itself is not in the project) - FOPDT, step lead-lag and 1P-matched lead-lag. Must agree within 1 %.
 2. plant_sets.csv: one row per plant and band (low / nominal / high), lead-lag form
        G(s) = K_ss (1 + (1 + b) tau_i s) / ((1 + tau_i s)(1 + tau_f s))   [N.m/deg]
-   - "CFD D7 collective" = Simon's current 1P-matched plant (A8). Band: K_ss x 0.944 / 1.056, the Case 1 + and - side
+   - "CFD D7 collective" = the controls lead's current 1P-matched plant (A8). Band: K_ss x 0.944 / 1.056, the Case 1 + and - side
      slopes (0.0334 / 0.0374 vs mean 0.0354, CFD).
    - model plants (review_R4_plant fits, R4_leadlag_fits.csv): nominal = model x CFD anchor (C2-2 1P gain / model
      collective 1P gain at D7 = 1.44); low = model as is (its absolute gain is 31 % below CFD); high = nominal x 1.056.
@@ -20,7 +20,7 @@ import pandas as pd
 
 ROOT = r"C:\FlapJacks_CFD"
 REV = ROOT + r"\results\review"
-OUT = REV + r"\for_Simon"
+OUT = REV + r"\for_controls"
 F1 = 8.842
 
 
@@ -38,7 +38,7 @@ def main():
            ("1P-matched lead-lag", leadlag(F1, 0.029515, 0.557446, 0.981553e-3, 0.147353), 0.04570, -0.64)]
     A8 = pd.DataFrame([dict(plant=n, mag_calc=abs(g), phase_calc_deg=np.degrees(np.angle(g)), mag_Simon=m, phase_Simon_deg=p,
                             mag_diff_pct=100 * (abs(g) / m - 1), phase_diff_deg=np.degrees(np.angle(g)) - p,
-                            source="hand calc from Simon's README parameters (brief A8)") for n, g, m, p in chk])
+                            source="hand calc from the controls lead's README parameters (brief A8)") for n, g, m, p in chk])
     A8.to_csv(os.path.join(REV, "R4_plant", "data", "R4_A8_check.csv"), index=False)
     print(A8.round(5).to_string())
 
@@ -53,8 +53,8 @@ def main():
                          G1P_mag_Nm_deg=abs(g), G1P_phase_deg=np.degrees(np.angle(g)),
                          HF_gain_Nm_deg=K * (1 + b), source=src))
     for band, k in (("low", lo_c), ("nominal", 1.0), ("high", hi_c)):
-        add("CFD D7 collective (Simon's current 1P-matched)", band, 0.029515 * k, 0.557446, 0.981553e-3, 0.147353, F1,
-            "CFD (C2-1 step, 1P-matched to C2-2 by Simon); band from Case 1 +/- slopes (CFD)")
+        add("CFD D7 collective (The controls lead's current 1P-matched)", band, 0.029515 * k, 0.557446, 0.981553e-3, 0.147353, F1,
+            "CFD (C2-1 step, 1P-matched to C2-2 by the controls lead); band from Case 1 +/- slopes (CFD)")
     MS = pd.read_csv(REV + r"\R4_plant\data\R4_model_summary.csv")
     exact = {("D7", "collective"): (MS.iloc[0].col_1P_Nm_deg, MS.iloc[0].col_1P_phase_deg),
              ("D7", "cyclic"): (MS.iloc[0].cyc_1P_Nm_deg, MS.iloc[0].cyc_1P_phase_deg),

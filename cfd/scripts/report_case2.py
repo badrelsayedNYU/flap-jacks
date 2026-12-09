@@ -72,7 +72,7 @@ def main():
 5. **Caveats:** coarse mesh, Ansys Student licence; dynamic-mesh flap instead of overset (sealed gaps); residuals drop only ≈ 0.5–1 order per time step; 1.5 rev after the step is not enough to settle the inflow.
 
 ## 2. Why this simulation
-The controller (Simon) needs to know how fast, and by how much, the root bending moment follows a flap command. Steady CFD (Case 1) and BEM give only the end value. Case 2 moves the flap in a time-accurate rotating-rotor simulation and measures the step response, including:
+The controller (the controls lead) needs to know how fast, and by how much, the root bending moment follows a flap command. Steady CFD (Case 1) and BEM give only the end value. Case 2 moves the flap in a time-accurate rotating-rotor simulation and measures the step response, including:
 - the build-up of the shed wake;
 - the slower rotor induction;
 - the aerodynamic hinge moment the D131MW servo has to hold.
@@ -146,11 +146,11 @@ Each run: 30 steps at δ 0, a ramp over 5 steps, then a hold at +10°. dt = {1e3
 | Settled at +10° | {1e3 * h['settled_mean_Nm']:.2f} N·mm |
 | At 0° (hold) | {1e3 * h['hold_mean_Nm']:.2f} N·mm |
 
-For Jon and Tyler: divide by the D131 effective arm (minimum 8.97 mm, `D131_angles.csv`) to get the pushrod force. That is about {abs(h['peak_Nm']) / 0.00897:.2f} N at the peak.
+For the CAD lead and the electronics lead: divide by the D131 effective arm (minimum 8.97 mm, `D131_angles.csv`) to get the pushrod force. That is about {abs(h['peak_Nm']) / 0.00897:.2f} N at the peak.
 
 **4. C2-2 (±10° at 1P)** was not run (dropped at GATE 0). No Theodorsen comparison was made.
 
-**5. For Simon** (`..\\Case2_flap_TF\\`):
+**5. For the controls lead** (`..\\Case2_flap_TF\\`):
 - Use the lead-lag model per blade: K_ss = {m['model2_Kss_Nm_per_deg']:.4f} N·m/deg steady, {m['model2_initial_gain_Nm_per_deg']:.4f} N·m/deg initial (high frequency, ≥ 1P), τ_f = {m['model2_tau_fast_ms']:.1f} ms, τᵢ = {m['model2_tau_inflow_ms']:.0f} ms. The single-lag form gives τ ≈ 0 and τd ≈ 0 at this time step and misses the {m['overshoot_pct']:.0f} % overshoot.
 - The CFD gain is {m['model2_Kss_Nm_per_deg'] / 0.0115:.1f}× (steady) to {m['model2_initial_gain_Nm_per_deg'] / 0.0115:.1f}× (1P) the SIL value of 0.0115 N·m/deg. Retune the SIL plant before trusting its loop gains.
 - ±10° is in the nonlinear range: Case 1 gives an 11 % asymmetry between the + and − sides (difference over the mean), and XFOIL shows the gain flattening below −5°.
@@ -205,7 +205,7 @@ Smoke test (CFD mesh motion, Kabsch fit):
 - `screenshots\\`: {', '.join(shots)}. `C2_pressure_section.png` compares the mid-flap section pressure for C1-1 (δ 0, the pre-ramp state), C2-1 at the end of the run, and C1-2 (steady +10°). `C2_flap_cp_instants.png` shows flap-surface Cp before the ramp, at the end of the ramp and at the end of the run.
 """
     open(os.path.join(OUT, "Case2_report.md"), "w", encoding="utf-8").write(rep)
-    readme = f"""# Flap → root-moment transfer function (Case 2, C2-1) — for Simon
+    readme = f"""# Flap → root-moment transfer function (Case 2, C2-1) — for the controls lead
 
 Source: **CFD**, ANSYS Fluent (Student licence), coarse mesh ({S['cells']:,} cells). URANS with Transition SST. 120° sector, rotating frame, flap moved by a dynamic mesh. D7: V = 5 m/s, 530.5 rpm, TSR 7, uniform axial inflow, no tilt or shear. Time step {1e3 * S['dt']:.3f} ms (2° of rotation); {nrev_after:.2f} rev after the step.
 
@@ -235,7 +235,7 @@ Source: **CFD**, ANSYS Fluent (Student licence), coarse mesh ({S['cells']:,} cel
 - `transfer_function.csv`: the parameters and conditions.
 - `C2_timeseries_{a.run}.csv`: every time step, with columns `t_s, rev, azimuth_deg, delta_deg, torque_Nm` (rotor), `thrust_N` (rotor), `M_oop_Nm, M_ip_Nm` (one blade) and `hinge_moment_Nm` (flap).
 
-**Hinge moment** (for Jon and Tyler, aerodynamic only): peak {1e3 * h['peak_Nm']:.2f} N·mm, RMS {1e3 * h['rms_Nm']:.2f} N·mm.
+**Hinge moment** (for the CAD lead and the electronics lead, aerodynamic only): peak {1e3 * h['peak_Nm']:.2f} N·mm, RMS {1e3 * h['rms_Nm']:.2f} N·mm.
 """
     open(os.path.join(TF, "README.md"), "w", encoding="utf-8").write(readme)
     print("wrote Case2_report.md and Case2_flap_TF\\README.md")

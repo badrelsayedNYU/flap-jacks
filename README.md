@@ -4,7 +4,7 @@ ANSYS Fluent CFD, XFOIL and blade-element momentum (BEM) analysis of a 1:100-sca
 
 *Badr Elsayed. ANSYS Fluent 2026 R1 (scripted with PyFluent) · XFOIL 6.99 · Python / NumPy / Matplotlib.*
 
-This is my part of **Flap Jacks**, a five-person NYU Tandon senior design team (mentor Prof. Iskender Sahin). I was the aerodynamics lead, and this repo contains my aerodynamic analysis. Team: Badr Elsayed (aerodynamics), Simon Song (controls), Carl Lin (structures), Zezhong An (CAD and fabrication), Tyler Morris (electronics and budget).
+This is my part of **Flap Jacks**, a five-person NYU Tandon senior design team (mentor Prof. Iskender Sahin). I was the aerodynamics lead, and this repo contains my aerodynamic analysis. The other four members led controls, structures, CAD and fabrication, and electronics and budget.
 
 ![Suction-side wall shear on the CFD blade](cfd/Presentation_figures/09_C1_wallshear_C1-1_suction.png)
 

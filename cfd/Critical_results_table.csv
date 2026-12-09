@@ -15,7 +15,7 @@ Case,Quantity,Value,Unit,Source,Target / reference,Pass/fail
 1,"Up/down flap asymmetry (− minus + side, over the mean; − side steeper)",11,%,CFD,—,—
 1,Power change with flap +10° / −10°,-9.1 / -22.9,%,CFD,≤ 5 %,FAIL
 1,Peak torsion change with flap +10° / −10° (aero only),+38 / -37,%,CFD,≤ 10 %,FAIL
-1,"Root torsion change with flap +10° / −10°, absolute (aero only; added 7 Dec review)",-6.0 / +5.8,mN·m,CFD,"proposed |ΔT| ≤ 6 mN·m or twist ≤ 0.25° (CFD basis, Bebo 8 Dec); old 10 % = 1.56 mN·m",AT LIMIT (twist needs Carl's GJ)
+1,"Root torsion change with flap +10° / −10°, absolute (aero only; added 7 Dec review)",-6.0 / +5.8,mN·m,CFD,"proposed |ΔT| ≤ 6 mN·m or twist ≤ 0.25° (CFD basis, Badr 8 Dec); old 10 % = 1.56 mN·m",AT LIMIT (twist needs the structures lead's GJ)
 2,"Step response K, τ, τd (first-order + delay form)","0.0361, 0.02, 0.00","N·m/deg, ms, ms",CFD,"τ, τd below dt (0.63 ms)",—
 2,Lead-lag model: K_ss / gain at 1P / τ_f / τᵢ,0.0295 / 0.0407 / 0.4 / 147,"N·m/deg, N·m/deg, ms, ms",CFD,SIL 0.0115 N·m/deg,FLAG
 2,Time to 63 % / 90 % (from ramp start),1.9 / 2.8,ms,CFD,1P period 113 ms,—

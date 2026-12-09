@@ -1,4 +1,4 @@
-# Flap → root-moment transfer function (Case 2, C2-1) — for Simon
+# Flap → root-moment transfer function (Case 2, C2-1) — for the controls lead
 
 Source: **CFD**, ANSYS Fluent (Student licence), coarse mesh (278,044 cells). URANS with Transition SST. 120° sector, rotating frame, flap moved by a dynamic mesh. D7: V = 5 m/s, 530.5 rpm, TSR 7, uniform axial inflow, no tilt or shear. Time step 0.628 ms (2° of rotation); 1.53 rev after the step.
 
@@ -28,7 +28,7 @@ Source: **CFD**, ANSYS Fluent (Student licence), coarse mesh (278,044 cells). UR
 - `transfer_function.csv`: the parameters and conditions.
 - `C2_timeseries_C2-1.csv`: every time step, with columns `t_s, rev, azimuth_deg, delta_deg, torque_Nm` (rotor), `thrust_N` (rotor), `M_oop_Nm, M_ip_Nm` (one blade) and `hinge_moment_Nm` (flap).
 
-**Hinge moment** (for Jon and Tyler, aerodynamic only): peak 0.96 N·mm, RMS 0.85 N·mm.
+**Hinge moment** (for the CAD lead and the electronics lead, aerodynamic only): peak 0.96 N·mm, RMS 0.85 N·mm.
 
 ## 1P sinusoid check (C2-2, CFD)
 δ = 10° sin(2π·8.84 Hz·t), same model and time step. The run diverged at step 532 of 540 (k equation), so the fit uses the last two clean cycles, steps 172–531 (rev 0.96–2.95); the two cycles agree to 0.2 % in amplitude and 0.1° in phase.

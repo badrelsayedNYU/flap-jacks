@@ -1,7 +1,7 @@
 # Review response: course-track CFD (brief rev 2, 7 Dec 2026), answered 8 Dec 2026 (updated 8 Dec evening)
 
-Labels: **CFD** (Fluent 2026 R1, coarse mesh, Ansys Student licence), **BEM**, **XFOIL** (XFOIL 6.99 from the MIT page, installed in `C:\XFOIL\` on 8 Dec with Bebo's OK), **panel** (Bebo's vortex-panel app), **hand calc**, **model** (Pitt–Peters + Theodorsen strip model), **Simon SIL** (his Dec 7 package, `incoming\Simon_20261207\`), **assumed**.
-- Fluent: read-only exports from saved case and data files, plus the two runs Bebo approved on 8 Dec (C5-d and C2-1 long; see the runs table at the end).
+Labels: **CFD** (Fluent 2026 R1, coarse mesh, Ansys Student licence), **BEM**, **XFOIL** (XFOIL 6.99 from the MIT page, installed in `C:\XFOIL\` on 8 Dec with Badr's OK), **panel** (Badr's vortex-panel app), **hand calc**, **model** (Pitt–Peters + Theodorsen strip model), **controls SIL** (his Dec 7 package, `incoming\controls_20261207\`), **assumed**.
+- Fluent: read-only exports from saved case and data files, plus the two runs Badr approved on 8 Dec (C5-d and C2-1 long; see the runs table at the end).
 - Scripts: `scripts\review_R*.py`. Log: `RUN_LOG.md`, under "Review 2026-12-07".
 
 ## Five-line summary
@@ -13,7 +13,7 @@ Labels: **CFD** (Fluent 2026 R1, coarse mesh, Ansys Student licence), **BEM**, *
    - A dynamic-inflow model puts the cyclic 1P gain at ≈ 0.64× collective (≈ 0.029 N·m/deg, model anchored to CFD). The model's absolute gain is 31 % low, so this is an estimate, not a recommendation.
    - At the rig speed the gains drop to 0.019 (collective) and 0.012 (cyclic) N·m/deg.
    - The C2-2 divergence did not contaminate the 1P fit.
-   - Simon's Dec 7 package checks out: his three 1P values and his replay R² (0.903 / 0.976 / 0.807) reproduce exactly. His unscaled low-speed runs overstate flap authority ≈ 2.7×; the q-scaled ones match my rig model.
+   - The controls lead's Dec 7 package checks out: his three 1P values and his replay R² (0.903 / 0.976 / 0.807) reproduce exactly. His unscaled low-speed runs overstate flap authority ≈ 2.7×; the q-scaled ones match my rig model.
 5. **Specs and rig (C5, C6):**
    - In absolute terms, the flap's torsion change is ±6 mN·m (CFD). BEM with XFOIL 6.99 flapped polars still can't reproduce the −23 % power loss at −10° (BEM −1.1 %). You chose CFD as the spec basis (8 Dec); the proposed limit is |ΔT| ≤ 6 mN·m or twist ≤ 0.25°, and the CFD sits at it.
    - On the rig, the fan-pattern 4P load (0.07 N·m) dominates the 1P (0.02 N·m), and 5 m/s needs ≈ 2,600 CFM per fan. A 4×4 wall of the same fans (C5-d, CFD) gives 3.08 m/s and no wider core.
@@ -58,7 +58,7 @@ Labels: **CFD** (Fluent 2026 R1, coarse mesh, Ansys Student licence), **BEM**, *
 ## C2: Where does the extra drag come from (section Cd ≈ 0.06 vs 0.023)?
 **Method:**
 - R2.1: XFOIL 6.99, SD7062, at r = 0.35 / 0.516 / 0.60 m. Re (66.7k / 69.9k / 57.0k) and α (3.91 / 4.09 / 4.27°) are the CFD section values with the BEM inflow (`C1_section_backout_C1-1-M2.csv`). Cases: Ncrit 9, Ncrit 1.2, forced transition at x/c 0.05.
-- R2.2: Bebo's vortex-panel app (https://vortex-panel-solver.streamlit.app, 160 panels, M 0) at α 4.09°, overlaid with XFOIL and CFD C1-1 / C1-6 Cp at r = 0.516 m. The app has no Cp export, so I digitised its plot; it matches XFOIL inviscid within a mean 0.01.
+- R2.2: Badr's vortex-panel app (https://vortex-panel-solver.streamlit.app, 160 panels, M 0) at α 4.09°, overlaid with XFOIL and CFD C1-1 / C1-6 Cp at r = 0.516 m. The app has no Cp export, so I digitised its plot; it matches XFOIL inviscid within a mean 0.01.
 - R2.3: suction-side chordwise cells on M1–M3 at three radii, and the prism settings, against Ansys Fluent Theory Guide §4.7.3 "Mesh Requirements" (Transition SST).
 
 **Numbers:**
@@ -125,23 +125,23 @@ Labels: **CFD** (Fluent 2026 R1, coarse mesh, Ansys Student licence), **BEM**, *
 - **R4.2 with XFOIL 6.99 (8 Dec), flapped SD7062 at α 4°, quasi-steady strip gain with BEM induction (`R4_strip_gain_xfoil699.csv`):**
   - Re 70k: Ncrit 9 0.0301 (±5°) / 0.0255 (±10°); Ncrit 5 0.0273 / 0.0240 N·m/deg. CFD 0.0354: the strip model is 15–32 % low, like the dynamic model.
   - Rig (3.32 m/s, Re 46.6k): Ncrit 1.2 0.0097 / 0.0098; Ncrit 9 0.0101 / 0.0061 N·m/deg (quiet inflow separates on the − side).
-  - dCl/dδ changes by 4–10 % between Ncrit values while attached. That is the Tu part of Simon's gain band.
+  - dCl/dδ changes by 4–10 % between Ncrit values while attached. That is the Tu part of the controls lead's gain band.
 - XFOIL's + side is the stronger one (+14 to +47 % at Re 70k), the opposite of CFD (− side 11 % steeper). XFOIL does not reproduce the CFD asymmetry.
 
 **Verdict:**
-- The C2-2 1.29× amplitude ratio is a collective-inflow effect. For cyclic IPC, Simon's nominal plant is an upper bound at 1P (≈ 1.55× the model cyclic estimate), and its K_ss and τᵢ don't apply.
+- The C2-2 1.29× amplitude ratio is a collective-inflow effect. For cyclic IPC, the controls lead's nominal plant is an upper bound at 1P (≈ 1.55× the model cyclic estimate), and its K_ss and τᵢ don't apply.
 - The model fails the ±15 % check on absolute collective gain, so the cyclic numbers are **estimates, not recommendations**, until a full-rotor cyclic run (C2-3).
 
 **Files:**
 - `R4_plant\`.
-- `for_Simon\`: `plant_sets.csv`, `bode_collective_cyclic.csv`, README.
+- `for_controls\`: `plant_sets.csv`, `bode_collective_cyclic.csv`, README.
 - Case 2 report §6.5, `Case2_flap_TF\README.md`, and the `CFD_Summary.md` / critical table rows (Revisions sections added).
 
 ## C5: Torsion and power specs in absolute terms
 **Method (R5):**
 - CFD root torsion from `C1_hinge_torsion.csv`.
 - Strip-theory check with XFOIL ΔCm and ΔCl (α 4°, Re 70k, `inputs\flap_results.csv` = Ncrit 5).
-- Elastic twist with an **assumed** GJ (carbon tube only, OD 6 / ID 4 mm, G 4.5–15 GPa). Carl's section properties are not in the project.
+- Elastic twist with an **assumed** GJ (carbon tube only, OD 6 / ID 4 mm, G 4.5–15 GPa). The structures lead's section properties are not in the project.
 - **Assumed** centrifugal (propeller) moment.
 - BEM with XFOIL 6.99 flapped polars on the flap span (Ncrit 5, α-dependent ΔCl and ΔCd, Re 50k / 70k). This replaces the constant α-4° increments of the first pass.
 
@@ -160,10 +160,10 @@ Labels: **CFD** (Fluent 2026 R1, coarse mesh, Ansys Student licence), **BEM**, *
 - Propeller moment: 2–5 mN·m (assumed).
 - CFD span split at −10°: −10.8 % of torque on the flap span and −8.5 % inboard. A strip BEM can't produce the inboard part by construction. With full flapped polars the BEM flap-span loss at −10° is still only −1.1 %.
 - XFOIL doesn't show the CFD up/down asymmetry.
-- Pitch servo torque: Tyler's BOM is not in the project. Needed.
+- Pitch servo torque: the electronics lead's BOM is not in the project. Needed.
 
-**Decision (Bebo, 8 Dec): spec basis = CFD, with BEM as a lower bound.**
-- Proposed torsion spec: |ΔT| ≤ 6 mN·m at ±10°, or elastic twist ≤ 0.25° (confirm with Carl's GJ). The CFD values (−6.0 / +5.8 mN·m) sit at that limit.
+**Decision (Badr, 8 Dec): spec basis = CFD, with BEM as a lower bound.**
+- Proposed torsion spec: |ΔT| ≤ 6 mN·m at ±10°, or elastic twist ≤ 0.25° (confirm with the structures lead's GJ). The CFD values (−6.0 / +5.8 mN·m) sit at that limit.
 - The −10° power loss stays a CFD-only result. The BEM can't confirm it, and CFD absolute drag is high (C2), so the −22.9 % is an upper bound.
 
 **Files:** `R5_specs\`; the absolute torsion row in `Critical_results_table` (status AT LIMIT); `Case1_report.md` §9.
@@ -191,7 +191,7 @@ Labels: **CFD** (Fluent 2026 R1, coarse mesh, Ansys Student licence), **BEM**, *
 
 ## C7: Plant-fit fidelity
 **Method:**
-- R4.1a: reproduced Simon's three 1P values by hand.
+- R4.1a: reproduced the controls lead's three 1P values by hand.
 - R7: parsed the C2-2 transcript, classified events, and refit 1P over five windows.
 
 **Numbers:**
@@ -205,7 +205,7 @@ Labels: **CFD** (Fluent 2026 R1, coarse mesh, Ansys Student licence), **BEM**, *
   - Refit spread: gain 0.04570–0.04577, phase −0.58° to −0.66°. The steps 500–531 tail (rms 1.52e-3) sits within the fit noise (1.68e-3 N·m).
 - All of FOPDT τ and τ_d, and the step lead-lag τ_f (0.42 ms), are below the CFD time step (0.628 ms) and not resolved. τ_f(1P) = 0.98 ms ≈ 1.6 Δt.
 
-**R4.1 (Simon's Dec 7 package, `incoming\Simon_20261207\`, Python only; `review_R4_simon_check.py`):**
+**R4.1 (The controls lead's Dec 7 package, `incoming\controls_20261207\`, Python only; `review_R4_controls_check.py`):**
 - (b) His `CFD_delta_Nm` equals our C2-1 export minus his hold moment (2.15227 N·m) exactly. With his window (steps ≥ 20) and a continuous replay I reproduce **R² 0.903 / 0.976 / 0.807** (FOPDT / step lead-lag / 1P-matched). With a strict 1 ms ZOH on input and output they drop to 0.788 / 0.870 / 0.692, so his replay is continuous, not the 1 ms ZOH his README states. This doesn't affect his SIL.
 - (d) Sign and moment reference match: + = TE toward the pressure side; one-blade M_oop, + downwind, about r = 0.060 m. The rig gauge radius is a needed input.
 - (e) 0.0115 N·m/deg: assumed; origin undocumented in his package; superseded by CFD.
@@ -220,22 +220,22 @@ Labels: **CFD** (Fluent 2026 R1, coarse mesh, Ansys Student licence), **BEM**, *
 - K_ss and τᵢ remain unsettled (C2-1 tail), so they should not be quoted as CFD results.
 - The fix for a C2-2 rerun is 25 inner iterations or a halved time step.
 
-**Files:** `R7_C2-2_divergence\`, `for_Simon\refit_sensitivity_C2-2.csv`, `R4_plant\data\R4_A8_check.csv`.
+**Files:** `R7_C2-2_divergence\`, `for_controls\refit_sensitivity_C2-2.csv`, `R4_plant\data\R4_A8_check.csv`.
 
 ## C8: SIL conditions vs the rig
 **Numbers:**
-- Simon's disturbance is 0.12 N·m 1P and 0.0865 N·m RMS (Simon SIL). That is 5.6 % / 4.1 % of the CFD mean M_oop at D7 (2.13 N·m), and 5.9× the rig's own 1P amplitude (0.020 N·m, BEM in CFD inflow).
+- The controls lead's disturbance is 0.12 N·m 1P and 0.0865 N·m RMS (controls SIL). That is 5.6 % / 4.1 % of the CFD mean M_oop at D7 (2.13 N·m), and 5.9× the rig's own 1P amplitude (0.020 N·m, BEM in CFD inflow).
 - Loop gain P·|G| at 1P (hand calc): rig collective 0.22 at P 11.85 and 0.57 at P 30, against D7 0.54 / 1.37. That is 41 % of the D7 value, close to A9's 44 %.
-- Plant bands for robustness runs are in `for_Simon\plant_sets.csv`:
+- Plant bands for robustness runs are in `for_controls\plant_sets.csv`:
   - CFD plant: ±5.6 % from the Case 1 + and − slopes.
   - Model plants: from as-is (−31 %) to anchored +5.6 %.
 - Tu effect on the flap gain: 4–10 % between Ncrit values while attached (XFOIL 6.99, R4.2). The mesh effect can't be bounded: flap runs exist on M2 only.
 
 **Verdict.**
-- Simon needs the rig plant sets (provided) and a rig disturbance level: ≈ 0.02 N·m at 1P from the fan wall, or keep 0.12 N·m as a stress case.
+- The controls lead needs the rig plant sets (provided) and a rig disturbance level: ≈ 0.02 N·m at 1P from the fan wall, or keep 0.12 N·m as a stress case.
 - To keep the D7 loop gain on the rig, P has to rise by ≈ 2.4×.
 
-**Files:** `for_Simon\README.md`, `for_Simon\disturbance_check.csv`, `R6_rig\data\R6_rig_table.csv`.
+**Files:** `for_controls\README.md`, `for_controls\disturbance_check.csv`, `R6_rig\data\R6_rig_table.csv`.
 
 ---
 
@@ -246,28 +246,28 @@ Labels: **CFD** (Fluent 2026 R1, coarse mesh, Ansys Student licence), **BEM**, *
 
 Each changed report has a `## Revisions (7 Dec review)` section. No original CFD number was changed.
 
-8 Dec follow-up: `Case1_report.md` (§1 item 2 drag verdict, §9 torsion spec basis) and `make_course_summary.py` (rotor-targets text, torsion row) edited again, each with a `## Revisions (8 Dec review follow-up)` section; `CFD_Summary.md` and the critical table regenerated. `incoming\Simon_20261207\` holds Simon's package, read-only.
+8 Dec follow-up: `Case1_report.md` (§1 item 2 drag verdict, §9 torsion spec basis) and `make_course_summary.py` (rotor-targets text, torsion row) edited again, each with a `## Revisions (8 Dec review follow-up)` section; `CFD_Summary.md` and the critical table regenerated. `incoming\controls_20261207\` holds the controls lead's package, read-only.
 
 ## Open items and needed inputs
 | Item | Needs |
 |---|---|
-| R5.1 elastic twist, actuator margin, propeller moment | Carl's section properties (GJ), Tyler's BOM (pitch servo torque), blade inertia (Mass_properties_by_component.csv) |
+| R5.1 elastic twist, actuator margin, propeller moment | The structures lead's section properties (GJ), the electronics lead's BOM (pitch servo torque), blade inertia (Mass_properties_by_component.csv) |
 | Rig root-moment conversion | Strain-gauge radius on the rig |
 | R4.3 cyclic plant beyond the model | C2-3 (full rotor, cyclic flap): not approved |
 | R4.7 | OpenFAST (not available) |
-| R6.3 sensors | Tyler's BOM |
+| R6.3 sensors | The electronics lead's BOM |
 | Panel app | Fix for Selig files whose last x is slightly above 1.0; a Cp export would help |
 
 ## Runs approved on 8 Dec
 | Run | Status | Result |
 |---|---|---|
 | C5-d (4×4, 1730 CFM per fan) | **done**, 15:13–15:31, 300 it, monitor converged | disc mean 3.08 m/s at 1.5 m; core 0.09 m (C6) |
-| C2-1 long (755 steps, 4.0 rev after the step) | **done**, 15:33–18:21 local, 13.4 s/step | settled ΔM 0.330 N·m (C2-1: 0.337); drift 0.004 N·m/rev. Lead-lag refit: K_ss 0.0325 N·m/deg (C2-1: 0.0295, +10 %), τᵢ 78 ms (C2-1: 147 ms, −47 %), b 0.27 (0.38), initial gain 0.0414 (0.0407), R² 0.973. τᵢ was not identifiable from 1 rev of record; the long run fixes it. Gain at 1P changes +1 % (0.0410 vs 0.0406 N·m/deg), so Simon's 1P plants stand. Files: `Case2_moving_flap\data\*_long*`, `figures\*_long.png` (`case2_post.py --run C2-1-long --suffix _long`). |
+| C2-1 long (755 steps, 4.0 rev after the step) | **done**, 15:33–18:21 local, 13.4 s/step | settled ΔM 0.330 N·m (C2-1: 0.337); drift 0.004 N·m/rev. Lead-lag refit: K_ss 0.0325 N·m/deg (C2-1: 0.0295, +10 %), τᵢ 78 ms (C2-1: 147 ms, −47 %), b 0.27 (0.38), initial gain 0.0414 (0.0407), R² 0.973. τᵢ was not identifiable from 1 rev of record; the long run fixes it. Gain at 1P changes +1 % (0.0410 vs 0.0406 N·m/deg), so the controls lead's 1P plants stand. Files: `Case2_moving_flap\data\*_long*`, `figures\*_long.png` (`case2_post.py --run C2-1-long --suffix _long`). |
 
 The "+ one higher-CFM option" for the 4×4 was not run (one Fluent session at a time; it adds nothing to the core finding).
 
-## Proposed new runs (still need Bebo's approval)
-Order of value for Simon: C2-3, then the C2-2 rerun.
+## Proposed new runs (still need Badr's approval)
+Order of value for the controls lead: C2-3, then the C2-2 rerun.
 
 | Run | Purpose | Cells | Wall time (estimate) |
 |---|---|---|---|

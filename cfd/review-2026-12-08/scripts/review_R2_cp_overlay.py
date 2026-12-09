@@ -1,7 +1,7 @@
 r"""Review R2.2 (7 Dec 2026 brief): Cp overlay at r = 0.516 m, alpha 4.09 deg (CFD section alpha with BEM inflow, D7).
 
 Inputs
-  panel  : results\review\R2_drag\data\R2_panel_app_cp_r516.csv - Bebo's vortex-panel app, digitised from its plot
+  panel  : results\review\R2_drag\data\R2_panel_app_cp_r516.csv - Badr's vortex-panel app, digitised from its plot
            (the app has no Cp export; see the file header).
   XFOIL  : results\review\R2_drag\data\R2_xfoil_cp_r516.csv (review_R2_xfoil.py): inviscid, Ncrit 9, forced x/c 0.05,
            Ncrit 1.2; Re 69.9k.
@@ -56,7 +56,7 @@ def main():
     R = pd.DataFrame(rows); R.to_csv(O + r"\data\R2_cp_departure.csv", index=False); print(R.round(3).to_string())
 
     fig, ax = plt.subplots(figsize=(10, 6))
-    ax.plot(pa.x_over_c, pa.Cp_suction_panel, "k-", lw=2.2, label="panel (Bebo's app, inviscid)")
+    ax.plot(pa.x_over_c, pa.Cp_suction_panel, "k-", lw=2.2, label="panel (Badr's app, inviscid)")
     ax.plot(pa.x_over_c, pa.Cp_pressure_panel, "k-", lw=2.2)
     sty = {"XFOIL inviscid": ("#7f7f7f", ":", 1.4), "XFOIL Ncrit 9": ("#1f5fa8", "-", 1.3),
            "XFOIL forced x/c 0.05": ("#5b9bd5", "--", 1.3), "CFD C1-1": ("#c0392b", "-", 1.6), "CFD C1-6": ("#e67e22", "--", 1.6)}
@@ -68,7 +68,7 @@ def main():
         ax.plot(*pr, ls, color=col, lw=lw, marker=mk, ms=3)
     ax.invert_yaxis(); ax.set_xlabel("x/c"); ax.set_ylabel("Cp"); ax.grid(alpha=0.3); ax.legend(fontsize=8.5, loc="lower right")
     ax.set_title("R2.2: SD7062 at r = 0.516 m, α = 4.09° (D7 section α, BEM inflow), Re 69.9k", fontsize=11)
-    fig.text(0.99, 0.006, "panel = Bebo's vortex-panel app (digitised from its plot); XFOIL 6.99; CFD C1-1 / C1-6 M2 "
+    fig.text(0.99, 0.006, "panel = Badr's vortex-panel app (digitised from its plot); XFOIL 6.99; CFD C1-1 / C1-6 M2 "
              "(coarse mesh, Ansys Student licence)", ha="right", fontsize=6.5, style="italic")
     fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(O + r"\figures\R2_cp_overlay_r516.png", dpi=300); plt.close(fig)
 

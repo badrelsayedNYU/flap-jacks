@@ -1,5 +1,5 @@
 r"""Review R4.2-R4.4 (7 Dec 2026 brief): strip-theory flap gain, Pitt-Peters dynamic inflow (collective vs cyclic),
-rig-speed plant. Python only; no Fluent, no Simon files (R4.1 check of his Dec 7 package: review_R4_simon_check.py).
+rig-speed plant. Python only; no Fluent, no the controls lead files (R4.1 check of his Dec 7 package: review_R4_controls_check.py).
 
 Inputs
   XFOIL (existing results, inputs\flap_results.csv): flapped SD7062, hinge x/c 0.794, alpha 4 deg, Re 50k / 70k, Ncrit 5
