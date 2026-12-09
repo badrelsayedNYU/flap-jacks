@@ -1,0 +1,55 @@
+{
+ "pitch_axis": {
+  "point_mm": [
+   0.0,
+   0.0,
+   -2.619656128156847
+  ],
+  "direction": [
+   0.0,
+   0.9990482214640349,
+   0.04361939006392115
+  ],
+  "x_mm": 0.0,
+  "note": "from the largest cylinder of B1_Pitch_Shaft_Integral_Inboard_Shoulder (r 5 mm)"
+ },
+ "precone_deg": 2.5000001547648414,
+ "precone_note": "angle of the pitch axis above the XY rotor plane, toward +Z",
+ "hinge_axis": {
+  "point_mm": [
+   20.104994,
+   465.746824,
+   22.720052
+  ],
+  "direction": [
+   -0.04507996005217085,
+   0.9980325711550191,
+   0.04357504005042922
+  ],
+  "sweep_vs_pitch_axis_deg": 2.583767079137281,
+  "x_over_c_at_flap_midspan": 0.7942046116589822,
+  "r_mid_mm": 515.9177149707765,
+  "note": "largest cylinder (r 1 mm) of Headed_hinge_pin"
+ },
+ "flap_span_mm": {
+  "inboard": 459.0329578498181,
+  "outboard": 572.8024720917349,
+  "note": "ATEF_with_control_horn extent along the hinge axis, measured from the pitch-axis origin; includes the control horn"
+ },
+ "flap_cove_gap_mm": 0.55,
+ "flap_end_play_mm": 0.3,
+ "gap_source": "Mechanical_review_notes.txt (nominal); sealed in the course track",
+ "te_thickness_mm": {
+  "median": 0.0109052479901397,
+  "by_check_radius": [
+   0.054804066495688405,
+   0.0014051997822978816,
+   0.001501651029848329,
+   0.017572472788041346
+  ]
+ },
+ "tip_r_mm": 620.0,
+ "rotation": "about +Z (counter-clockwise seen from +Z)",
+ "upwind_side": "-Z",
+ "module0_azimuth": "blade along +Y (module at 0 deg); others at 120 and 240 deg about Z"
+}

@@ -1,0 +1,25 @@
+first event step per kind: {'AMG_divergence': 533, 'FPE': 533, 'mut_limited': 532, 'reversed_flow': 533}
+median omega_max_in_step (steps 1-531) 8.806e-03, threshold 8.806e-02; median k_max 6.426e-04
+precursor steps (>10x median): []
+C2-1 limiter events: 0 | C2-1 omega_max_in_step median 8.409e-03 max 1.048e-02
+trend, steps 400-531: omega_last median per 30-step block:
+  400-429 omega_last 8.29e-04 omega_max 8.70e-03 k_last 1.46e-04 cont_last 1.41e-02
+  430-459 omega_last 8.43e-04 omega_max 8.83e-03 k_last 1.68e-04 cont_last 1.45e-02
+  460-489 omega_last 8.84e-04 omega_max 9.54e-03 k_last 1.85e-04 cont_last 1.44e-02
+  490-519 omega_last 9.25e-04 omega_max 9.74e-03 k_last 1.95e-04 cont_last 1.45e-02
+  520-549 omega_last 8.89e-04 omega_max 9.52e-03 k_last 1.88e-04 cont_last 1.46e-02
+delta at end of step 532: -2.79 deg, rate 533 deg/s
+wall time 117.4 min for 532 steps -> 13.24 s/step, 0.883 s/inner iteration
+M_oop: fit 172-499 rms resid 1.68e-03 N.m; steps 500-531 deviation from its extrapolation: rms 1.52e-03, max 2.86e-03 N.m
+                                     window  first  last  quantity  gain_per_deg  phase_deg  rms_resid     source  max_abs_dev  rms_resid_in_fit
+0        brief window 172-531 (as reported)    172   531  M_oop_Nm       0.04570   -0.64134    0.00167  CFD (fit)          NaN               NaN
+1        brief window 172-531 (as reported)    172   531  thrust_N       0.30809   -2.04797    0.01298  CFD (fit)          NaN               NaN
+2                 one cycle earlier 172-351    172   351  M_oop_Nm       0.04577   -0.58463    0.00149  CFD (fit)          NaN               NaN
+3                 one cycle earlier 172-351    172   351  thrust_N       0.30877   -1.99420    0.01131  CFD (fit)          NaN               NaN
+4                        last cycle 352-531    352   531  M_oop_Nm       0.04573   -0.65977    0.00175  CFD (fit)          NaN               NaN
+5                        last cycle 352-531    352   531  thrust_N       0.30829   -2.04556    0.01308  CFD (fit)          NaN               NaN
+6   2 cycles ending 499 (320-499 + 140-319)    140   499  M_oop_Nm       0.04572   -0.65481    0.00169  CFD (fit)          NaN               NaN
+7   2 cycles ending 499 (320-499 + 140-319)    140   499  thrust_N       0.30831   -2.08291    0.01296  CFD (fit)          NaN               NaN
+8                     drop 500-531: 172-499    172   499  M_oop_Nm       0.04570   -0.64441    0.00168  CFD (fit)          NaN               NaN
+9                     drop 500-531: 172-499    172   499  thrust_N       0.30813   -2.07471    0.01293  CFD (fit)          NaN               NaN
+10     extrapolate 172-499 fit into 500-531    500   531  M_oop_Nm           NaN        NaN    0.00152  CFD (fit)      0.00286           0.00168

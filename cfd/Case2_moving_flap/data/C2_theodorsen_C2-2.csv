@@ -1,0 +1,2 @@
+r_m,chord_m,W_m_s,f_Hz,k,C_k_real,C_k_imag,amplitude_ratio,phase_deg,amplitude_ratio_circulatory,phase_circulatory_deg,hinge_xc,source
+0.516,0.0362,29.098569250505513,8.84,0.034549285679140306,0.9366154748820494,-0.1066304825073373,0.9412383184335715,-5.068095131772418,0.942709412157597,-5.9431554694946795,0.794,"Theodorsen (1935) thin airfoil, 2D; W without induction"

@@ -1,0 +1,98 @@
+{
+ "d0": {
+  "n_tris": 31208,
+  "area_m2": 0.04872703096709161,
+  "min_area": 2.434932601546587e-10,
+  "open_edges": 0,
+  "nonmanifold": 0,
+  "volume_m3": 0.0001085586456033834,
+  "zones": {
+   "blade_main": 27942,
+   "cove": 736,
+   "flap": 1886,
+   "flap_ends": 342,
+   "root": 151,
+   "tip": 151
+  }
+ },
+ "dp10": {
+  "n_tris": 31208,
+  "area_m2": 0.048729968130338405,
+  "min_area": 2.434932601546587e-10,
+  "open_edges": 0,
+  "nonmanifold": 0,
+  "volume_m3": 0.00011277177435452945,
+  "zones": {
+   "blade_main": 27942,
+   "cove": 736,
+   "flap": 1886,
+   "flap_ends": 342,
+   "root": 151,
+   "tip": 151
+  }
+ },
+ "dm10": {
+  "n_tris": 31208,
+  "area_m2": 0.04873019575194565,
+  "min_area": 2.434932601546587e-10,
+  "open_edges": 0,
+  "nonmanifold": 0,
+  "volume_m3": 0.00010791586078862027,
+  "zones": {
+   "blade_main": 27942,
+   "cove": 736,
+   "flap": 1886,
+   "flap_ends": 342,
+   "root": 151,
+   "tip": 151
+  }
+ },
+ "p1p5": {
+  "n_tris": 31208,
+  "area_m2": 0.04872703096709161,
+  "min_area": 2.434932601546501e-10,
+  "open_edges": 0,
+  "nonmanifold": 0,
+  "volume_m3": 0.00010855940256427991,
+  "zones": {
+   "blade_main": 27942,
+   "cove": 736,
+   "flap": 1886,
+   "flap_ends": 342,
+   "root": 151,
+   "tip": 151
+  }
+ },
+ "p2": {
+  "n_tris": 31208,
+  "area_m2": 0.04872703096709161,
+  "min_area": 2.4349326015461686e-10,
+  "open_edges": 0,
+  "nonmanifold": 0,
+  "volume_m3": 0.00010855973495650634,
+  "zones": {
+   "blade_main": 27942,
+   "cove": 736,
+   "flap": 1886,
+   "flap_ends": 342,
+   "root": 151,
+   "tip": 151
+  }
+ },
+ "p4": {
+  "n_tris": 31208,
+  "area_m2": 0.04872703096709161,
+  "min_area": 2.434932601546433e-10,
+  "open_edges": 0,
+  "nonmanifold": 0,
+  "volume_m3": 0.00010856146418976504,
+  "zones": {
+   "blade_main": 27942,
+   "cove": 736,
+   "flap": 1886,
+   "flap_ends": 342,
+   "root": 151,
+   "tip": 151
+  }
+ }
+}

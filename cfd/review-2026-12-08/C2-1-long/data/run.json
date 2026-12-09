@@ -1,0 +1,15 @@
+{
+ "run": "C2-1-long",
+ "profile": "C:\\FlapJacks_CFD\\case2\\profiles\\flap_ramp.prof",
+ "steps": 755,
+ "inner": 15,
+ "dt": 0.00062834,
+ "base": "C:\\FlapJacks_CFD\\data\\case1\\runs\\C1-1-M2\\C1-1-M2.cas.h5",
+ "ok": true,
+ "wall_min": 169.53902104298274,
+ "smoothing": "off",
+ "udf": "C:\\FlapJacks_CFD\\case2\\udf\\flap_morph_ramp.c",
+ "volume_morph": true,
+ "time_scheme": "unsteady-2nd-order",
+ "method": "dynamic mesh: user-defined morph (UDF flap_morph on flap/cove/flap_ends/blade_te + flap_morph_vol on the fluid zone, explicit volume morph) about the R3 hinge axis, smoothing off"
+}

@@ -1,0 +1,6 @@
+fan,CFM_per_fan,u_disc_3x3_m_s,u_disc_4x4_continuity_m_s,note,source
+"standard, C5-a-hi point",1448.1,2.7747113898419995,2.7747113898419995,"same per-fan flow -> same jet velocity; 4x4 wall area 16/9 of 3x3, so continuity gives the same disc speed; the gain is a wider merged core, not speed (hand calc)",hand calc
+"high-velocity, C5-b-hi point",1730.4,3.315627780528,3.315627780528,"same per-fan flow -> same jet velocity; 4x4 wall area 16/9 of 3x3, so continuity gives the same disc speed; the gain is a wider merged core, not speed (hand calc)",hand calc
+high-velocity free-air rating,2390.0,4.579490519799999,4.579490519799999,"same per-fan flow -> same jet velocity; 4x4 wall area 16/9 of 3x3, so continuity gives the same disc speed; the gain is a wider merged core, not speed (hand calc)",hand calc
+needed for 5.0 m/s,2609.46058264182,5.0,5.0,"per fan, either layout (hand calc); Case 5 CFD gives 2609 CFM at 36 Pa",hand calc
+"C5-d mesh (4x4, case5_make_mesh.py --grid 4)",,,,"cells 824500 (3x3: 586656); Student cap 1,048,576 -> 79 % of cap; wall 2.08 x 2.21 m sits on the floor (centre z 1.105 m vs hub 0.90 m); the hub axis falls on the housing-frame cross between 4 fans",mesh meta

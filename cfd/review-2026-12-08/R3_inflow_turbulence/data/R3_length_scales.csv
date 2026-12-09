@@ -1,0 +1,5 @@
+quantity,value_m,min_m,max_m,source
+"rig integral length scale at the rotor plane, disc, median",0.02716538610121386,0.02307262024024377,0.03311684425997534,CFD (Case 5 C5-c-5p00) + hand calc
+rig fan-exit length scale setting,0.05,,,assumed (Case 5)
+chord at r = 0.516 m,0.0362,,,geometry
+"CFD inlet length scale (Tu 0.5 %, ratio 5)",0.004472135954999579,,,hand calc

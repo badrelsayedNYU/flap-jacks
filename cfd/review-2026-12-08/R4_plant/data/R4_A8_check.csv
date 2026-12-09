@@ -1,0 +1,4 @@
+plant,mag_calc,phase_calc_deg,mag_Simon,phase_Simon_deg,mag_diff_pct,phase_diff_deg,source
+FOPDT,0.036066965775394734,-0.07910754859319459,0.03607,-0.08,-0.008412044927263995,0.0008924514068054112,hand calc from Simon's README parameters (brief A8)
+step lead-lag,0.04053963523236491,0.5734689956988812,0.04054,0.57,-0.0008997721635206624,0.003468995698881261,hand calc from Simon's README parameters (brief A8)
+1P-matched lead-lag,0.045701080482172814,-0.6415438683470713,0.0457,-0.64,0.0023642935947920662,-0.00154386834707132,hand calc from Simon's README parameters (brief A8)

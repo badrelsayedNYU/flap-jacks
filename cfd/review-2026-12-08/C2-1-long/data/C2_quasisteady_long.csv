@@ -1,0 +1,2 @@
+quantity,C2_1,C1_steady_plus10,C1_steady_minus10,C1_steady_mean,SIL_model,diff_vs_C1_plus10_pct
+settled dM_oop / d(delta),0.03300035605210609,0.03335506576595506,0.0373556613357227,0.035355363550838875,0.0115,-1.0634358101341612

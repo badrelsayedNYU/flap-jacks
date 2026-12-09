@@ -1,0 +1,1 @@
+TI at the rotor plane (1.5 m), disc mean: 10.40 % (CFD k-omega SST, run C5-c-5p00: 9 fans at the flow per fan that gives a 5.0 m/s disc mean, fan-exit TI 10 %, no swirl). Bracket with fan-exit TI 20 %: see C5_summary.csv (run C5-a-hi-TI20). Indicative only until the anemometer survey.

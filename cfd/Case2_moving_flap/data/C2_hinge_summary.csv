@@ -1,0 +1,2 @@
+run,window,peak_Nm,peak_signed_Nm,rms_Nm,settled_mean_Nm,hold_mean_Nm,source
+C2-1,after ramp start (steps 31-305),0.00096106077027781,-0.00096106077027781,0.0008506420756688072,-0.000850065546742907,-0.00044233158783726125,CFD (aerodynamic only; no inertia or friction)

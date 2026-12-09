@@ -1,0 +1,19 @@
+item,value,source
+(b) his CFD_delta vs our C2-1 export minus his hold moment: max abs diff (N.m),4.996003610813204e-16,CFD / Simon
+(a) FOPDT at 8.842 Hz: gain N.m/deg / phase deg,0.03607 / -0.08,hand calc from his JSON
+"(b) R2 FOPDT, ZOH 1 ms (steps >= 20, as Simon)",0.7878,replay vs CFD (Simon quotes 0.903)
+"(b) R2 FOPDT, continuous (steps >= 20, as Simon)",0.9027,replay vs CFD (Simon quotes 0.903)
+"(b) R2 FOPDT, Simon's own replay column (steps >= 20, as Simon)",0.9027,replay vs CFD (Simon quotes 0.903)
+(a) step lead-lag at 8.842 Hz: gain N.m/deg / phase deg,0.04054 / +0.57,hand calc from his JSON
+"(b) R2 step lead-lag, ZOH 1 ms (steps >= 20, as Simon)",0.8699,replay vs CFD (Simon quotes 0.976)
+"(b) R2 step lead-lag, continuous (steps >= 20, as Simon)",0.9762,replay vs CFD (Simon quotes 0.976)
+"(b) R2 step lead-lag, Simon's own replay column (steps >= 20, as Simon)",0.9762,replay vs CFD (Simon quotes 0.976)
+(a) 1P-matched lead-lag at 8.842 Hz: gain N.m/deg / phase deg,0.04570 / -0.64,hand calc from his JSON
+"(b) R2 1P-matched lead-lag, ZOH 1 ms (steps >= 20, as Simon)",0.6924,replay vs CFD (Simon quotes 0.807)
+"(b) R2 1P-matched lead-lag, continuous (steps >= 20, as Simon)",0.8071,replay vs CFD (Simon quotes 0.807)
+"(b) R2 1P-matched lead-lag, Simon's own replay column (steps >= 20, as Simon)",0.8071,replay vs CFD (Simon quotes 0.807)
+(d) input sign: + = trailing edge toward pressure side (his README; our C1_flap_sign_mapping.csv),match,Simon / CFD
+"(d) output: one-blade M_oop, + downwind, about r = 0.060 m on the pitch axis (his load_cfd_controls.m reads C1_root_moments.csv M_oop_Nm and C2 exports)",match; rig strain-gauge radius = needed input (M at gauge radius r_g = M_oop + (0.060 - r_g) x F_flapwise),Simon / CFD
+(e) origin of 0.0115 N.m/deg,assumed; origin undocumented in his package (only quoted as 'former'); superseded by CFD,package search
+(f) 47.1 x 0.0115 / 0.0457 (deg/(N.m)),11.852,hand calc (Simon uses 11.85)
+(f) loop gain P|G| at 1P: 47.1 x 0.0115 vs 11.85 x 0.04570,0.542 vs 0.542,hand calc
