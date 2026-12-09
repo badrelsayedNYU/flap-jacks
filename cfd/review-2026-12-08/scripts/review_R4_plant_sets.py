@@ -36,7 +36,7 @@ def main():
     chk = [("FOPDT", 0.036067 * np.exp(-s * 5.522e-8) / (1 + s * 2.4797e-5), 0.03607, -0.08),
            ("step lead-lag", leadlag(F1, 0.029515, 0.378707, 0.417194e-3, 0.147353), 0.04054, 0.57),
            ("1P-matched lead-lag", leadlag(F1, 0.029515, 0.557446, 0.981553e-3, 0.147353), 0.04570, -0.64)]
-    A8 = pd.DataFrame([dict(plant=n, mag_calc=abs(g), phase_calc_deg=np.degrees(np.angle(g)), mag_Simon=m, phase_Simon_deg=p,
+    A8 = pd.DataFrame([dict(plant=n, mag_calc=abs(g), phase_calc_deg=np.degrees(np.angle(g)), mag_controls=m, phase_controls_deg=p,
                             mag_diff_pct=100 * (abs(g) / m - 1), phase_diff_deg=np.degrees(np.angle(g)) - p,
                             source="hand calc from the controls lead's README parameters (brief A8)") for n, g, m, p in chk])
     A8.to_csv(os.path.join(REV, "R4_plant", "data", "R4_A8_check.csv"), index=False)
