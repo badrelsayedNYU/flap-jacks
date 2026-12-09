@@ -204,7 +204,7 @@ def main():
     for k_, (col_, lab) in enumerate((("Moop_1P_amp_Nm", "1P"), ("Moop_2P_amp_Nm", "2P"), ("Moop_3P_amp_Nm", "3P"), ("Moop_4P_amp_Nm", "4P"))):
         ax[1].bar(x + (k_ - 1.5) * w, H[col_], w, label=lab)
     ax[1].axhline(rig.swing_pm10_1P_cyc_Nm, color="k", ls="--", lw=1, label="flap ±10° cyclic at 3.32 m/s (model, CFD-anchored)")
-    ax[1].axhline(CTRL["dist_1P"], color="#7f7f7f", ls=":", lw=1.2, label="controls SIL 1P disturbance 0.12 N·m")
+    ax[1].axhline(CTRL["dist_1P"], color="#7f7f7f", ls=":", lw=1.2, label="Controls SIL 1P disturbance 0.12 N·m")
     ax[1].set_xticks(x); ax[1].set_xticklabels([a + "\n" + b for a, b in zip(H.run, H.plane)], fontsize=8)
     ax[1].set_ylabel("harmonic amplitude, N·m"); ax[1].grid(alpha=0.3, axis="y"); ax[1].legend(fontsize=7.5, loc="upper left", bbox_to_anchor=(1.01, 1.0))
     ax[1].set_title("per-blade root-moment harmonics vs flap authority", fontsize=10)
