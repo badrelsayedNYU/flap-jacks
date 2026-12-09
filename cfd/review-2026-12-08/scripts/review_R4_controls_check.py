@@ -52,7 +52,7 @@ def main():
     # his CFD delta vs our export (hold moment from his JSON)
     ours = ts.M_oop_Nm.values[:len(rep)] - V["checks"]["C2_1_hold_moment_Nm"]
     rows = [dict(item="(b) his CFD_delta vs our C2-1 export minus his hold moment: max abs diff (N.m)",
-                 value=float(np.max(np.abs(ours - y))), source="CFD / the controls lead")]
+                 value=float(np.max(np.abs(ours - y))), source="CFD / controls")]
     F, S, O = V["requested_FOPDT"], V["step_lead_lag"], V["oneP_matched_lead_lag"]
     plants = {"FOPDT": (tf_fopdt(F["K"], F["tau"]), "FOPDT_delta_Nm", 0.903),
               "step lead-lag": (tf_leadlag(S["Kss"], S["b"], S["tf"], S["ti"]), "step_lead_lag_delta_Nm", 0.976),
@@ -73,7 +73,7 @@ def main():
         tc = np.arange(t[0], t[-1], 1e-5)
         _, yc, _ = signal.lsim(G, np.interp(tc, t, d), tc - tc[0])
         yc = np.interp(t, tc, yc)
-        rp[nm + " ZOH1ms"] = yz; rp[nm + " continuous"] = yc; rp[nm + " the controls lead"] = rep[col].values
+        rp[nm + " ZOH1ms"] = yz; rp[nm + " continuous"] = yc; rp[nm + " controls"] = rep[col].values
         for lab, yy in (("ZOH 1 ms", yz), ("continuous", yc), ("The controls lead's own replay column", rep[col].values)):
             mk = rep.step.values >= 20   # the controls lead: steps >= 20, base = mean of steps 21-30 (verify_cfd_replays.m)
             rows.append(dict(item="(b) R2 %s, %s (steps >= 20, as the controls lead)" % (nm, lab), value=round(r2(y[mk], yy[mk]), 4),
@@ -95,7 +95,7 @@ def main():
     ax.plot(1e3 * t, y, "k.", ms=3, label="CFD C2-1 (ΔM_oop)")
     for nm, c in zip(plants, ("#7f7f7f", "#1f5fa8", "#c0392b")):
         ax.plot(1e3 * t, rp[nm + " ZOH1ms"], color=c, lw=1.2, label="%s, our replay (ZOH 1 ms)" % nm)
-        ax.plot(1e3 * t, rp[nm + " the controls lead"], "--", color=c, lw=0.9, label="%s, the controls lead's replay" % nm)
+        ax.plot(1e3 * t, rp[nm + " controls"], "--", color=c, lw=0.9, label="%s, controls lead's replay" % nm)
     ax.set_xlabel("time from ramp start, ms"); ax.set_ylabel("ΔM_oop, N·m"); ax.grid(alpha=0.3); ax.legend(fontsize=7.5, ncol=2)
     ax.set_title("R4.1b: C2-1 ramp replayed through the controls lead's three plants", fontsize=11)
     fig.text(0.99, 0.006, "CFD C2-1 (coarse mesh, Ansys Student licence); plants from the controls lead's CFD_validation.json", ha="right",
