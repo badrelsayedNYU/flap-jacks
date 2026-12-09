@@ -10,7 +10,7 @@
 5. **Caveats:** coarse mesh, Ansys Student licence; dynamic-mesh flap instead of overset (sealed gaps); residuals drop only ≈ 0.5–1 order per time step; 1.5 rev after the step is not enough to settle the inflow.
 
 ## 2. Why this simulation
-The controller (Simon) needs to know how fast, and by how much, the root bending moment follows a flap command. Steady CFD (Case 1) and BEM give only the end value. Case 2 moves the flap in a time-accurate rotating-rotor simulation and measures the step response, including:
+The controller (the controls lead) needs to know how fast, and by how much, the root bending moment follows a flap command. Steady CFD (Case 1) and BEM give only the end value. Case 2 moves the flap in a time-accurate rotating-rotor simulation and measures the step response, including:
 - the build-up of the shed wake;
 - the slower rotor induction;
 - the aerodynamic hinge moment the D131MW servo has to hold.
@@ -84,7 +84,7 @@ Each run: 30 steps at δ 0, a ramp over 5 steps, then a hold at +10°. dt = 0.62
 | Settled at +10° | -0.85 N·mm |
 | At 0° (hold) | -0.44 N·mm |
 
-For Jon and Tyler: divide by the D131 effective arm (minimum 8.97 mm, `D131_angles.csv`) to get the pushrod force. That is about 0.11 N at the peak.
+For the CAD lead and the electronics lead: divide by the D131 effective arm (minimum 8.97 mm, `D131_angles.csv`) to get the pushrod force. That is about 0.11 N at the peak.
 
 **4. C2-2: ±10° sinusoid at 1P (8.84 Hz), δ = 10° sin(ωt), same model as C2-1, 2nd-order implicit, 15 inner iterations.**
 - **The run diverged at step 532 of 540.** The k equation blew up (AMG divergence; reversed flow over the whole pressure outlet; floating-point exception at step 535). Steps 0–531 (2.95 rev) are clean: the loads are smooth and periodic right up to step 531, then jump by 10⁶ at step 532. The flap was at δ ≈ −3° and rising (−2.8° at step 532), so this is not a mesh-motion extreme; it started in the far-field wake.
@@ -106,7 +106,7 @@ For Jon and Tyler: divide by the D131 effective arm (minimum 8.97 mm, `D131_angl
 - **Hysteresis is for the integrated loads only.** The strip Cl–δ loop asked for in the deliverables could not be made: the flap-surface snapshots were written only every 45 steps (and the planned step-540 snapshot was lost with the divergence), which is too coarse for a loop.
 - Figures: `C2_sine_full_C2-2.png` (whole history), `C2_sine_response_C2-2.png` (fit window with the fit), `C2_hysteresis_C2-2.png`, `C2_theodorsen_C2-2.png`. Data: `C2_sine_fit_C2-2.csv`, `C2_sine_cycles_C2-2.csv`, `C2_theodorsen_C2-2.csv`, `C2_timeseries_C2-2.csv`, `C2_summary_C2-2.json`. Script: `scripts\case2_sine.py`.
 
-**5. For Simon** (`..\Case2_flap_TF\`):
+**5. For the controls lead** (`..\Case2_flap_TF\`):
 - Use the lead-lag model per blade: K_ss = 0.0295 N·m/deg steady, 0.0407 N·m/deg initial (high frequency, ≥ 1P), τ_f = 0.4 ms, τᵢ = 147 ms. The single-lag form gives τ ≈ 0 and τd ≈ 0 at this time step and misses the 24 % overshoot.
 - At 1P specifically, the direct sinusoid run (C2-2) gives **0.0457 N·m/deg with −0.6° phase**; use that number for 1P load control. The step model gives 0.0405 N·m/deg at 1P (11 % low).
 - The CFD gain is 2.6× (steady) to 4.0× (1P, C2-2) the SIL value of 0.0115 N·m/deg. Retune the SIL plant before trusting its loop gains.
@@ -169,7 +169,7 @@ The fast response and the gains change by ≤ 2 % between the schemes. The time 
 ## 8. Deviations from the plan
 - **Dynamic mesh (UDF morph) instead of overset.** The sealed course-track gaps leave no room for an overset component. The morph turns the flap rigidly and blends into the cove and flap ends; the real flap has gaps and a separate hinge.
 - Time scheme is plain second-order implicit, not bounded: Fluent refuses bounded second order with dynamic mesh and silently switches to first order. The first-order run is kept as a sensitivity check (`*_1st` files); folder C2-1-2nd repeated it bit-for-bit.
-- C2-2 (±10° sine at 1P, optional at GATE 0) was run on 6–7 Dec after Bebo approved the dynamic mesh. It diverged at step 532 of 540 (k equation), so the fit uses the last two clean cycles (rev 0.96–2.95) instead of "discard 2 rev, fit 3 cycles". Wall time 117 min.
+- C2-2 (±10° sine at 1P, optional at GATE 0) was run on 6–7 Dec after Badr approved the dynamic mesh. It diverged at step 532 of 540 (k equation), so the fit uses the last two clean cycles (rev 0.96–2.95) instead of "discard 2 rev, fit 3 cycles". Wall time 117 min.
 - Only 1.5 rev after the step (trimmed plan, GATE 0).
 
 ## 9. Open items and caveats

@@ -106,7 +106,7 @@ def main():
     ap.add_argument("--ramp", type=int, default=5); ap.add_argument("--amp", type=float, default=10.0)
     ap.add_argument("--scheme", default="second-order implicit", help="time scheme text for the summary")
     ap.add_argument("--label", default="", help="name used in outputs (default: run)")
-    ap.add_argument("--suffix", default="", help="added to the fixed output names; non-empty = secondary run (no Simon folder)")
+    ap.add_argument("--suffix", default="", help="added to the fixed output names; non-empty = secondary run (no the controls lead folder)")
     ap.add_argument("--settle-steps", type=int, default=60, help="last N steps = settled value")
     a = ap.parse_args()
     d = os.path.join(ROOT, r"data\case2\runs", a.run)
@@ -298,7 +298,7 @@ def main():
         a1.set_title("C2-1 inner-iteration convergence (CFD, from the Fluent transcript)", fontsize=11)
         note(fig, cells, dt, nrev); fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(os.path.join(OUT, "figures", "C2_convergence" + X + ".png"), dpi=300); plt.close(fig)
 
-    # ---- Simon folder ----
+    # ---- the controls lead folder ----
     mt = metrics.iloc[0]
     if not X: pd.DataFrame([dict(run=L, K_Nm_per_deg=K, tau_s=tau, tau_d_s=td, fit_R2=r2,
                        model2="K_ss*(1+(1+b)*tau_i*s)/((1+tau_i*s)*(1+tau_f*s))", K_ss_Nm_per_deg=K2, b=b2,

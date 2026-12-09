@@ -4,15 +4,15 @@
 
 ## 1. Five-line summary
 1. At D7 (5 m/s, 530.5 rpm, TSR 7) the CFD rotor gives **Cp 0.249 and Ct 0.901 (CFD)**, against BEM 0.390 / 0.826. Ct is +9 %; Cp is −36 %, so it fails Cp ≥ 0.30. Ct is 6.5 % above the NREL band (0.692–0.846).
-2. The Cp shortfall is outboard pressure drag. Transition SST (C1-1) predicts a laminar separation bubble that the fully turbulent run (C1-6) does not have (reversed suction-side shear on 35 % vs 16 % of the area, CFD; review R1). The integrated Cp still differs by only +3 %, so the bubble is **not** what causes the shortfall; its source is mostly numerical (the suction side has 35–55 chordwise cells against Ansys's 100–150, review R2.3). *8 Dec:* XFOIL 6.99 at the CFD section α gives Cd 0.029–0.044 (Ncrit 9) against the CFD back-out's 0.062–0.076 (r 0.35–0.60 m), and the CFD suction side does not recover pressure at the trailing edge (Cp −0.07 at x/c 0.95 vs +0.07 in Bebo's panel app and XFOIL), in C1-1 and C1-6 alike (review R2.1–2.2). Mesh refinement (M3) does not close it. The CFD/BEM Cp ratio falls with TSR (0.73 / 0.64 / 0.44 at TSR 5 / 7 / 9, C1-7 / C1-1 / C1-8), as excess drag would cause. **Use CFD for differences between runs, with BEM alongside.**
-3. **Steady flap gain 0.0354 N·m/deg (CFD) — 3.1× the SIL model's 0.0115 (assumed). FLAG for Simon.** The − side is steeper; the two sides differ by 11 % of the mean.
+2. The Cp shortfall is outboard pressure drag. Transition SST (C1-1) predicts a laminar separation bubble that the fully turbulent run (C1-6) does not have (reversed suction-side shear on 35 % vs 16 % of the area, CFD; review R1). The integrated Cp still differs by only +3 %, so the bubble is **not** what causes the shortfall; its source is mostly numerical (the suction side has 35–55 chordwise cells against Ansys's 100–150, review R2.3). *8 Dec:* XFOIL 6.99 at the CFD section α gives Cd 0.029–0.044 (Ncrit 9) against the CFD back-out's 0.062–0.076 (r 0.35–0.60 m), and the CFD suction side does not recover pressure at the trailing edge (Cp −0.07 at x/c 0.95 vs +0.07 in Badr's panel app and XFOIL), in C1-1 and C1-6 alike (review R2.1–2.2). Mesh refinement (M3) does not close it. The CFD/BEM Cp ratio falls with TSR (0.73 / 0.64 / 0.44 at TSR 5 / 7 / 9, C1-7 / C1-1 / C1-8), as excess drag would cause. **Use CFD for differences between runs, with BEM alongside.**
+3. **Steady flap gain 0.0354 N·m/deg (CFD) — 3.1× the SIL model's 0.0115 (assumed). FLAG for the controls lead.** The − side is steeper; the two sides differ by 11 % of the mean.
 4. With the flap at ±10°, power changes by −9 % / −23 % (limit ≤ 5 %) and peak aerodynamic torsion by ±38 % (limit ≤ 10 %) (CFD). Both fail; the power loss is likely overstated by the separation.
-5. Pitch +1.5°: ΔCt −11.0 % (CFD) against −8.6 % (BEM); ΔCp −4.3 % (CFD) against +1.6 % (BEM). Carl's surface export integrates back to within 0.00 %.
+5. Pitch +1.5°: ΔCt −11.0 % (CFD) against −8.6 % (BEM); ΔCp −4.3 % (CFD) against +1.6 % (BEM). The structures lead's surface export integrates back to within 0.00 %.
 
 ## 2. Why this simulation
 BEM and XFOIL give the design loads but cannot capture the flap's three-dimensional effects (flap ends, hinge cove), the low-Reynolds laminar separation, or the spanwise load shape near the flap. Case 1 gives the steady blade loads the team needs from a 3-D Navier–Stokes model:
-- the root out-of-plane bending moment and its gain per degree of flap (for the controller, Simon);
-- the surface pressures (for the FEM, Carl, Case 3);
+- the root out-of-plane bending moment and its gain per degree of flap (for the controller, the controls lead);
+- the surface pressures (for the FEM, the structures lead, Case 3);
 - the power and torsion penalties of the flap (for the spec check);
 - a check of the BEM Cp/Ct that sized the rotor.
 
@@ -64,7 +64,7 @@ Wall times on the desktop (4 cores), 4000 iterations each, about 1 h 45 min: C1-
 
 **6.2 CFD vs BEM.**
 - Ct: CFD is +9.0% over BEM (0.901 vs 0.826, BEM). This is within the plan's 10–15%.
-- Cp: CFD is −36% under BEM (0.249 vs 0.390, BEM). This is outside the 10–15% target and the 25% stop line. The stop line was waived by Bebo (GATE 4, option 1).
+- Cp: CFD is −36% under BEM (0.249 vs 0.390, BEM). This is outside the 10–15% target and the 25% stop line. The stop line was waived by Badr (GATE 4, option 1).
 - Spanwise (C1-1, `C1_spanwise_loads_C1-1.png`, 25 stations), integrated CFD/BEM ratios:
 
   | Region | Normal force, CFD/BEM | Torque contribution, CFD/BEM |
@@ -91,7 +91,7 @@ The thrust drop agrees within 2.4 points. The power trend has the opposite sign 
 **6.4 Steady flap gain (root out-of-plane moment, one blade, about +x at r = 0.060 m; + = downwind; CFD).**
 - M_oop = 1.755 / 2.128 / 2.462 N·m at δ −10 / 0 / +10°.
 - Slope: +0.0334 N·m/deg on the + side and +0.0374 N·m/deg on the − side; mean **0.0354 N·m/deg**. The asymmetry is 11% (the − side is steeper).
-- **⚠ FLAG FOR SIMON: the CFD gain is 3.1× the SIL model's 0.0115 N·m/deg (+207%, well over the 30% flag) and above the expected range 0.01–0.025 N·m/deg.**
+- **⚠ FLAG FOR CTRL: the CFD gain is 3.1× the SIL model's 0.0115 N·m/deg (+207%, well over the 30% flag) and above the expected range 0.01–0.025 N·m/deg.**
 - CFD thrust response is well resolved (±2.3–2.5 N for ±10°). The coarse-mesh Cp offset is a torque issue more than a thrust issue, so the M_oop gain is the more reliable of the two.
 
 **6.5 Specs with the flap (CFD).**
@@ -115,7 +115,7 @@ Torsion is aerodynamic only (no inertia) and small in absolute terms: −0.016 N
 
 - The turbulence model barely matters at this mesh. The spanwise loads and the section pressures at r = 0.35 and 0.516 m overlay almost exactly. The torque difference (+3.3 %) is smaller than C1-1's own last-500-iteration torque band (4.8 %).
 - **So the Cp shortfall against BEM (−36 %) is not a transition-model artefact.** A fully turbulent boundary layer recovers only 0.008 of the 0.14 gap. The separated, drag-heavy outboard flow appears with both models. This points to the mesh resolution (and the Student cell limit) more than to the laminar-bubble modelling.
-- Thrust and M_oop are insensitive (< 0.5 %), so the flap gain and Carl's loads do not depend on the transition choice.
+- Thrust and M_oop are insensitive (< 0.5 %), so the flap gain and the structures lead's loads do not depend on the transition choice.
 
 **6.6a Cp and Ct vs TSR (C1-7, C1-1, C1-8; CFD vs BEM rerun 5 m/s, 1.225 kg/m³, hub 0.130 m; `C1_cp_ct_vs_tsr.png`, `C1_tsr_curve.csv`).**
 
@@ -141,7 +141,7 @@ Torsion is aerodynamic only (no inertia) and small in absolute terms: −0.016 N
 | y+ ≈ 1 | **PASS (mean)**: mean 1.8–2.0; max 60–75 at the LE and TE (CFD) |
 | Cp/Ct within 25% of BEM | Ct **PASS** (+9%); Cp **FAIL** (−36%; waived, GATE 4 option 1) |
 | Cp/Ct within the plan's 10–15% | Ct **PASS**; Cp **FAIL** |
-| Carl's export integrates to within 1% | **PASS**: 0.00% vs the Fluent thrust monitor at the same iteration (C1-1, C1-2, C1-5) |
+| The structures lead's export integrates to within 1% | **PASS**: 0.00% vs the Fluent thrust monitor at the same iteration (C1-1, C1-2, C1-5) |
 | Flap gain vs 0.0115 (30% flag) | **FLAG**: 0.0354 N·m/deg, +207% |
 | Mesh trend (M1–M3) | Thrust −6.7% then −0.6% (converging). Torque −0.8% then −25% (not converging). Labelled "sensitivity trend, not a converged GCI" (`C1_mesh_trend.png`). |
 
@@ -159,8 +159,8 @@ Torsion is aerodynamic only (no inertia) and small in absolute terms: −0.016 N
 - *Added (7 Dec review, R3):* the CFD inflow is a quiet-tunnel case (Tu ≈ 0.07 % of W, Ncrit ≈ 9). The rig has 1.8–2.0 % of W (Ncrit ≈ 1) and an integral length scale close to the chord, so the C1-1 bubble is not expected on the rig.
 - The steady runs oscillate (torque band 1.8–4.8 %). Means over 500 iterations are used, and the root moments are final-iteration values.
 - Uniform inflow only. The 1P load amplitude must come from OpenFAST.
-- Torsion is aerodynamic only. The inertial and centrifugal parts are not included. *Added (7 Dec review, R5):* in absolute terms the flap changes root torsion by −6.0 / +5.8 mN·m at +10 / −10° (CFD); an assumed centrifugal (propeller) moment is 2–5 mN·m, the same order. *8 Dec:* Bebo set the spec basis to CFD, with BEM as a lower bound. Proposed spec: |ΔT| ≤ 6 mN·m at ±10° or elastic twist ≤ 0.25°; the CFD values sit at that limit, and the twist (0.08–0.43°, assumed GJ) needs Carl's section properties.
-- The flap gain is 3× the SIL model's. Simon should retune before trusting the loop gains (see also Case 2).
+- Torsion is aerodynamic only. The inertial and centrifugal parts are not included. *Added (7 Dec review, R5):* in absolute terms the flap changes root torsion by −6.0 / +5.8 mN·m at +10 / −10° (CFD); an assumed centrifugal (propeller) moment is 2–5 mN·m, the same order. *8 Dec:* Badr set the spec basis to CFD, with BEM as a lower bound. Proposed spec: |ΔT| ≤ 6 mN·m at ±10° or elastic twist ≤ 0.25°; the CFD values sit at that limit, and the twist (0.08–0.43°, assumed GJ) needs the structures lead's section properties.
+- The flap gain is 3× the SIL model's. The controls lead should retune before trusting the loop gains (see also Case 2).
 
 ## 10. Figure and data index
 - `figures\`: mesh trend, convergence per run, Cp/Ct vs BEM, spanwise loads per run and flap overlay, section Cp at 5 radii, flap gain, pitch effect, specs.
@@ -175,7 +175,7 @@ Torsion is aerodynamic only (no inertia) and small in absolute terms: −0.016 N
   - `C1_wallshear_<run>_suction.png`: separation map.
   - `C1_flap_compare.png`: mid-flap section Cp at 0 and ±10°.
   - `C1_tipvortex_C1-1.png`: the wake plane. The coarse far field does not resolve a distinct tip vortex.
-- For Carl: `..\Case1_pressure_for_Case3\`.
+- For the structures lead: `..\Case1_pressure_for_Case3\`.
 - Scripts: `C:\FlapJacks_CFD\scripts\case1_*.py`, `post_case1.py`. Commands are in `RUN_LOG.md`.
 - `figures\` index:
   - `C1_mesh_trend.png`: torque, thrust and M_oop vs cells (M1–M3).
@@ -203,4 +203,4 @@ Original CFD numbers are unchanged. Text edits only, from the review follow-up (
 
 ## Revisions (8 Dec review follow-up)
 - §1 item 2: XFOIL 6.99 drag and the panel-app / XFOIL / CFD Cp overlay added (R2.1–2.2); the drag excess is called mostly numerical.
-- §9: the torsion spec basis is CFD (Bebo, 8 Dec) and the proposed absolute limit is stated.
+- §9: the torsion spec basis is CFD (Badr, 8 Dec) and the proposed absolute limit is stated.

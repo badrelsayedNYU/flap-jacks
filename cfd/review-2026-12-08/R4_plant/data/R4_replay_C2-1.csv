@@ -1,4 +1,4 @@
-t_s,flap_deg,CFD_delta_Nm,FOPDT ZOH1ms,FOPDT continuous,FOPDT Simon,step lead-lag ZOH1ms,step lead-lag continuous,step lead-lag Simon,1P-matched lead-lag ZOH1ms,1P-matched lead-lag continuous,1P-matched lead-lag Simon
+t_s,flap_deg,CFD_delta_Nm,FOPDT ZOH1ms,FOPDT continuous,FOPDT the controls lead,step lead-lag ZOH1ms,step lead-lag continuous,step lead-lag the controls lead,1P-matched lead-lag ZOH1ms,1P-matched lead-lag continuous,1P-matched lead-lag the controls lead
 -0.0188502,0.0,-0.0238592623079108,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 -0.01822186,0.0,-0.0048021720741107,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
 -0.01759352,0.0,-0.0144829652467435,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0

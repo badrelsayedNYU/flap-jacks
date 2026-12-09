@@ -1,4 +1,4 @@
-# panel Cp, SD7062, alpha 4.09 deg, M 0, 160 panels: Bebo's vortex-panel app (https://vortex-panel-solver.streamlit.app), 8 Dec 2026.
+# panel Cp, SD7062, alpha 4.09 deg, M 0, 160 panels: Badr's vortex-panel app (https://vortex-panel-solver.streamlit.app), 8 Dec 2026.
 # The app has no Cp export: values DIGITISED from its 'Surface pressure' plot (1303x903 px; gridlines Cp -1.5..1.0, x/c 0..1; ~0.004 in Cp, 0.001 in x/c).
 # Input file: inputs\sd7062.dat with its last point 1.00001 0.0 changed to 1.0 0.0 (with the original file the app returned non-physical Cp: |Cp| to 27, alpha_L0 -15.4 deg).
 # App summary at this input: cl_alpha 0.122 /deg, alpha_L0 -4.033 deg, cm0 -0.0975 -> Cl(4.09) = 0.991 (panel).
