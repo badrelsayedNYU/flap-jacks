@@ -1,0 +1,90 @@
+{
+ "run": "C2-1-long",
+ "source_run": "C2-1-long",
+ "time_scheme": "second-order implicit",
+ "wall_min": 169.53902104298274,
+ "cells": 278044,
+ "dt": 0.00062834,
+ "rev": 4.194457489166667,
+ "consistency": [
+  {
+   "quantity": "torque_Nm",
+   "C2_hold_mean": 0.4270804982416883,
+   "C2_hold_min": 0.41710792180562367,
+   "C2_hold_max": 0.4416146220600534,
+   "C1_1": 0.427458808531837,
+   "C1_1_source": "C1-1 mean of last 500 it",
+   "diff_pct": -0.08850216268745381,
+   "within_2pct": true
+  },
+  {
+   "quantity": "thrust_N",
+   "C2_hold_mean": 17.43288403270972,
+   "C2_hold_min": 17.335890174840856,
+   "C2_hold_max": 17.473056665933637,
+   "C1_1": 17.195353854204818,
+   "C1_1_source": "C1-1 mean of last 500 it",
+   "diff_pct": 1.3813625501333693,
+   "within_2pct": true
+  },
+  {
+   "quantity": "M_oop_Nm",
+   "C2_hold_mean": 2.149629675990477,
+   "C2_hold_min": 2.13778325096102,
+   "C2_hold_max": 2.15424242003987,
+   "C1_1": 2.128435440760739,
+   "C1_1_source": "C1-1 final iteration (surface export)",
+   "diff_pct": 0.9957659426194532,
+   "within_2pct": true
+  }
+ ],
+ "metrics": {
+  "run": "C2-1-long",
+  "final_dM_Nm": 0.3300035605210609,
+  "t63_ms": 1.88430275637443,
+  "t90_ms": 2.748710013653689,
+  "overshoot_pct": 26.93094490940544,
+  "K_Nm_per_deg": 0.03403942549275358,
+  "tau_ms": 0.010000000000000002,
+  "tau_d_ms": 3.2715323916963713e-21,
+  "fit_R2": 0.7982748635180463,
+  "peak_dM_Nm": 0.41887663760406424,
+  "t_peak_ms": 33.93036000000001,
+  "drift_last_Nm_per_rev": 0.003914636019643749,
+  "model2_Kss_Nm_per_deg": 0.03254459248049958,
+  "model2_initial_gain_Nm_per_deg": 0.04137493842006457,
+  "model2_b": 0.27133066560461766,
+  "model2_tau_fast_ms": 0.5079870861147829,
+  "model2_tau_inflow_ms": 78.48991406218894,
+  "model2_R2": 0.9730150444150348,
+  "baseline_M_oop_Nm": 2.1522662162077637,
+  "t_ref": "from the start of the 5-step ramp (ramp lasts 3.14 ms)",
+  "source": "CFD"
+ },
+ "hinge": {
+  "run": "C2-1-long",
+  "window": "after ramp start (steps 31-755)",
+  "peak_Nm": 0.00096106077027781,
+  "peak_signed_Nm": -0.00096106077027781,
+  "rms_Nm": 0.0008503584849230412,
+  "settled_mean_Nm": -0.000850307594224076,
+  "hold_mean_Nm": -0.00044233158783726125,
+  "source": "CFD (aerodynamic only; no inertia or friction)"
+ },
+ "quasisteady": {
+  "quantity": "settled dM_oop / d(delta)",
+  "C2_1": 0.03300035605210609,
+  "C1_steady_plus10": 0.03335506576595506,
+  "C1_steady_minus10": 0.0373556613357227,
+  "C1_steady_mean": 0.035355363550838875,
+  "SIL_model": 0.0115,
+  "diff_vs_C1_plus10_pct": -1.0634358101341612
+ },
+ "residual_orders_median": {
+  "continuity": 0.595760937094998,
+  "x-velocity": 0.8318115119264873,
+  "k": 0.6148568284626501,
+  "omega": 1.0059256205407985
+ },
+ "inner_iterations": 15
+}

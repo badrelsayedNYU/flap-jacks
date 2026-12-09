@@ -1,0 +1,9 @@
+﻿quantity,CAD_R3_convention,aero_convention_used_in_CFD,source
+flap +delta,TE moves toward local -Z about the hinge pin,+delta (TE toward pressure side; adds lift and torque),geometry (R3 STEP + corrected-blade build)
+flap -delta,TE moves toward local +Z,-delta (TE toward suction side; sheds lift),geometry
+pressure side,+Z on R3 as built (twist inverted),-Z (upwind) on the corrected CFD blade,geometry
+suction side,+Z,+Z (downwind),geometry
+rotation,about +Z (CCW seen from +Z),same,geometry
+wind direction,toward +Z,same,assumed from R3 frame
+pitch +,not defined in CAD,nose into the wind (LE toward -Z) = feathering direction; reduces AoA,assumed (BEM convention theta+pitch)
+status,,CAD +delta = aero +delta; to be confirmed by the sign of Delta-torque in C1 flap runs,

@@ -1,0 +1,3 @@
+cad_flap_deg,aero_flap_deg,TE_moves_toward,lift_change
+10,10,"pressure side (-Z, upwind)","increase: CFD thrust +2.31 N, M_oop +0.3336 N.m"
+-10,-10,"suction side (+Z, downwind)","decrease: CFD thrust -2.50 N, M_oop -0.3736 N.m"

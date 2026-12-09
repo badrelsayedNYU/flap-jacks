@@ -1,0 +1,22 @@
+line,step,kind,text
+19270,532,mut_limited,turbulent viscosity limited to viscosity ratio of 1.000000e+05 in 304 cells
+19275,532,mut_limited,turbulent viscosity limited to viscosity ratio of 1.000000e+05 in 120 cells
+19278,532,mut_limited,turbulent viscosity limited to viscosity ratio of 1.000000e+05 in 64 cells
+19281,532,mut_limited,turbulent viscosity limited to viscosity ratio of 1.000000e+05 in 54 cells
+19286,532,mut_limited,turbulent viscosity limited to viscosity ratio of 1.000000e+05 in 149 cells
+19300,533,mut_limited,turbulent viscosity limited to viscosity ratio of 1.000000e+05 in 429 cells
+19305,533,mut_limited,turbulent viscosity limited to viscosity ratio of 1.000000e+05 in 6626 cells
+19308,533,mut_limited,turbulent viscosity limited to viscosity ratio of 1.000000e+05 in 26560 cells
+19311,533,mut_limited,turbulent viscosity limited to viscosity ratio of 1.000000e+05 in 117802 cells
+19316,533,reversed_flow,Reversed flow on 1350 faces (100.0% area) of pressure-outlet 9.
+19318,533,mut_limited,turbulent viscosity limited to viscosity ratio of 1.000000e+05 in 161349 cells
+19321,533,mut_limited,turbulent viscosity limited to viscosity ratio of 1.000000e+05 in 207449 cells
+19325,533,mut_limited,turbulent viscosity limited to viscosity ratio of 1.000000e+05 in 249678 cells
+19332,533,AMG_divergence,Divergence detected in AMG solver: k
+19333,533,mut_limited,turbulent viscosity limited to viscosity ratio of 1.000000e+05 in 95100 cells
+19335,533,AMG_divergence,Divergence detected in AMG solver: k
+19336,533,AMG_divergence,Divergence detected in AMG solver: k
+19337,533,AMG_divergence,Divergence detected in AMG solver: k
+19348,533,FPE,Error at Node 1: floating point exception
+19350,533,FPE,Error at Node 2: floating point exception
+19352,533,FPE,Error at Node 3: floating point exception

@@ -1,0 +1,7 @@
+flap_deg,region,dQ_pct_CFD,dQ_pct_BEM,source
+10.0,inboard r<0.460,2.3828943366996396,0.0,CFD C1_spanwise (Ft r integrated) / BEM + XFOIL increments
+10.0,flap span,-11.580385362179364,-6.4834408628778855,CFD C1_spanwise (Ft r integrated) / BEM + XFOIL increments
+10.0,outboard r>0.572,-0.5533349240005894,0.0,CFD C1_spanwise (Ft r integrated) / BEM + XFOIL increments
+-10.0,inboard r<0.460,-8.524898208693426,0.0,CFD C1_spanwise (Ft r integrated) / BEM + XFOIL increments
+-10.0,flap span,-10.828176922474956,-1.1429833659968183,CFD C1_spanwise (Ft r integrated) / BEM + XFOIL increments
+-10.0,outboard r>0.572,-2.233671254164179,0.0,CFD C1_spanwise (Ft r integrated) / BEM + XFOIL increments

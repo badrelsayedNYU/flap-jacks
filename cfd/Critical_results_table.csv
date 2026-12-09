@@ -1,0 +1,24 @@
+Case,Quantity,Value,Unit,Source,Target / reference,Pass/fail
+5,"Mean speed at the rotor, 1.5 m, option a (standard, low)",2.33,m/s,CFD,5.0 (design) / 5.66 (rated),FAIL
+5,"Mean speed at the rotor, 1.5 m, option a (standard, high)",2.77,m/s,CFD,5.0 (design) / 5.66 (rated),FAIL
+5,"Mean speed at the rotor, 1.5 m, option b (high-velocity, low)",2.79,m/s,CFD,5.0 (design) / 5.66 (rated),FAIL
+5,"Mean speed at the rotor, 1.5 m, option b (high-velocity, high)",3.32,m/s,CFD,5.0 (design) / 5.66 (rated),FAIL
+5,Usable core diameter (±10 %) at 1.5 m / 2.0 m (C5-a-hi),0.45 / 0.46,m,CFD,rotor 1.26 m,FAIL
+5,Flow per fan needed for 5.0 / 5.66 m/s,2609 / 2954,CFM,CFD,"box-fan free-air rating 2,000 / 2,390",exceeds
+5,Turbulence intensity at the rotor plane (fan exit 10 % / 20 %),10.4 / 11.9,%,CFD (indicative),measure on the rig,—
+1,Cp / Ct at D7,0.249 / 0.901,—,CFD,BEM 0.390 / 0.826; Cp ≥ 0.30; Ct 0.692–0.846,"FAIL (Cp −36 %, Ct above band)"
+1,Cp / Ct at pitch +1.5°,0.238 / 0.801,—,CFD,BEM 0.411 / 0.777,ΔCt matches BEM within 2.4 pts; ΔCp sign differs
+1,Cp at TSR 5 / 7 / 9 (C1-7 / C1-1 / C1-8),0.261 / 0.249 / 0.127,—,CFD,BEM 0.356 / 0.390 / 0.291,FAIL (< 0.30 at all three)
+1,Ct at TSR 5 / 7 / 9 (C1-7 / C1-1 / C1-8),0.653 / 0.901 / 1.129,—,CFD,BEM 0.601 / 0.826 / 0.951,—
+1,Fully turbulent SST vs Transition SST at D7 (C1-6 vs C1-1): ΔCp / ΔCt / ΔM_oop,+3.3 / -0.1 / -0.4,%,CFD,C1-1 torque band 4.8 %,insensitive
+1,"Steady flap gain ΔM_root,oop/Δδ (+10 / −10 / mean)",0.0334 / 0.0374 / 0.0354,N·m/deg,CFD,SIL 0.0115 (assumed); expected 0.01–0.025,FLAG (3.1× SIL)
+1,"Up/down flap asymmetry (− minus + side, over the mean; − side steeper)",11,%,CFD,—,—
+1,Power change with flap +10° / −10°,-9.1 / -22.9,%,CFD,≤ 5 %,FAIL
+1,Peak torsion change with flap +10° / −10° (aero only),+38 / -37,%,CFD,≤ 10 %,FAIL
+1,"Root torsion change with flap +10° / −10°, absolute (aero only; added 7 Dec review)",-6.0 / +5.8,mN·m,CFD,"proposed |ΔT| ≤ 6 mN·m or twist ≤ 0.25° (CFD basis, Bebo 8 Dec); old 10 % = 1.56 mN·m",AT LIMIT (twist needs Carl's GJ)
+2,"Step response K, τ, τd (first-order + delay form)","0.0361, 0.02, 0.00","N·m/deg, ms, ms",CFD,"τ, τd below dt (0.63 ms)",—
+2,Lead-lag model: K_ss / gain at 1P / τ_f / τᵢ,0.0295 / 0.0407 / 0.4 / 147,"N·m/deg, N·m/deg, ms, ms",CFD,SIL 0.0115 N·m/deg,FLAG
+2,Time to 63 % / 90 % (from ramp start),1.9 / 2.8,ms,CFD,1P period 113 ms,—
+2,Hinge moment peak / RMS (aero only),0.96 / 0.85,N·mm,CFD,"D131MW, arm ≥ 8.97 mm",—
+2,1P sinusoid ±10° (C2-2): M_oop gain / phase / amplitude ratio vs steady,0.0457 / -0.6 / 1.29,"N·m/deg, deg, —",CFD (steps 172–531; diverged at 532; collective flap),"Theodorsen 0.94 / -5.1° (hand calc, k = 0.035)",FLAG (4.0× SIL)
+2,C2-2 second harmonic: M_oop / thrust / torque,2.9 / 2.9 / 25,%,CFD,—,—

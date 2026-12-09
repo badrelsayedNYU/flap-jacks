@@ -1,0 +1,9 @@
+Re,delta_deg,dCl_XFOIL,dCl_per_deg,frozen_wake_Nm_per_deg,quasi_steady_Nm_per_deg,source
+50000,-10,-0.2865,0.02865,0.027091788494637517,0.018615676893828263,"XFOIL (inputs\flap_results.csv, alpha 4, Ncrit 5) + BEM strip model"
+50000,-5,-0.1846,0.036919999999999994,0.03491200108977372,0.0239892073619595,"XFOIL (inputs\flap_results.csv, alpha 4, Ncrit 5) + BEM strip model"
+50000,5,0.21240000000000003,0.042480000000000004,0.04016960472084474,0.027601883226869975,"XFOIL (inputs\flap_results.csv, alpha 4, Ncrit 5) + BEM strip model"
+50000,10,0.39459999999999995,0.039459999999999995,0.03731385598598242,0.025639602451325072,"XFOIL (inputs\flap_results.csv, alpha 4, Ncrit 5) + BEM strip model"
+70000,-10,-0.3216,0.03216,0.030410887189792065,0.02089634097401456,"XFOIL (inputs\flap_results.csv, alpha 4, Ncrit 5) + BEM strip model"
+70000,-5,-0.1916,0.03832,0.03623585811918009,0.02489887394664918,"XFOIL (inputs\flap_results.csv, alpha 4, Ncrit 5) + BEM strip model"
+70000,5,0.21989999999999998,0.04398,0.04158802296663728,0.028576525996180352,"XFOIL (inputs\flap_results.csv, alpha 4, Ncrit 5) + BEM strip model"
+70000,10,0.40349999999999997,0.04035,0.03815545081181933,0.02621789049444923,"XFOIL (inputs\flap_results.csv, alpha 4, Ncrit 5) + BEM strip model"
