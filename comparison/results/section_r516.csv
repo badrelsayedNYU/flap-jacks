@@ -1,0 +1,8 @@
+label,Cl,Cd,source
+"CFD C1-1 back-out, Re 70k",0.8879069690495014,0.0629987836346126,"CFD (coarse mesh, Student licence)"
+"XFOIL Ncrit 9, Re 70k",0.835,0.02885,XFOIL
+"XFOIL Ncrit 1.2, Re 70k",0.7973,0.02123,XFOIL
+"XFOIL tripped x/c 0.05, Re 70k",0.7534,0.02738,XFOIL
+"BEM polar set (Ncrit 5), Re 70k",0.8418213702793614,0.0214425853880709,XFOIL (BEM input)
+"UIUC tunnel, Re 60k, 3.9 deg",0.528,0.0578,UIUC LSAT Vol 3 (wind tunnel)
+"UIUC tunnel, Re 99k, 3.9 deg",0.848,0.0242,UIUC LSAT Vol 3 (wind tunnel)

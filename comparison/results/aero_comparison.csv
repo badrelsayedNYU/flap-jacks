@@ -1,0 +1,16 @@
+group,quantity,CFD,model,model_name,unit,ratio_CFD_over_model,within_15pct,source
+"Rotor, D7","Cp, TSR 5",0.2609949477872593,0.3404538058403178,"BEM, XFOIL polars",-,0.7666089886792838,False,"CFD Case 1 (coarse mesh, Ansys Student licence); BEM case E"
+"Rotor, D7","Cp, TSR 7",0.2487489174996174,0.391046020578176,"BEM, XFOIL polars",-,0.6361116196294055,False,"CFD Case 1 (coarse mesh, Ansys Student licence); BEM case E"
+"Rotor, D7","Cp, TSR 9",0.1266288692815987,0.3104794256134052,"BEM, XFOIL polars",-,0.4078494703197215,False,"CFD Case 1 (coarse mesh, Ansys Student licence); BEM case E"
+"Rotor, D7","Cp, TSR 7",0.2487489174996174,0.1514438162550498,"BEM, UIUC polars",-,1.6425161729990612,False,"CFD Case 1 (coarse mesh, Ansys Student licence); BEM UIUC sensitivity"
+"Rotor, D7","Ct, TSR 5",0.6531478605562039,0.5826459889030291,"BEM, XFOIL polars",-,1.1210029297308155,True,"CFD Case 1 (coarse mesh, Ansys Student licence); BEM case E"
+"Rotor, D7","Ct, TSR 7",0.900604357768122,0.8163157313550615,"BEM, XFOIL polars",-,1.10325493332481,True,"CFD Case 1 (coarse mesh, Ansys Student licence); BEM case E"
+"Rotor, D7","Ct, TSR 9",1.12923593928817,0.9427078795433638,"BEM, XFOIL polars",-,1.1978641144223363,False,"CFD Case 1 (coarse mesh, Ansys Student licence); BEM case E"
+"Rotor, D7","Ct, TSR 7",0.900604357768122,0.6400695273383664,"BEM, UIUC polars",-,1.407041453001443,False,"CFD Case 1 (coarse mesh, Ansys Student licence); BEM UIUC sensitivity"
+"Rotor, D7",dCt at +1.5 deg pitch,-11.012823519102033,-9.203652583870293,"BEM, XFOIL polars",%,1.1965709720945328,False,"CFD Case 1 (coarse mesh, Ansys Student licence) C1-4 vs C1-1; BEM case E"
+"Flap, D7",Root moment gain,0.03535536355083888,0.020865231500482,"BEM, XFOIL flapped polars",N*m/deg,1.6944630377104681,False,"CFD Case 1 (coarse mesh, Ansys Student licence) C1-2/C1-3; BEM step 5"
+"Flap, D7","On-flap dFn/d(delta), mean",0.5970051014609722,0.37263848813935235,"BEM, XFOIL flapped polars",N/m/deg,1.6021026288559743,False,"CFD Case 1 (coarse mesh, Ansys Student licence) spanwise; BEM interpolated"
+"Flap, D7","Hinge moment, delta 0 deg",0.4760873965793,0.1754651875093141,XFOIL Ch + BEM W (hand calc),N*mm,2.713286910852491,False,"CFD Case 1 (coarse mesh, Ansys Student licence); XFOIL step 4"
+"Flap, D7","Hinge moment, delta 10 deg",1.09948056097,0.4220113811626607,XFOIL Ch + BEM W (hand calc),N*mm,2.6053339081540425,False,"CFD Case 1 (coarse mesh, Ansys Student licence); XFOIL step 4"
+"Section r 0.516 m, alpha 4.1","Section Cl, r 0.516 m",0.8879069690495014,0.835,XFOIL Ncrit 9,-,1.0633616395802412,True,CFD section back-out (C1-1); XFOIL R2.1
+"Section r 0.516 m, alpha 4.1","Section Cd, r 0.516 m",0.0629987836346126,0.02885,XFOIL Ncrit 9,-,2.1836666771096223,False,CFD section back-out (C1-1); XFOIL R2.1

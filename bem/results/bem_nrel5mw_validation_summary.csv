@@ -1,0 +1,5 @@
+item,BEM_17el,BEM_60el,reference,source
+Cp max,0.4929444877817978,0.49168337450010685,0.482,"BEM vs Jonkman et al. 2009 (NREL/TP-500-38060), FAST with AeroDyn"
+TSR at Cp max,7.7475,7.7475,7.55,"BEM vs Jonkman et al. 2009 (NREL/TP-500-38060), FAST with AeroDyn"
+"Mechanical power at 11.4 m/s, 12.1 rpm, MW",5.513084548248843,5.49727619698188,5.29661,"BEM vs Jonkman et al. 2009 (NREL/TP-500-38060), FAST with AeroDyn"
+"Thrust at 11.4 m/s, 12.1 rpm, kN (BEM only)",749.9184350971527,748.7500335368082,,"BEM vs Jonkman et al. 2009 (NREL/TP-500-38060), FAST with AeroDyn"

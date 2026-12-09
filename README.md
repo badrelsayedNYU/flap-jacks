@@ -16,7 +16,9 @@ This is my part of **Flap Jacks**, a five-person NYU Tandon senior design team (
 | **Case 2, moving flap** | How fast does the root moment respond when the flap moves, and what transfer function should the controller use? | Transient, dynamic-mesh flap (0→10° step in 3.1 ms, and a ±10° sinusoid at the 1P frequency) |
 | **Case 5, fan-wall rig** | Can a 3 × 3 wall of box fans produce the test wind speed? | Steady RANS, k-ω SST, assumed fan curves and straightener losses |
 | **XFOIL flap authority** | How much lift does the SD7062 airfoil gain per degree of flap at the model's Reynolds numbers? | XFOIL viscous and inviscid polars, Re 50k and 70k |
-| **BEM** | What do Cp and Ct look like across tip-speed ratio, as a baseline for the CFD? | Steady BEM on the XFOIL polars |
+| **XFOIL study** | What are the SD7062's polars at the rotor's Reynolds numbers and at rig turbulence? Is there a laminar bubble? What hinge moment does the flap see, and does XFOIL match wind-tunnel data? | XFOIL 6.99, Re 20k–85k, Ncrit 1 and 5, 88 flapped polars; UIUC wind-tunnel SD7062 data |
+| **BEM** | What are Cp, Ct, the pitch response and the flap gain at the design and rig operating points, and which 1P/2P loads must the flap controller reject? | Steady BEM on the XFOIL polars; unsteady, azimuth-stepped BEM with Øye dynamic inflow; validated on the NREL 5-MW rotor |
+| **Three-way comparison** | Where do CFD, BEM and XFOIL agree, where do they not, and why? | Ratios of every shared quantity, and a section-level check against the wind tunnel |
 
 All CFD runs used the Ansys Student licence: coarse meshes of 159k–587k cells, under the 1,048,576-cell cap.
 
@@ -29,6 +31,28 @@ Every number below is taken from the reports in this repo and labelled with its 
 **Flap authority (Cases 1 and 2).** The steady flap gain is 0.0354 N·m/deg (Case 1, CFD), 3.1× the 0.0115 N·m/deg that the original control model assumed. A 0→10° flap step moves the root moment with t63 = 1.9 ms and t90 = 2.8 ms. It peaks at 0.419 N·m at 34 ms, then relaxes over about one revolution as the rotor's induced inflow catches up. The fitted transfer function has K_ss = 0.0295 N·m/deg steady and 0.0407 N·m/deg at 1P and above, with τ_f = 0.4 ms and τᵢ = 147 ms. A direct 1P sinusoid (±10° at 8.84 Hz) gives 0.0457 N·m/deg at −0.6° phase. That is an amplitude ratio of 1.29 over the steady slope, against Theodorsen's 2D prediction of 0.94 at −5.1°: the rotor's dynamic inflow raises the gain and cancels the 2D lag.
 
 **Airfoil flap authority (XFOIL).** On the SD7062 at α = 4°, the viscous lift slope with flap angle is 0.040 per degree at Re 50k and 0.042 at Re 70k. The inviscid value is 0.065, so viscous effects leave about 64 % of the inviscid authority.
+
+**Section data against the wind tunnel (XFOIL, 9 Dec).**
+- At Re 100k, XFOIL matches the UIUC wind-tunnel SD7062 lift: ΔCl within ±0.06.
+- At Re 60k it does not. At 4° the tunnel section reaches only Cl 0.53 with Cd 0.058; XFOIL gives Cl 0.76–0.81 and Cd 0.024–0.036.
+- The rotor sections run at Re 35k–71k, so this is the largest uncertainty in the whole study.
+- At TSR 7, BEM gives Cp 0.151 with the tunnel polars and 0.391 with the XFOIL polars. The CFD's 0.249 lies between the two.
+
+**Three-way comparison (9 Dec).**
+- **Thrust agrees, power does not.** CFD/BEM Ct is 1.10–1.12 at TSR 5–7; CFD/BEM Cp is 0.41–0.77.
+- **Why:** at the flap mid-span section, the CFD has XFOIL's lift (Cl 0.888 against 0.835) but wind-tunnel-level drag (Cd 0.063, against 0.029 from XFOIL and 0.058 from the tunnel at Re 60k). That puts its Cp between the two BEM curves.
+- **The flap is consistently stronger in CFD:**
+  - root-moment gain 1.69× BEM, of which 1.60× is on the flap span itself; BEM cannot model the load that spills past the flap ends;
+  - hinge moment 2.6–2.7× XFOIL.
+- Write-up: [`comparison/AERO_COMPARISON.md`](comparison/AERO_COMPARISON.md).
+
+**Unsteady loads for the controller (BEM, 9 Dec).** Root-moment disturbance per blade:
+- **Fan-wall rig at 320 rpm:** 1P 0.015, 2P 0.018 and 4P 0.059 N·m. The 3 × 3 fan pattern is what drives 4P.
+- **10 % turbulence:** adds about 0.02–0.03 N·m at 1P and 2P.
+- **The control model's assumed 0.12 N·m 1P:** matches an outdoor 0.2 shear exponent (0.119 N·m), which the rig cannot produce.
+- **BEM flap gain:** 0.021 N·m/deg at the design point and 0.008–0.009 at rig speed.
+
+**BEM solver check.** On the NREL 5-MW reference rotor, with NREL's own blade and airfoil tables, the in-house BEM gives Cp max 0.493 at TSR 7.75. The published value is 0.482 at TSR 7.55, so BEM is 2.3 % high. The model-scale gaps above therefore come from the section data and the CFD mesh, not from the solver.
 
 **Test rig (Case 5).** No 3 × 3 box-fan wall reaches the 5.0 m/s design speed. The best option gives a disc-mean speed of 3.32 m/s at 1.5 m. Reaching 5.0 m/s would need about 2,609 CFM per fan at about 36 Pa, which is above the free-air rating of any 20-inch box fan (CFD with assumed fan curves).
 
@@ -51,6 +75,17 @@ Every number below is taken from the reports in this repo and labelled with its 
 <td width="50%" valign="top"><img src="cfd/Presentation_figures/07_C5_U_rotorplane_C5-b-hi_1p5m.png" alt="Fan wall velocity at the rotor plane"><br><sub>Case 5: axial velocity at the rotor plane, 1.5 m from the flow straightener. The nine fan jets have not yet merged.</sub></td>
 <td width="50%" valign="top"><img src="cfd/review-2026-12-08/R2_drag/figures/R2_cp_overlay_r516.png" alt="Cp overlay CFD vs XFOIL vs panel"><br><sub>8 Dec review: section Cp at r = 516 mm from the CFD, XFOIL and a panel method. The CFD does not recover pressure at the trailing edge.</sub></td>
 </tr>
+<tr>
+<td width="50%" valign="top"><img src="xfoil/results/figures/validation_uiuc.png" alt="XFOIL vs UIUC wind tunnel"><br><sub>XFOIL against the UIUC wind-tunnel SD7062 data at Re 60k and 100k.</sub></td>
+<td width="50%" valign="top"><img src="bem/results/figures/bem_uiuc_sensitivity.png" alt="BEM with XFOIL vs UIUC polars"><br><sub>BEM Cp and Ct with XFOIL polars and with wind-tunnel polars. CFD Case 1 lies between them.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="bem/results/figures/bem_unsteady_azimuth.png" alt="Unsteady BEM root moment vs azimuth"><br><sub>Unsteady BEM: root moment against azimuth for shear, yaw and the fan-wall inflow.</sub></td>
+<td width="50%" valign="top"><img src="bem/results/figures/bem_nrel5mw_validation.png" alt="NREL 5-MW validation"><br><sub>BEM solver check on the NREL 5-MW rotor against the published peak Cp.</sub></td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><img src="comparison/results/figures/aero_comparison.png" alt="CFD vs BEM vs XFOIL"><br><sub>Left: CFD against BEM and XFOIL for every shared quantity. Right: the SD7062 section near 4° from the CFD, XFOIL and the wind tunnel.</sub></td>
+</tr>
 </table>
 
 ## Repository layout
@@ -68,14 +103,25 @@ Every number below is taken from the reports in this repo and labelled with its 
 | [`cfd/Presentation_figures/`](cfd/Presentation_figures/) | Summary figures |
 | [`xfoil/`](xfoil/) | SD7062 inputs, XFOIL polars, BEM code and results, run logs, and the flap authority script |
 | [`xfoil/flap-authority/`](xfoil/flap-authority/) | Flap authority report (PDF), results CSV and figures |
-| [`bem/`](bem/) | Rotor performance report (PDF) and Cp/Ct sweeps |
+| [`bem/`](bem/) | Rotor performance report (PDF) and Cp/Ct sweeps (30 Nov) |
+| [`xfoil/XFOIL_report.md`](xfoil/XFOIL_report.md), [`xfoil/scripts/`](xfoil/scripts/), [`xfoil/results/`](xfoil/results/) | XFOIL study (9 Dec): polar sets, rig polars and bubble check, flapped polars, hinge moment, wind-tunnel validation |
+| [`bem/BEM_report.md`](bem/BEM_report.md), [`bem/scripts/`](bem/scripts/), [`bem/results/`](bem/results/) | BEM study (9 Dec): operating points, pitch, flap gain, unsteady loads and load time series, wind-tunnel sensitivity, NREL 5-MW check |
+| [`comparison/`](comparison/) | CFD vs BEM vs XFOIL comparison, and the comparison figure above |
 
 ## Running the scripts
 
 - **BEM:** `python flapjacks_bem.py --blade FlapJacks_blade_stations_from_qpr.csv --polar sd7062_re70k.pol`, run inside [`xfoil/1 - Inputs and code/`](xfoil/1%20-%20Inputs%20and%20code/), with the polars from `xfoil/2 - XFOIL polars/`. It needs NumPy, plus Matplotlib for plots.
 - **XFOIL flap authority:** `python flap_authority_xfoil.py --xfoil path/to/xfoil.exe --airfoil sd7062.dat --re 50000 70000`. It writes `flap_results.csv` and the figures, and needs XFOIL 6.99 and NumPy.
+- **XFOIL and BEM studies (9 Dec):**
+  - The scripts in `xfoil/scripts/`, `bem/scripts/` and `comparison/scripts/` were run from a local project folder (`C:\FlapJacks_CFD`, with XFOIL at `C:\XFOIL\xfoil.exe`) and use its paths.
+  - The third-party reference data is not redistributed here:
+    - UIUC SD7062: https://m-selig.ae.illinois.edu/pd/pub/lsat/vol3/
+    - NREL 5-MW tables: OpenFAST r-test repository, `glue-codes/openfast/5MW_Baseline`
 - **CFD:** the scripts in `cfd/scripts/` and each case's `scripts/` drive ANSYS Fluent 2026 R1 through PyFluent (`ansys-fluent-core`). They expect the Fluent case files and a local project folder, and those are not included here: the solver files are too large. The post-processing scripts work from the exported CSVs, which are included.
 
 ## Limitations
 
 These are course-track results on coarse meshes under the Student licence. The flap hinge cove and the flap-end gaps are sealed. Inflow is uniform and axial, with no shear, tilt or yaw. The flap moves by dynamic-mesh morphing, not an overset mesh. Each report lists its own checks and deviations, and absolute CFD power should be read alongside BEM.
+
+- **Section data:** the low-Reynolds section data is the largest uncertainty. BEM on wind-tunnel and on XFOIL polars brackets the design-point Cp between 0.15 and 0.39.
+- **Unsteady BEM:** the shear exponent and turbulence length scales are assumed.
