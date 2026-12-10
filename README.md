@@ -18,6 +18,7 @@ This is my part of **Flap Jacks**, a five-person NYU Tandon senior design team (
 | **XFOIL flap authority** | How much lift does the SD7062 airfoil gain per degree of flap at the model's Reynolds numbers? | XFOIL viscous and inviscid polars, Re 50k and 70k |
 | **XFOIL study** | What are the SD7062's polars at the rotor's Reynolds numbers and at rig turbulence? Is there a laminar bubble? What hinge moment does the flap see, and does XFOIL match wind-tunnel data? | XFOIL 6.99, Re 20k–85k, Ncrit 1 and 5, 88 flapped polars; UIUC wind-tunnel SD7062 data |
 | **BEM** | What are Cp, Ct, the pitch response and the flap gain at the design and rig operating points, and which 1P/2P loads must the flap controller reject? | Steady BEM on the XFOIL polars; unsteady, azimuth-stepped BEM with Øye dynamic inflow; validated on the NREL 5-MW rotor |
+| **2-D section CFD** | Is the 3-D CFD's extra section drag, flap gain and hinge moment the airfoil, or the chordwise mesh? | SD7062 at r 0.516 m, flap 0/±10°, Re 70k and 47k; URANS Transition SST on C-grids with 45, 260 and 400 cells per side; XFOIL at the same points |
 | **Three-way comparison** | Where do CFD, BEM and XFOIL agree, where do they not, and why? | Ratios of every shared quantity, and a section-level check against the wind tunnel |
 
 All CFD runs used the Ansys Student licence: coarse meshes of 159k–587k cells, under the 1,048,576-cell cap.
@@ -46,11 +47,19 @@ Every number below is taken from the reports in this repo and labelled with its 
   - hinge moment 2.6–2.7× XFOIL.
 - Write-up: [`comparison/AERO_COMPARISON.md`](comparison/AERO_COMPARISON.md).
 
+**2-D section CFD (10 Dec).** The same section in 2-D, from the 3-D mesh's chordwise resolution (45 cells per side) to 400:
+- Section drag Cd 0.031 converged (0.035 at 45 per side), 1.1× XFOIL against 2.2× in 3-D.
+- Flap gain ΔCl/δ 0.033 per degree, 0.85× XFOIL; hinge moment 1.2–1.3× XFOIL on every mesh.
+- So the 3-D gaps are 3-D effects (flap-end spill, rotation, the 3-D mesh at the flap ends) or the section back-out, not the airfoil or the chordwise mesh. At the rig's Re 47k with inlet turbulence, the 2-D CFD matches XFOIL at Ncrit 1.2.
+- Write-up: [`section2d/SECTION_2D_report.md`](section2d/SECTION_2D_report.md).
+
 **Unsteady loads for the controller (BEM, 9 Dec).** Root-moment disturbance per blade:
 - **Fan-wall rig at 320 rpm:** 1P 0.015, 2P 0.018 and 4P 0.059 N·m. The 3 × 3 fan pattern is what drives 4P.
 - **10 % turbulence:** adds about 0.02–0.03 N·m at 1P and 2P.
 - **The control model's assumed 0.12 N·m 1P:** matches an outdoor 0.2 shear exponent (0.119 N·m), which the rig cannot produce.
 - **BEM flap gain:** 0.021 N·m/deg at the design point and 0.008–0.009 at rig speed.
+- **Flap step (unsteady BEM):** the instant jump matches the CFD (0.0411 against 0.0414 N·m/deg); the inflow then relaxes with τᵢ 149 ms (Øye) against the CFD's 78 ms.
+- **Collective vs cyclic flap:** the blades couple through the wake. At 1P the cyclic gain is 0.55–0.69× the collective one, so a plant built by superposing one-blade responses is 1.6–1.8× too high for cyclic control.
 
 **BEM solver check.** On the NREL 5-MW reference rotor, with NREL's own blade and airfoil tables, the in-house BEM gives Cp max 0.493 at TSR 7.75. The published value is 0.482 at TSR 7.55, so BEM is 2.3 % high. The model-scale gaps above therefore come from the section data and the CFD mesh, not from the solver.
 
@@ -84,6 +93,9 @@ Every number below is taken from the reports in this repo and labelled with its 
 <td width="50%" valign="top"><img src="bem/results/figures/bem_nrel5mw_validation.png" alt="NREL 5-MW validation"><br><sub>BEM solver check on the NREL 5-MW rotor against the published peak Cp.</sub></td>
 </tr>
 <tr>
+<td colspan="2" valign="top"><img src="section2d/results/figures/sec2d_cp.png" alt="2-D section CFD Cp"><br><sub>SD7062 at r 0.516 m, flap 0 and ±10°: 2-D CFD, XFOIL and the 3-D CFD section. The 3-D CFD carries more load over the aft 40 %.</sub></td>
+</tr>
+<tr>
 <td colspan="2" valign="top"><img src="comparison/results/figures/aero_comparison.png" alt="CFD vs BEM vs XFOIL"><br><sub>Left: CFD against BEM and XFOIL for every shared quantity. Right: the SD7062 section near 4° from the CFD, XFOIL and the wind tunnel.</sub></td>
 </tr>
 </table>
@@ -105,7 +117,8 @@ Every number below is taken from the reports in this repo and labelled with its 
 | [`xfoil/flap-authority/`](xfoil/flap-authority/) | Flap authority report (PDF), results CSV and figures |
 | [`bem/`](bem/) | Rotor performance report (PDF) and Cp/Ct sweeps (30 Nov) |
 | [`xfoil/XFOIL_report.md`](xfoil/XFOIL_report.md), [`xfoil/scripts/`](xfoil/scripts/), [`xfoil/results/`](xfoil/results/) | XFOIL study (9 Dec): polar sets, rig polars and bubble check, flapped polars, hinge moment, wind-tunnel validation |
-| [`bem/BEM_report.md`](bem/BEM_report.md), [`bem/scripts/`](bem/scripts/), [`bem/results/`](bem/results/) | BEM study (9 Dec): operating points, pitch, flap gain, unsteady loads and load time series, wind-tunnel sensitivity, NREL 5-MW check |
+| [`bem/BEM_report.md`](bem/BEM_report.md), [`bem/scripts/`](bem/scripts/), [`bem/results/`](bem/results/) | BEM study (9 Dec): operating points, pitch, flap gain, unsteady loads and load time series, flap step and collective vs cyclic flap, wind-tunnel sensitivity, NREL 5-MW check |
+| [`section2d/`](section2d/) | 2-D section CFD (10 Dec): report, mesh and run scripts, XFOIL at the same points, Cp/Cf data and figures |
 | [`comparison/`](comparison/) | CFD vs BEM vs XFOIL comparison, and the comparison figure above |
 
 ## Running the scripts

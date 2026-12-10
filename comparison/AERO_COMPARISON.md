@@ -99,7 +99,12 @@ Section near α 4° (`section_r516.csv`):
 - **Flap.** The CFD/BEM gain ratio (1.69) breaks into two parts:
   - the on-flap section response, 1.60, which the XFOIL hinge-moment comparison independently puts at 2.6× in aft loading;
   - the spill outside the flap span, which BEM cannot model.
-  - Neither part is a BEM bug. Whether the CFD's stronger aft loading is physical, or comes from the same coarse chordwise mesh, is open: the flap occupies the last 20 % of the chord, where the R2 review found the CFD mesh weakest.
+  - Neither part is a BEM bug.
+- **2-D section CFD (10 Dec, `section2d/SECTION_2D_report.md`):** the same section, run in 2-D on meshes from 45 cells per side (as in 3-D) to 400. On the 2-D section, none of the three gaps comes from the airfoil physics or from chordwise mesh resolution.
+  - Drag: 2-D CFD Cd 0.031 converged (0.035 at 45 per side), 1.1–1.2× XFOIL, against 2.2× in 3-D.
+  - Flap gain: 2-D CFD ΔCl/δ 0.033 per degree, 0.85× XFOIL, against 1.6× in 3-D.
+  - Hinge moment: 1.2–1.3× XFOIL on every 2-D mesh, against 2.6–2.7× in 3-D.
+  - The 3-D Cp carries much more load over the aft 40 % than either 2-D code, so the gaps are 3-D: flap-end spill, rotation in the sector, the 3-D mesh at the flap ends, and (for drag) the section back-out, where a 1° error in the inflow angle moves Cd by ≈ 0.015.
 
 Figure: `comparison\results\figures\aero_comparison.png`:
 - (a) the ratio of each quantity, against the ±15 % band;
@@ -122,8 +127,8 @@ Figure: `comparison\results\figures\aero_comparison.png`:
 | Ct agreement, TSR 9 | Fail (1.20). Grows with the CFD drag excess |
 | Cp agreement (±15 %) | **Fail** at all TSR. CFD lies between the BEM bounds; explained in §3. Not tuned |
 | Section lift (±15 %) | Pass (1.06) |
-| Section drag (±15 %) | **Fail** (2.18). About half is numerical (R2 review) |
-| Flap gain and hinge moment (±15 %) | **Fail** (1.6–2.7). Consistent with each other; explained in §3. Not tuned |
+| Section drag (±15 %) | **Fail** (2.18). The 2-D section CFD gives 1.1×, so the excess is 3-D or in the back-out, not the airfoil |
+| Flap gain and hinge moment (±15 %) | **Fail** (1.6–2.7). The 2-D section CFD gives 0.85× and 1.2–1.3×, so the excess is 3-D; §3. Not tuned |
 | Any result contradicting a report number by more than 20 % unexplained | None. Every ratio in §3 matches the value in its source report |
 
 ## 6. Limitations
@@ -137,6 +142,6 @@ Figure: `comparison\results\figures\aero_comparison.png`:
 ## 7. Next
 - **To narrow Cp:**
   - a rig measurement of power at RIG, with and without a trip strip at x/c 0.05;
-  - or a CFD run with 100–150 chordwise cells on the suction side. That needs a new Fluent solve.
+  - the 2-D section CFD (10 Dec) ruled out chordwise resolution; a finer 3-D mesh at the flap ends would be next, but it doesn't fit the Student licence's 1M cells.
 - **To settle the flap gain:** the rig's flap-step test. The CFD predicts that the root moment rises within 3 ms and relaxes over about one revolution (Case 2).
 - **BEM solver check:** the BEM solver reproduces the NREL 5-MW reference Cp max within 2.3 % (`bem\BEM_report.md` §2). So the gaps in this comparison come from section data and mesh, not from the BEM code.

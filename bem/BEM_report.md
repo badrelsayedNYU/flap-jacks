@@ -38,6 +38,9 @@ Every number is labelled BEM, CFD, XFOIL, hand calc or assumed. Commands and che
     - turbulence (TI 10.4 %, assumed L 0.2 m): 1P 0.022 and 2P 0.018 N·m.
   - D7 with shear 0.2: 1P 0.33 N·m.
   - The assumed 0.12 N·m is 6–8× the rig's fan-wall 1P. It is about the size of the shear-driven 1P at RIG, which the rig cannot produce.
+- **Flap dynamics (BEM, unsteady, §6b):**
+  - Collective step at D7: the jump matches CFD C2-1 long (0.041 N·m/deg), but the inflow lag is slower (Øye 149 ms against CFD 78 ms).
+  - Cyclic flap at 1P has 0.5–0.7× the gain of collective flap at 1P. The wake couples the blades, so the single-blade CFD plant can't be superposed for IPC: it would be 1.6–1.8× too high.
 
 ## 1. Method
 - **Code.** `inputs\flapjacks_bem.py` is imported, not copied, by the scripts in `bem\scripts\`:
@@ -233,6 +236,56 @@ The D7 turbulent case has the largest swing: 1.76 N·m peak-to-peak on a 2.26 N�
 
 Figures: `figures\bem_unsteady_azimuth.png`, `figures\bem_unsteady_turb_spectrum.png`.
 
+## 6b. Flap dynamics: step response and collective vs cyclic flap (R4.7, R4.3)
+Script `bem\scripts\bem_flap_dynamics.py` (10 Dec). It is the unsteady BEM of §6 (30 elements, 1° azimuth steps) with:
+- the flapped XFOIL polars (hinge x/c 0.794, −10…+10° in 2.5° steps) and their induction tables on r 0.46–0.57 m, interpolated in δ, each element weighted by its share of the flap span (0.110 m flapped, as in the CFD);
+- the Øye dynamic-inflow filter run in the **fixed frame**: each annulus's induction is split into mean, cos ψ and sin ψ parts (exact for 3 blades), each filtered, then rebuilt per blade. A load pattern fixed in space (cyclic flap) then builds up a tilted wake, as a real wake does. The per-blade filter of §6 can't do that: it gives a cyclic flap the same answer as a collective one (checked below).
+
+No shed-wake lag (Theodorsen) and no dynamic stall, so the fast CFD lag (≈ 1 ms) is absent by construction.
+
+**Collective step 0 → +10°** (ramp over the same fraction of a revolution as C2-1: 3.1 ms at D7), fitted with the lead-lag model of `scripts\case2_post.py`, K_ss·(1+(1+b)τᵢs)/((1+τᵢs)(1+τ_f s)), over the first 4 rev after the step as in C2-1 long (`bem_flap_step_fits.csv`, `figures\bem_flap_step.png`):
+
+| | BEM D7 | CFD C2-1 long | BEM RIG 350 | BEM RIG 320 |
+|---|---|---|---|---|
+| Initial jump K_ss(1+b), N·m/deg | **0.0411** | **0.0414** | 0.0144 | 0.0115 |
+| K_ss (4-rev fit), N·m/deg | 0.0248 | 0.0325 | 0.0092 | 0.0079 |
+| b | 0.65 | 0.27 | 0.56 | 0.46 |
+| τᵢ (4-rev fit), ms | 149 | 78 | 223 | 217 |
+| K_ss / τᵢ fitted over 16 rev | 0.0221 / 252 ms | – | 0.0084 / 367 ms | 0.0074 / 336 ms |
+| True steady gain (constant flap) | 0.0217 | – | 0.0082 | 0.0073 |
+
+- The frozen-wake jump agrees with the CFD to 1 %. The difference is all in the inflow: the BEM's wake takes back 39 % of the jump, the CFD's 21 %, and the BEM does it about twice as slowly.
+- Øye's time constant here is 1.1/(1−1.3a)·R/V ≈ 0.22 s at D7. The Pitt–Peters uniform-inflow constant of the 8 Dec plant model is 82 ms (`R4_model_summary.csv`), close to the CFD's 78 ms. So for τᵢ the CFD sides with Pitt–Peters, not Øye.
+- The fit depends on the window: over 16 rev the BEM's τᵢ grows from 149 to 252 ms and K_ss falls to the true steady value. C2-1 long covers only 4 rev, so its 78 ms and 0.0325 are best read as the fast part of the inflow response; the slow tail is not resolved.
+- R4.7 (OpenFAST) is closed with this: the in-house unsteady BEM is validated on the NREL 5-MW rotor (§2) and handles trailing-edge flaps through the flapped polars.
+
+**Collective vs cyclic flap** (δ_b = A sin Ωt on all blades, or A cos ψ_b fixed in space as in IPC; gain of the blade root moment at 1P, `bem_flap_1P_gains.csv`, `figures\bem_flap_1P.png`):
+
+| Point | A | Collective 1P, N·m/deg | Cyclic 1P, N·m/deg | Cyclic / collective |
+|---|---|---|---|---|
+| D7 (8.84 Hz) | ±10° | 0.0379 (+4.0°) | 0.0209 (0.0°) | 0.55 |
+| D7 | ±2.5° | 0.0449 | 0.0229 | 0.51 |
+| RIG 350 (5.84 Hz) | ±10° | 0.0146 | 0.0090 | 0.62 |
+| RIG 320 (5.33 Hz) | ±10° | 0.0114 | 0.0079 | 0.69 |
+| D7, Pitt–Peters strip model (8 Dec) | small | 0.0317 | 0.0204 | 0.64 |
+| D7, CFD C2-2 (sector, so collective) | ±10° | 0.0457 (−0.6°) | – | – |
+| D7, BEM with the per-blade filter of §6 | ±10° | 0.0379 | 0.0379 | 1.00 |
+
+- **The blades are coupled through the wake, strongly.** A cyclic flap at 1P is a steady load pattern in the fixed frame, so the tilted wake has time to build fully and the blade sees close to the steady gain. A collective flap at 1P changes too fast for the mean inflow to follow, so it sees most of the frozen-wake gain. Both inflow models put the cyclic gain at 0.5–0.7× the collective one.
+- **So superposing the single-blade plant at 0/120/240° does not work.** The C2-1/C2-2 plant comes from a 120° periodic sector, i.e. a collective flap. Superposed, it would give the IPC loop a 1P gain of ≈ 0.046 N·m/deg at D7; the coupled models put it at 0.021–0.029 (CFD 0.0457 × 0.55–0.64). That is 1.6–1.8× too high, well past the 10 % I would accept.
+- Blade-to-blade spread is under 0.2 %, and the per-blade filter gives cyclic = collective exactly, which confirms the effect is the fixed-frame wake and nothing else.
+- Flap amplitude matters at the 15 % level (±2.5° gives 0.045 against 0.038 at ±10°, collective D7), from the polars' non-linearity in δ.
+
+**Plant for IPC in the Coleman (tilt/yaw) frame**, from a cyclic step (`bem_cyclicstep_*.csv`, tilt moment (2/3)Σ M_b cos ψ_b per degree of cyclic amplitude, 16-rev fit):
+
+| Point | K_ss, N·m/deg | b | τ, ms | Initial jump |
+|---|---|---|---|---|
+| D7 | 0.0212 | 0.71 | 192 | 0.0362 |
+| RIG 350 | 0.0091 | 0.55 | 251 | 0.0141 |
+| RIG 320 | 0.0080 | 0.40 | 230 | 0.0111 |
+
+These are BEM numbers with the BEM's 1.7× low steady flap gain (§5). Scaled to the CFD's frozen-wake level the D7 tilt plant is K_ss ≈ 0.021–0.029 N·m/deg. Only a full-rotor cyclic CFD run (C2-3) would pin this down; it stays an option, not a requirement, since both inflow models agree on the direction and the size.
+
 ## 7. Checks
 | Check | Result |
 |---|---|
@@ -244,6 +297,9 @@ Figures: `figures\bem_unsteady_azimuth.png`, `figures\bem_unsteady_turb_spectrum
 | Flap gain against CFD (±15 %) | **Fail: CFD is 1.7× BEM.** Explained in §5. Not tuned |
 | ΔCt at +1.5° pitch against CFD | BEM −9.2 %, CFD −11.0 % (BEM's response is 84 % of the CFD's) |
 | Unsteady code against steady BEM and the earlier fan-wall check | Pass (§2) |
+| Flap model: constant flap in the unsteady code against the steady flap sweep (§5) | Pass (2.4691 vs 2.4663 N·m at +10°, D7) |
+| Collective flap-step jump against CFD C2-1 long | Pass (0.0411 vs 0.0414 N·m/deg) |
+| Flap-step inflow time constant against CFD C2-1 long | **Fail** (Øye 149 ms vs CFD 78 ms; Pitt–Peters 82 ms) |
 
 ## 8. Limitations
 - Annuli are independent, so flap-end effects are missing (§5).
@@ -252,7 +308,8 @@ Figures: `figures\bem_unsteady_azimuth.png`, `figures\bem_unsteady_turb_spectrum
 - The unsteady model has no tower, no flexibility and no tilt.
 - The shear exponent and the turbulence length scales are assumed.
 - The turbulence is synthetic and longitudinal only.
-- The flap span is set by element mid-points (13 elements).
+- The flap span is set by element mid-points (13 elements) in §5; §6b weights the end elements by their flapped share.
+- §6b has no shed-wake lag and uses one Øye time constant for the mean and the tilt inflow.
 - The full-scale validation (step 7) checks the solver only. It says nothing about the low-Re section data, which is the main FlapJacks uncertainty.
 
 ## 9. Next
