@@ -1,4 +1,4 @@
-r"""Review R1.4 / R3.1 (7 Dec 2026 brief): read-only Fluent export, NO iterations.
+r"""Review R1.4 / R3.1 (7 Dec 2026 review): read-only Fluent export, NO iterations.
 Reads C1-1 (= C1-1-M2, Transition SST) and C1-6 (k-omega SST) case + data and exports, at cell centres, on the
 spanwise-cut planes y = 0.35, 0.516, 0.60 m (zx-planes; the blade lies along +Y with 2.5 deg precone, as in
 case1_fluent_export_views.py):

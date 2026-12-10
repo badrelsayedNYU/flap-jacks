@@ -1,7 +1,7 @@
 r"""Case 1 deliverables (plots + data) per docs\DELIVERABLES_Case1.md, from the saved blade-face exports and run
 histories. Screenshots (Fluent graphics) are made separately.
 
-Runs: C1-1 = C1-1-M2 (D7 baseline on the 254k mesh, the mesh all variants use; GATE 4 option 1),
+Runs: C1-1 = C1-1-M2 (D7 baseline on the 254k mesh, the mesh all variants use; checkpoint 4 option 1),
       C1-2 flap +10, C1-3 flap -10, C1-4 pitch +1.5 (all D7), C1-5 R7 (600 rpm, 5.655 m/s) flap +10;
       mesh trend C1-1-M1 / M2 / M3.
 Every value is labelled CFD, BEM, XFOIL, hand calc or assumed. Every figure carries the course-track footnote.

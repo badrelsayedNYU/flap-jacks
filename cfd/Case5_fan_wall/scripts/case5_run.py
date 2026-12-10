@@ -25,12 +25,12 @@ import ansys.fluent.core as pyfluent
 
 ROOT = r"C:\FlapJacks_CFD\case5"
 CFM = 0.000471947443          # m3/s per CFM
-RHO, MU = 1.225, 1.8375e-5    # brief section 4
+RHO, MU = 1.225, 1.8375e-5    # project plan §4
 # ---- assumed inputs (all flagged in outputs; C5_assumptions.csv)
 K_STRAIGHTENER = 0.5          # egg-crate / honeycomb loss coefficient (Mehta & Bradshaw 1979 range 0.2-0.5)
 K_SCREEN = 1.0                # one fine screen, ~0.35 solidity (Idelchik; Laws & Livesey 1978 order 1)
 TRANSVERSE_FACTOR = 1000.0    # transverse/streamwise resistance ratio for the egg-crate (removes swirl)
-TI_LEN = 0.05                 # fan-exit turbulence length scale, m (brief 10.2)
+TI_LEN = 0.05                 # fan-exit turbulence length scale, m (project plan §10.2)
 SWIRL_S = 0.4                 # swirl ratio v_theta / v_axial at fan exit when swirl is on (~22 deg), assumed
 FANS = {"a": dict(label="standard 20-in box fan", q_free_cfm=2000.0, pso=(20.0, 40.0)),
         "b": dict(label="high-velocity 20-in fan (Lasko Wind Tunnel class)", q_free_cfm=2390.0,

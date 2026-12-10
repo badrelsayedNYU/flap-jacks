@@ -1,13 +1,13 @@
 item,value,source
 fan model,velocity inlet on each fan annulus (r 0.06-0.254 m); operating point = CFD system curve x linear fan curve,assumed (no fan curve available)
-standard fan rated free-air flow,2000 CFM,"brief 0.4 (rating, 20-in box fan)"
-high-velocity fan rated free-air flow,2390 CFM,brief 0.4 (Lasko 20-in Wind Tunnel)
+standard fan rated free-air flow,2000 CFM,"project plan §0.4 (rating, 20-in box fan)"
+high-velocity fan rated free-air flow,2390 CFM,project plan §0.4 (Lasko 20-in Wind Tunnel)
 "shut-off static pressure, standard fan",20 Pa / 40 Pa bracket,assumed
 "shut-off static pressure, high-velocity fan",28.6 Pa / 57.1 Pa (fan law x (2390/2000)^2),assumed
 motor-hub blockage radius,0.06 m,assumed
 straightener,"egg-crate, 0.10 m deep, K = 0.5, transverse resistance x1000 (removes swirl)","assumed, literature range 0.2-0.5"
 screen,"one screen, K = 1.0, lumped into the straightener zone",assumed
-room,floor (no-slip wall) + open sides/top (pressure openings) >= 1.5 m from the jet edge; behind-wall open,brief 10.1 default
-fan-exit turbulence,"TI 10 % (bracket 20 %), length scale 0.05 m",brief 10.2
+room,floor (no-slip wall) + open sides/top (pressure openings) >= 1.5 m from the jet edge; behind-wall open,project plan §10.1 default
+fan-exit turbulence,"TI 10 % (bracket 20 %), length scale 0.05 m",project plan §10.2
 swirl when on,"constant tangential velocity = 0.4 x axial (about 22 deg), all fans same sense (+x right-hand)",assumed
-wall position,"3 x 3, 1.562 x 1.657 m, centred on hub height 0.90 m; rotor planes 1.5 and 2.0 m from straightener exit",brief 0.4 / 5.6
+wall position,"3 x 3, 1.562 x 1.657 m, centred on hub height 0.90 m; rotor planes 1.5 and 2.0 m from straightener exit",project plan §0.4 / 5.6

@@ -1,4 +1,4 @@
-r"""Review R5 (7 Dec 2026 brief): torsion and power with the flap, in absolute terms.
+r"""Review R5 (7 Dec 2026 review): torsion and power with the flap, in absolute terms.
 
 R5.1 torsion
   CFD: results\course\Case1_steady_rotor\data\C1_hinge_torsion.csv (root torsion about the pitch axis, C1-1 / C1-2 +10 /

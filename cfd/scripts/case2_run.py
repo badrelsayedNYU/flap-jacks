@@ -1,12 +1,12 @@
-r"""Case 2 (course track): transient moving flap on the Case 1 sector, rotating frame kept (brief section 11),
+r"""Case 2 (course track): transient moving flap on the Case 1 sector, rotating frame kept (project plan §11),
 flap moved by DYNAMIC MESH. Working method (6 Dec, smoke test passed): --udf with --volume-morph --smoothing off =
 a compiled DEFINE_GRID_MOTION (case2_udf.py) turns the flap about the R3 hinge axis with smooth blending into the
 cove / flap ends and an explicit fade-out through the volume mesh. (Rigid-body flap + diffusion/linelast smoothing,
 the first tries, failed: SIGSEGV / negative cell volume at step 1.) Overset is not usable on the course-track blade because the hinge cove and flap-end gaps are
-sealed (the flap shares its edges with the main blade; overset needs a physical gap) -> the brief's dynamic-mesh
+sealed (the flap shares its edges with the main blade; overset needs a physical gap) -> the plan's dynamic-mesh
 fallback (section 11 'Start').
 
-Start: C1-1-M2 case + data (steady D7 solution, 254k cells; GATE 4 option 1 uses M2 for all variants).
+Start: C1-1-M2 case + data (steady D7 solution, 254k cells; checkpoint 4 option 1 uses M2 for all variants).
 Reports every time step (one blade): torque about +Z, thrust along the wind, root out-of-plane moment (about +x at
 r = 0.060 m on the pitch axis; + = downwind), root in-plane moment (about +z at the same point), hinge moment (flap
 zone, about the R3 hinge axis through HINGE_PT along HINGE_DIR).

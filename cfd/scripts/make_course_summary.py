@@ -142,7 +142,7 @@ All inflow is uniform and axial. The course-track blade has its hinge cove and f
 | Case | Passed | Failed / flagged |
 |---|---|---|
 | 5 | Mesh, mass balance, calibration run (see report) | Target speed not reached with any fan option (rig limit, not a CFD failure) |
-| 1 | Torque positive; y+ mean ≈ 2; Ct within 25 % (+9 %) of BEM; the structures lead's export integrates to 0.00 % | Cp −36 % vs BEM (waived, GATE 4); torque band 1.8–4.8 % (not flat to 0.5 %); flap gain FLAG; power/torsion spec FAIL |
+| 1 | Torque positive; y+ mean ≈ 2; Ct within 25 % (+9 %) of BEM; the structures lead's export integrates to 0.00 % | Cp −36 % vs BEM (waived, checkpoint 4); torque band 1.8–4.8 % (not flat to 0.5 %); flap gain FLAG; power/torsion spec FAIL |
 | 2 | Smoke test (δ within 0.01°, axis within 0.01°); δ0 hold within {max(abs(c['diff_pct']) for c in S2['consistency']):.1f} % of C1-1; 1st vs 2nd-order time within 2 % (except τᵢ) | Residual drop per step < 2 orders; inflow tail not settled after 1.5 rev; C2-2 diverged (k) at step 532 of 540, fitted on the 2 clean cycles before it |
 
 ## Deviations (details in RUN_LOG and each report, section 8)
@@ -153,7 +153,7 @@ All inflow is uniform and axial. The course-track blade has its hinge cove and f
 - Poor-mesh numerics on.
 - Case 2 uses a dynamic-mesh UDF morph, not overset.
 - Case 5 uses assumed fan curves, room and straightener losses.
-- Optional runs (GATE 0 "unless time is left") C1-6/7/8 and C2-2 were run on 6–7 Dec. C2-2 diverged at step 532 of 540, so its fit uses 2 cycles instead of 3 after a 2-rev discard.
+- Optional runs (checkpoint 0 "unless time is left") C1-6/7/8 and C2-2 were run on 6–7 Dec. C2-2 diverged at step 532 of 540, so its fit uses 2 cycles instead of 3 after a 2-rev discard.
 
 ## Hand-offs
 - **Structures (Case 3 FEM):** `Case1_pressure_for_Case3\\` — blade surface pressure and shear for C1-1, C1-2 and C1-5, plus a README (frame, units, integration check).
@@ -162,7 +162,7 @@ All inflow is uniform and axial. The course-track blade has its hinge cove and f
 - **Rig team:** `Case5_inflow\\` and the Case 5 fan-sizing numbers.
 
 ## Critical results
-`Critical_results_table.csv` / `.png`. Slide figures are in `Presentation_figures\\`, numbered in slide order. The workload slide is for Badr to provide.
+`Critical_results_table.csv` / `.png`. Slide figures are in `Presentation_figures\\`, numbered in slide order. The workload slide is still to be written.
 
 ## Large files kept locally (not uploaded)
 """ + "\n".join("- `%s` (%.0f MB)" % (b, os.path.getsize(b) / 1e6) for b in sorted(big)) + "\n"

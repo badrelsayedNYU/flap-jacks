@@ -1,4 +1,4 @@
-r"""BEM brief step 6 (9 Dec 2026): unsteady, azimuth-stepped BEM with dynamic inflow (in-house; Badr chose this over
+r"""BEM study, step 6 (9 Dec 2026): unsteady, azimuth-stepped BEM with dynamic inflow (in-house; chosen over
 OpenFAST on 9 Dec). Output: per-blade root out-of-plane moment time series and 1P / 2P / 3P amplitudes for the controls
 lead (replaces the assumed 0.12 N*m disturbance) and load time series for the structures lead.
 

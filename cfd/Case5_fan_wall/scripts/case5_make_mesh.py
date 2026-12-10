@@ -22,10 +22,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fluent_hexmesh import join, stretch, uniform, write_msh  # noqa: E402
 
 IN = 0.0254
-HOUSING_W, HOUSING_H = 20.5 * IN, 21.75 * IN     # 0.5207 x 0.5525 m (brief 0.4)
+HOUSING_W, HOUSING_H = 20.5 * IN, 21.75 * IN     # 0.5207 x 0.5525 m (project plan §0.4)
 R_TIP = 10.0 * IN                                # 20-inch blade -> 0.254 m
 R_HUB = 0.06                                     # assumed motor-hub blockage radius (flagged)
-Z_HUB = 0.90                                     # rotor hub height (brief 5.6)
+Z_HUB = 0.90                                     # rotor hub height (project plan §5.6)
 L_STR = 0.10                                     # straightener depth (assumed, flagged)
 X_PLANES = (L_STR + 1.5, L_STR + 2.0)            # rotor planes 1.5 m and 2.0 m from straightener exit
 

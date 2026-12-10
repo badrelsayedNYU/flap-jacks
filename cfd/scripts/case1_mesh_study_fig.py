@@ -1,4 +1,4 @@
-r"""Case 1 mesh study (GATE 4): Cp / Ct vs cell count (CFD M1-M3 vs BEM) and spanwise loads vs BEM.
+r"""Case 1 mesh study (checkpoint 4): Cp / Ct vs cell count (CFD M1-M3 vs BEM) and spanwise loads vs BEM.
 
 Inputs : data\case1\runs\C1-1-M?\run.json (histories), results\course\Case1_steady_rotor\data\C1_integrated.csv,
          C1_spanwise_C1-1-M?.csv, case1\bem_rerun\bem_V5_p0_hub130_span_TSR7.csv (BEM, hub 0.130 m)

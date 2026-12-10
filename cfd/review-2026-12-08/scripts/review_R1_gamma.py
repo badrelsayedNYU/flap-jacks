@@ -1,4 +1,4 @@
-r"""Review R1.4 + R3.1 (7 Dec 2026 brief): intermittency and turbulence intensity from the read-only Fluent export.
+r"""Review R1.4 + R3.1 (7 Dec 2026 review): intermittency and turbulence intensity from the read-only Fluent export.
 
 Inputs: results\review\R1_bubble\data\fluent\C1-1_y<mm>.csv, C1-6_y<mm>.csv  (scripts\review_R1_gamma_export.py:
         cell-centre values on the zx-planes y = 0.35 / 0.516 / 0.60 m, read from the saved C1-1-M2 and C1-6 case+data,
@@ -7,7 +7,7 @@ Method:
   - near-blade plane cells (wall distance < 3 mm) are tied to the nearest blade face lying within 2 mm of the plane
     (same y); that face gives the side (suction / pressure) and x/c (section frame of case1_deliverables);
   - gamma ("intermittency", Fluent's transported Langtry-Menter variable; the freestream value is 1, so the maximum
-    across the whole boundary layer is always ~1 at its edge; this is a deviation from the brief's "max gamma across
+    across the whole boundary layer is always ~1 at its edge; this is a deviation from the review's "max gamma across
     the boundary layer", logged in RUN_LOG). What is reported instead, per x/c bin on the suction side:
       gamma_wall  = mean gamma of cells with d < 0.1 mm (first cells, inside the viscous sublayer),
       gamma_inner = max gamma of cells with d < 0.3 mm (inner part of the layer, below the BL edge at this Re),

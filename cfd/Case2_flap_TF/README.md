@@ -16,7 +16,7 @@ Source: **CFD**, ANSYS Fluent (Student licence), coarse mesh (278,044 cells). UR
 - C2-1 settled: 0.0337 N·m/deg (CFD)
 - Case 1 steady +10°: 0.0334 N·m/deg (CFD)
 - Case 1 steady −10°: 0.0374 N·m/deg (CFD)
-- **SIL model: 0.0115 N·m/deg (assumed) — the CFD gain is 2.6× to 3.5× higher.**
+- **SIL model: 0.0115 N·m/deg (assumed); the CFD gain is 2.6× to 3.5× higher.**
 
 **Caveats:**
 - ±10° is in the nonlinear range. Case 1 shows an 11 % asymmetry between + and −, and XFOIL shows the gain flattening below −5°.

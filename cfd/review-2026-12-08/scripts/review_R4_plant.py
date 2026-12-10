@@ -1,4 +1,4 @@
-r"""Review R4.2-R4.4 (7 Dec 2026 brief): strip-theory flap gain, Pitt-Peters dynamic inflow (collective vs cyclic),
+r"""Review R4.2-R4.4 (7 Dec 2026 review): strip-theory flap gain, Pitt-Peters dynamic inflow (collective vs cyclic),
 rig-speed plant. Python only; no Fluent, no the controls lead files (R4.1 check of his Dec 7 package: review_R4_controls_check.py).
 
 Inputs
@@ -26,7 +26,7 @@ Model (linear perturbation about the BEM D7 operating point; every result labell
                 delta_b = delta sin(w t + 2 pi b / 3); at w = Omega the inflow harmonics are steady in the fixed frame)
      with g0 = 1/(2 rho A V(1-2a)), g1 = 2/(rho A R V(1-2a)), tau0 = M11/2 R/(V(1-2a)), tau1 = 2 M22 R/(V(1-2a)),
      K..._T = int k dr, K..._M = int k (r - r0) dr, K..._r = int k r dr, Kv1 with the extra (r/R) weight.
-Validation gate (brief R4.3): model collective at 1P vs C2-2 (amplitude ratio 1.29 vs the Case 1 steady slope 0.0354,
+Validation check (review R4.3): model collective at 1P vs C2-2 (amplitude ratio 1.29 vs the Case 1 steady slope 0.0354,
 phase -0.6 deg M_oop; thrust 1.28, -2.0 deg). A mismatch > 15 % is reported, not tuned away.
 Outputs: results\review\R4_plant\data\  R4_strip_gain.csv, R4_model_summary.csv, bode_collective_cyclic.csv,
                                         R4_leadlag_fits.csv
@@ -237,8 +237,8 @@ def main():
     n = Sm.iloc[0]
     for nm, mv, cv in (("M_oop amplitude ratio", n.col_ratio_1P_steady, CFD["ratio"]),
                        ("thrust amplitude ratio", n.thrust_ratio_1P_steady, CFD["thrust_ratio"])):
-        print("GATE %s: model %.3f vs CFD %.2f -> %+.1f %%" % (nm, mv, cv, 100 * (mv / cv - 1)))
-    print("GATE phase M_oop: model %.2f deg vs CFD %.2f; thrust model %.2f vs CFD %.2f" % (
+        print("check %s: model %.3f vs CFD %.2f -> %+.1f %%" % (nm, mv, cv, 100 * (mv / cv - 1)))
+    print("check phase M_oop: model %.2f deg vs CFD %.2f; thrust model %.2f vs CFD %.2f" % (
         n.col_1P_phase_deg, CFD["oneP_phase"], n.thrust_1P_phase_deg, CFD["thrust_phase"]))
 
     # ---- Bode + lead-lag fits

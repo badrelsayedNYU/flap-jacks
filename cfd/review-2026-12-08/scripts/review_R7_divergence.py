@@ -1,4 +1,4 @@
-r"""Review R7 (7 Dec 2026 brief): why C2-2 diverged (diagnosis only, no runs).
+r"""Review R7 (7 Dec 2026 review): why C2-2 diverged (diagnosis only, no runs).
 
 Inputs (read only): data\case2\runs\C2-2\fluent-20261206-221746-24432.trn (Fluent transcript), run.json,
                     data\case2\runs\C2-1\fluent-20261206-095022-16484.trn (for comparison),
@@ -119,7 +119,7 @@ def main():
     # contamination check on M_oop: 1P fit with windows ending before 500 vs at 531; residual size 500-531
     T = pd.read_csv(TS)
     rows = []
-    for lab, a, b in (("brief window 172-531 (as reported)", 172, 531), ("one cycle earlier 172-351", 172, 351),
+    for lab, a, b in (("reported window 172-531 (as reported)", 172, 531), ("one cycle earlier 172-351", 172, 351),
                       ("last cycle 352-531", 352, 531), ("2 cycles ending 499 (320-499 + 140-319)", 140, 499),
                       ("drop 500-531: 172-499", 172, 499)):
         w = T[(T.step >= a) & (T.step <= b)]
@@ -155,7 +155,7 @@ def main():
     ax[1].plot(T.step, T.M_oop_Nm, color="#1f5fa8", lw=1, label="M_oop root, 1 blade, N·m (CFD)")
     a2 = ax[1].twinx(); a2.plot(S.step, S.delta_deg, color="#e67e22", lw=0.8, label="δ, deg"); a2.set_ylabel("flap δ, deg")
     ax[1].axvspan(172, 531, color="#2ca02c", alpha=0.08, label="fit window 172-531")
-    ax[1].axvspan(500, 531, color="#c0392b", alpha=0.12, label="steps 500-531 (checked)")
+    ax[1].axvspan(500, 531, color="#c0392b", alpha=0.12, label="steps 500-531")
     ax[1].axvline(532, color="#c0392b", lw=1); ax[1].text(531, 2.45, "532: k/ω blow-up ", color="#c0392b", fontsize=8, ha="right")
     ax[1].set_xlabel("time step"); ax[1].set_ylabel("M_oop, N·m"); ax[1].legend(fontsize=7, loc="upper left"); ax[1].grid(alpha=0.3)
     fig.suptitle("R7: C2-2 residual history (last inner iteration per step) and the M_oop signal up to the divergence", fontsize=11)

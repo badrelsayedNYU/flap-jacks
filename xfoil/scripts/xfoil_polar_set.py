@@ -1,4 +1,4 @@
-r"""XFOIL brief step 1 (9 Dec 2026): SD7062 polar set for BEM, Re 30k / 40k / 50k / 60k / 70k / 85k, Ncrit 5.
+r"""XFOIL study, step 1 (9 Dec 2026): SD7062 polar set for BEM, Re 30k / 40k / 50k / 60k / 70k / 85k, Ncrit 5.
 
 Same setup as the Nov 30 polars (inputs\xfoil_re70k.txt): XFOIL 6.99, PANE defaults, Mach 0, Ncrit 5, free transition,
 ITER 200, alpha 0 -> 16 then INIT and -0.25 -> -10 in 0.25 deg steps (105 points). One .pol per Re in

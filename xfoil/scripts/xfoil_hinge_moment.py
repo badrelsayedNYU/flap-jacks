@@ -1,13 +1,13 @@
-r"""XFOIL brief step 4 (9 Dec 2026): flap hinge moment vs flap angle, compared with CFD Case 2.
+r"""XFOIL study, step 4 (9 Dec 2026): flap hinge moment vs flap angle, compared with CFD Case 2.
 
 2D: SD7062, Re 70k, Ncrit 5, alpha 4 deg, flap -10..+10 deg (2.5 deg steps), hinge x/c 0.794 at mid-thickness (the
-R3 hinge-pin position the CFD used; brief nominal 0.80). Two estimates of the hinge-moment coefficient Ch = M'/(q c^2):
+R3 hinge-pin position the CFD used; plan nominal 0.80). Two estimates of the hinge-moment coefficient Ch = M'/(q c^2):
   - XFOIL FMOM (pressure only),
   - my own integration of the CPWR surface Cp over the flap (x > hinge), as a check.
 Sign used here (XFOIL FMOM): + = moment that pushes the flap trailing edge UP (towards the suction side), i.e. against + flap.
   My own integration is written clockwise + (TE down), so Ch_own = -Ch_FMOM if they agree.
 Dimensional (hand calc on XFOIL Ch): M = sum Ch * 0.5 rho W(r)^2 c(r)^2 dr over the flap span, with W(r) from BEM at
-D7 (5 m/s, 530.5 rpm; BEM case E, rho 1.225, Badr 9 Dec): flap span r 0.46-0.57 m (73-91 % R, the CFD flap; brief corrected 9 Dec).
+D7 (5 m/s, 530.5 rpm; BEM case E, rho 1.225, 9 Dec): flap span r 0.46-0.57 m (73-91 % R, the CFD flap; updated 9 Dec).
 CFD reference (aerodynamic only): Case 2 ramp to +10 deg peak 0.96 N*mm, RMS 0.85; Case 1 steady at delta 0 / +10 / -10:
 0.476 / 1.099 / 0.054 N*mm (all with the CFD's own sign, negative = trailing edge pushed up).
 Outputs: xfoil\results\hinge_moment.csv, figures\hinge_moment.png. Source labels per column.

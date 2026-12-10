@@ -1,6 +1,6 @@
-r"""Review deliverable (7 Dec 2026 brief, section 4): results\review\for_controls\ tables.
+r"""Review deliverable (7 Dec 2026 review, section 4): results\review\for_controls\ tables.
 
-1. A8 check: reproduce the controls lead's three plants at 8.842 Hz from his README parameters (as quoted in the brief, appendix A8;
+1. A8 check: reproduce the controls lead's three plants at 8.842 Hz from his README parameters (as quoted in the review, appendix A8;
    his package itself is not in the project) - FOPDT, step lead-lag and 1P-matched lead-lag. Must agree within 1 %.
 2. plant_sets.csv: one row per plant and band (low / nominal / high), lead-lag form
        G(s) = K_ss (1 + (1 + b) tau_i s) / ((1 + tau_i s)(1 + tau_f s))   [N.m/deg]
@@ -38,7 +38,7 @@ def main():
            ("1P-matched lead-lag", leadlag(F1, 0.029515, 0.557446, 0.981553e-3, 0.147353), 0.04570, -0.64)]
     A8 = pd.DataFrame([dict(plant=n, mag_calc=abs(g), phase_calc_deg=np.degrees(np.angle(g)), mag_controls=m, phase_controls_deg=p,
                             mag_diff_pct=100 * (abs(g) / m - 1), phase_diff_deg=np.degrees(np.angle(g)) - p,
-                            source="hand calc from the controls lead's README parameters (brief A8)") for n, g, m, p in chk])
+                            source="hand calc from the controls lead's README parameters (review A8)") for n, g, m, p in chk])
     A8.to_csv(os.path.join(REV, "R4_plant", "data", "R4_A8_check.csv"), index=False)
     print(A8.round(5).to_string())
 

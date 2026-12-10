@@ -78,8 +78,8 @@ The controller (the controls lead) needs to know how fast, and by how much, the 
 - the aerodynamic hinge moment the D131MW servo has to hold.
 
 ## 3. Model and boundary conditions
-Boundaries, physics (Transition SST, ρ 1.225 kg/m³), solver and the rotating frame are as in Case 1 (`..\\Case1_steady_rotor\\Case1_report.md`, section 3), run transient. D7: V = 5 m/s, 530.5 rpm. **Deviation from the brief: dynamic mesh instead of overset.**
-Overset needs a physical gap around the flap. The course-track blade has the hinge cove and the flap-end gaps sealed (GATE 0), so I used the brief's dynamic-mesh fallback.
+Boundaries, physics (Transition SST, ρ 1.225 kg/m³), solver and the rotating frame are as in Case 1 (`..\\Case1_steady_rotor\\Case1_report.md`, section 3), run transient. D7: V = 5 m/s, 530.5 rpm. **Deviation from the plan: dynamic mesh instead of overset.**
+Overset needs a physical gap around the flap. The course-track blade has the hinge cove and the flap-end gaps sealed (checkpoint 0), so I used the plan's dynamic-mesh fallback.
 - **Start:** the converged C1-1 solution (mesh M2, D7, Transition SST, MRF about +Z, 120° periodic sector). The rotating frame is kept.
 - **Flap motion:** a compiled UDF (`DEFINE_GRID_MOTION`, `scripts\\case2_udf.py`) does three things:
   - it turns the flap rigidly about the R3 hinge axis;
@@ -148,7 +148,7 @@ Each run: 30 steps at δ 0, a ramp over 5 steps, then a hold at +10°. dt = {1e3
 
 For the CAD lead and the electronics lead: divide by the D131 effective arm (minimum 8.97 mm, `D131_angles.csv`) to get the pushrod force. That is about {abs(h['peak_Nm']) / 0.00897:.2f} N at the peak.
 
-**4. C2-2 (±10° at 1P)** was not run (dropped at GATE 0). No Theodorsen comparison was made.
+**4. C2-2 (±10° at 1P)** was not run (dropped at checkpoint 0). No Theodorsen comparison was made.
 
 **5. For the controls lead** (`..\\Case2_flap_TF\\`):
 - Use the lead-lag model per blade: K_ss = {m['model2_Kss_Nm_per_deg']:.4f} N·m/deg steady, {m['model2_initial_gain_Nm_per_deg']:.4f} N·m/deg initial (high frequency, ≥ 1P), τ_f = {m['model2_tau_fast_ms']:.1f} ms, τᵢ = {m['model2_tau_inflow_ms']:.0f} ms. The single-lag form gives τ ≈ 0 and τd ≈ 0 at this time step and misses the {m['overshoot_pct']:.0f} % overshoot.
@@ -189,8 +189,8 @@ Smoke test (CFD mesh motion, Kabsch fit):
 ## 8. Deviations from the plan
 - **Dynamic mesh (UDF morph) instead of overset.** The sealed course-track gaps leave no room for an overset component. The morph turns the flap rigidly and blends into the cove and flap ends; the real flap has gaps and a separate hinge.
 - Time scheme is plain second-order implicit, not bounded: Fluent refuses bounded second order with dynamic mesh and silently switches to first order. The first-order run is kept as a sensitivity check (`*_1st` files); folder C2-1-2nd repeated it bit-for-bit.
-- C2-2 (±10° sine at 1P) was not run (GATE 0).
-- Only 1.5 rev after the step (trimmed plan, GATE 0).
+- C2-2 (±10° sine at 1P) was not run (checkpoint 0).
+- Only 1.5 rev after the step (trimmed plan, checkpoint 0).
 
 ## 9. Open items and caveats
 - The dynamic-inflow tail is not settled after 1.5 rev, so K_ss is an extrapolation. A longer run (≥ 4 rev, about 3 h) would pin it down.

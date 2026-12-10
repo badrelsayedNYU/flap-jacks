@@ -1,7 +1,7 @@
 ﻿r"""Case 1: write the boundary (surface) mesh of the 120 deg sector + blade in Fluent .msh format, for
 Fluent Meshing to fill (prisms on the blade, tets/polys elsewhere).
 
-Domain (brief section 9): 120 deg sector about +Z, theta 30..150 deg (blade on +Y at 90 deg); inlet 2D
+Domain (project plan §9): 120 deg sector about +Z, theta 30..150 deg (blade on +Y at 90 deg); inlet 2D
 upstream, outlet 5D downstream, outer radius 2D (D = 1.26 m); hub cylinder r = 0.060 m along the axis
 (no-slip over the R3 hub length |z| <= 30 mm -> zone hub_wall, free-slip elsewhere -> hub_slip).
 Periodic sides: periodic_a (theta 30) and periodic_b (theta 150) carry IDENTICAL node layouts

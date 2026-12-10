@@ -1,7 +1,7 @@
 r"""C2-2 post-processing: +-10 deg flap sinusoid at 1P (8.84 Hz), per docs\DELIVERABLES_Case2.md (C2-2 rows).
 
 The run diverged at step 532 (k equation, reversed flow over the whole pressure outlet; FPE at step 535): steps 0-531
-(2.95 rev) are clean. The brief's window (discard 2 rev, fit 3 cycles) needs 5 rev, so the fit uses the last two whole
+(2.95 rev) are clean. The plan's window (discard 2 rev, fit 3 cycles) needs 5 rev, so the fit uses the last two whole
 cycles that are clean, steps 172-531 (rev 0.96-2.95), and each of those cycles separately as a repeatability check.
 
 Fit (least squares): y = a0 + d (t - t_mid) + sum_{n=1..3} [A_n sin(n w t) + B_n cos(n w t)], delta = 10 sin(w t).

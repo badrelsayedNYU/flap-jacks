@@ -12,8 +12,8 @@ delta at end of step 532: -2.79 deg, rate 533 deg/s
 wall time 117.4 min for 532 steps -> 13.24 s/step, 0.883 s/inner iteration
 M_oop: fit 172-499 rms resid 1.68e-03 N.m; steps 500-531 deviation from its extrapolation: rms 1.52e-03, max 2.86e-03 N.m
                                      window  first  last  quantity  gain_per_deg  phase_deg  rms_resid     source  max_abs_dev  rms_resid_in_fit
-0        brief window 172-531 (as reported)    172   531  M_oop_Nm       0.04570   -0.64134    0.00167  CFD (fit)          NaN               NaN
-1        brief window 172-531 (as reported)    172   531  thrust_N       0.30809   -2.04797    0.01298  CFD (fit)          NaN               NaN
+0        reported window 172-531 (as reported)    172   531  M_oop_Nm       0.04570   -0.64134    0.00167  CFD (fit)          NaN               NaN
+1        reported window 172-531 (as reported)    172   531  thrust_N       0.30809   -2.04797    0.01298  CFD (fit)          NaN               NaN
 2                 one cycle earlier 172-351    172   351  M_oop_Nm       0.04577   -0.58463    0.00149  CFD (fit)          NaN               NaN
 3                 one cycle earlier 172-351    172   351  thrust_N       0.30877   -1.99420    0.01131  CFD (fit)          NaN               NaN
 4                        last cycle 352-531    352   531  M_oop_Nm       0.04573   -0.65977    0.00175  CFD (fit)          NaN               NaN
