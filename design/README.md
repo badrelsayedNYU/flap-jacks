@@ -35,4 +35,6 @@ A 1:100 model of the NREL 5-MW offshore reference rotor that combines **individu
 | FJ-4000 | Stationary measurement and control (logger, power monitors, e-stop interlock) | Buy boards, make harness |
 | FJ-5000 | Power and e-stop (24 V supply, UBECs, protection) | Buy; supply borrowed |
 
-The costed bill of materials is in [`bom/`](bom/).
+- Full product concept write-up (problem, alternatives, analysis, sub-assemblies, spring plan): [`PRODUCT_CONCEPT.md`](PRODUCT_CONCEPT.md)
+- Costed bill of materials, budget and mass: [`bom/`](bom/)
+- CAD revisions, figures and the R3 mechanical review: [`cad/`](cad/)
