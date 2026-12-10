@@ -1,0 +1,36 @@
+Line,FJ part no.,Sub-assembly,Item,Qty,Unit,Unit price ($),Extended ($),Cost category,Price basis,Notes
+ACT-01,FJ-1140,FJ-1100 Smart blade module,Hitec D131MW flap servo (retail 36131S),3,ea,89.99,269.97,Servos,Published price,"Flap drive, 1 per blade; 9.8 g each. Buy one sample first."
+ACT-02,FJ-1160,FJ-1100 Smart blade module,Hitec D145SW pitch servo (retail 36145S),3,ea,75.99,227.97,Servos,Published price,"Pitch drive, 1 per blade; 24 g each. Confirm 23T/6 mm vs Micro25T/5 mm spline."
+MEC-01,FJ-1140,FJ-1100 Smart blade module,D131 output horn (use horn supplied with servo),3,ea,0,0,Rotor mechanics,Included with servo,Confirm fit at 10 mm arm radius; fallback Hitec MS-ML25 55707 at $11.97.
+MEC-02,FJ-1161,FJ-1100 Smart blade module,D145 output horn and retention (use horn supplied with servo),3,set,0,0,Rotor mechanics,Included with servo,Confirm fit at 19.1 mm arm radius; fallback allowance $11.97/set.
+MEC-03,FJ-1150 / FJ-1162,FJ-1100 Smart blade module,"M2 ball joints, DU-BRO 2133 (2-packs)",18,ea,2.9,52.2,Rotor mechanics,Published price,"6 per blade (flap long + short link, pitch link). Confirm short-link fit."
+MEC-04,FJ-1170,FJ-1100 Smart blade module,6900 deep-groove bearing 10x22x6 mm,6,ea,4,24,Rotor mechanics,Published price,2 per blade pitch axis.
+MEC-05,FJ-1190 / FJ-1300,FJ-1000 Rotor and hub,"Metric fastener, washer, nut, dowel, pivot lots (M1.6-M3)",1,lot,30,30,Rotor mechanics,Allowance,Standardise structural fasteners; subtract hardware supplied in kits.
+MEC-06,FJ-R1200 / R1220 / R1141 / R1172,FJ-1000 Rotor and hub,"Hub plate, root carrier, pitch shaft and bracket raw stock (6061-T6, 1018)",1,lot,45,45,Rotor mechanics,Allowance,School machining; material cost only.
+MEC-07,FJ-R1110 / R1120 / R1114-R1116,FJ-1100 Smart blade module,"Blade shell filament, flap panel and CF spar tube stock (3 blades)",1,lot,55,55,Rotor mechanics,Allowance,Shell and flap printed; CF tubes OD6/OD4/OD2.
+MEC-08,FJ-R1150 / R1162,FJ-1100 Smart blade module,"Pushrod tube, threaded ends, short-link stock",1,lot,12,12,Rotor mechanics,Allowance,Long link 404.9 mm ball-centre; check buckling.
+MEC-09,FJ-1130,FJ-1100 Smart blade module,"Flap hinge pins, bushings, collars, retainers",1,lot,10,10,Rotor mechanics,Allowance,
+MEC-10,FJ-1230,FJ-1000 Rotor and hub,"Hub standoffs, 54 mm (3)",1,lot,10,10,Rotor mechanics,Allowance,
+MEC-11,FJ-1118,FJ-1100 Smart blade module,"Epoxy, thread locker, bonding consumables",1,lot,20,20,Rotor mechanics,Allowance,
+DRV-01,FJ-2100 / 2200 / 2400,FJ-2000 Drivetrain and nacelle,"Main shaft, main bearings, coupling, drive interface",1,lot,45,45,"Shaft, nacelle, tower",Allowance,Close with generator choice.
+DRV-02,FJ-3100 / 3200 / 2700 / 2710,FJ-3000 Support frame,"Tower, base, nacelle frame and tray, coupling cover material",1,lot,40,40,"Shaft, nacelle, tower",Allowance,Tower D40 x 845 mm; base 300 x 260 x 5 mm.
+SYS-01,FJ-4110,FJ-1000 Rotor and hub,Teensy 4.1 microcontroller,1,ea,31.5,31.5,"Controls, sensing, power",Published price,"Hub controller, 600 MHz."
+SYS-02,FJ-4500,FJ-4000 Stationary measurement,Raspberry Pi Pico 2 (stationary logger/interface),1,ea,5,5,"Controls, sensing, power",Published price,
+SYS-03,FJ-4200,FJ-1000 Rotor and hub,Waveshare ADS1256 24-bit AD/DA board,1,ea,34.99,34.99,"Controls, sensing, power",Indexed listing,Verify 3 ch x 1 kHz multiplexed rate.
+SYS-04,FJ-1180,FJ-1100 Smart blade module,"Strain gauges and bonding kit, 3 blade roots",1,lot,40,40,"Controls, sensing, power",Allowance,
+SYS-05,FJ-4200,FJ-1000 Rotor and hub,"Bridge completion, reference, excitation, filters",1,lot,20,20,"Controls, sensing, power",Allowance,
+SYS-06,FJ-1181 / FJ-2500,FJ-1100 Smart blade module,AS5600 magnetic angle sensor boards (6 blade + 1 azimuth),7,ea,2.5,17.5,"Controls, sensing, power",Estimate (generic),Calibrate against reference for +/-0.2 deg.
+SYS-07,FJ-4100,FJ-1000 Rotor and hub,TCA9548A I2C multiplexer board,1,ea,2.5,2.5,"Controls, sensing, power",Estimate (generic),
+SYS-08,FJ-1181 / FJ-2510,FJ-1100 Smart blade module,Encoder magnets and mounts,1,lot,10,10,"Controls, sensing, power",Allowance,
+SYS-09,FJ-4710 / 4720,FJ-4000 Stationary measurement,Adafruit INA260 current/voltage boards,2,ea,9.95,19.9,"Controls, sensing, power",Published price,Generator and servo-bus power.
+SYS-10,FJ-4600,FJ-1000 Rotor and hub,RS485 interface pair,1,set,10,10,"Controls, sensing, power",Allowance,Hub-to-ground data through slip ring.
+SYS-11,FJ-4500,FJ-4000 Stationary measurement,"microSD, USB lead, small accessories",1,lot,10,10,"Controls, sensing, power",Allowance,
+SYS-12,FJ-2600,FJ-1000 Rotor and hub,Slip ring rated >= 660 rpm (power + signal),1,ea,100,100,"Controls, sensing, power",Allowance,Common 300 rpm hobby rings do not qualify.
+SYS-13,FJ-5100,FJ-5000 Power and e-stop,"24 V, 120-150 W bench power supply (department, borrowed)",1,ea,0,0,"Controls, sensing, power",Borrowed,Draft 1 allowance was $40; confirm availability.
+SYS-14,FJ-5200,FJ-5000 Power and e-stop,Hobbywing UBEC 10 A (two independent servo banks),2,ea,24.99,49.98,"Controls, sensing, power",Published price,Outputs not paralleled.
+SYS-15,FJ-5200,FJ-5000 Power and e-stop,"Logic regulation, decoupling, protection",1,lot,10,10,"Controls, sensing, power",Allowance,
+SYS-16,FJ-2300,FJ-2000 Drivetrain and nacelle,Generator (direct-drive BLDC preferred),1,ea,60,60,"Controls, sensing, power",Allowance,Quote before ordering remaining servos.
+SYS-17,FJ-2310,FJ-2000 Drivetrain and nacelle,"Generator load, brake resistor, heatsink",1,set,45,45,"Controls, sensing, power",Allowance,Stop to < 60 rpm in 5 s.
+SYS-18,FJ-4400,FJ-5000 Power and e-stop,Independent hardware e-stop and interlock,1,set,50,50,"Controls, sensing, power",Allowance,Safety; kept at full value.
+SYS-19,FJ-4600 / FJ-5300,FJ-5000 Power and e-stop,"Harness, cable, connectors, fuses",1,lot,35,35,"Controls, sensing, power",Allowance,
+SYS-20,FJ-1400,FJ-1000 Rotor and hub,Removable rotating electronics tray and enclosure,1,ea,20,20,"Controls, sensing, power",Allowance,
