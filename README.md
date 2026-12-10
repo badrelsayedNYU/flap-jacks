@@ -12,6 +12,7 @@ NYU Tandon senior design project, 2026–2027, team of five (mentor Prof. Iskend
 - **The flap has the authority the controller needs.** It moves the root moment by 0.035 N·m per degree of flap (steady CFD), 3× what the original control model assumed, and 0.046 N·m/deg at the 1P frequency.
 - **It is fast.** The root moment reaches 90 % of a flap step in 2.8 ms, against a 113 ms rotor revolution.
 - **The test rig sets the test speed.** The best 3 × 3 box-fan wall gives 3.3 m/s at the rotor instead of the 5 m/s design speed, so rig tests run at 318–371 rpm.
+- **The structure is close but not signed off.** At 720 rpm the spar peaks at 79 MPa and the root carrier at 59 MPa; flap control lowers the shell strength needed for fatigue from 76 to 61 MPa.
 - **The concept fits the $1,500 budget.** The costed BOM totals $1,497.51, and the R3 rotor weighs 1.23 kg.
 - **Known limit:** on the Student-licence mesh, absolute CFD power is about a third low, so CFD is used for differences between runs, with BEM alongside for absolute performance.
 
@@ -20,10 +21,11 @@ NYU Tandon senior design project, 2026–2027, team of five (mentor Prof. Iskend
 | Section | Contents | Status |
 |---|---|---|
 | [`aero/`](aero/) | CFD (steady rotor, moving flap, fan-wall rig), XFOIL, BEM, 2-D section CFD, three-way comparison | Fall results complete |
-| [`design/`](design/) | System concept, key parameters, sub-assemblies, CAD renders | Concept complete (R3) |
+| [`design/`](design/) | System concept, key parameters, sub-assemblies, CAD renders; full [product concept](design/PRODUCT_CONCEPT.md) | Concept complete (R3) |
+| [`design/cad/`](design/cad/) | CAD revisions, mechanism figures, R3 mass and linkage review | R3 complete |
 | [`design/bom/`](design/bom/) | Costed bill of materials, budget and mass | Concept BOM complete |
 | [`controls/`](controls/) | Flap controller and software-in-the-loop results | Plant data in; controller to be added |
-| [`structures/`](structures/) | Static, fatigue and modal analysis | To be added |
+| [`structures/`](structures/) | Case 3 static strength at 720 rpm and fatigue screen | Preliminary; FoS 2 sign-off open |
 | [`deliverables/`](deliverables/) | Reports and presentations for each course milestone | Filling in |
 
 ## Team

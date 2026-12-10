@@ -29,6 +29,8 @@ Every number below is taken from the reports in this folder and labelled with it
 
 **Rotor performance (Case 1).** At TSR 7 the CFD gives Cp 0.249 and Ct 0.901, against BEM's 0.390 and 0.826. The Cp shortfall is outboard pressure drag. A fully turbulent run changes Cp by only +3 %, so the laminar separation bubble that Transition SST predicts is not the cause. In the 8 Dec review, XFOIL gave section drag of Cd 0.029–0.044 at the CFD section angles, against the CFD's 0.062–0.076, so about half of the CFD section drag is numerical. The suction side has 33–56 chordwise cells, against the 100–150 that Ansys recommends, and fixing that would need about 3× the Student cell cap. The CFD is therefore used for differences between runs, with BEM alongside for absolute performance.
 
+> **Rig-speed update pending:** a CFD re-run at the rig operating point is in progress. The flap-authority and CFD-vs-BEM numbers below are for the 530.5 rpm design point and will be updated with the rig-speed results.
+
 **Flap authority (Cases 1 and 2).** The steady flap gain is 0.0354 N·m/deg (Case 1, CFD), 3.1× the 0.0115 N·m/deg that the original control model assumed. A 0→10° flap step moves the root moment with t63 = 1.9 ms and t90 = 2.8 ms. It peaks at 0.419 N·m at 34 ms, then relaxes over about one revolution as the rotor's induced inflow catches up. The fitted transfer function has K_ss = 0.0295 N·m/deg steady and 0.0407 N·m/deg at 1P and above, with τ_f = 0.4 ms and τᵢ = 147 ms. A direct 1P sinusoid (±10° at 8.84 Hz) gives 0.0457 N·m/deg at −0.6° phase. That is an amplitude ratio of 1.29 over the steady slope, against Theodorsen's 2D prediction of 0.94 at −5.1°: the rotor's dynamic inflow raises the gain and cancels the 2D lag.
 
 **Airfoil flap authority (XFOIL).** On the SD7062 at α = 4°, the viscous lift slope with flap angle is 0.040 per degree at Re 50k and 0.042 at Re 70k. The inviscid value is 0.065, so viscous effects leave about 64 % of the inviscid authority.
@@ -39,7 +41,7 @@ Every number below is taken from the reports in this folder and labelled with it
 - The rotor sections run at Re 35k–71k, so this is the largest uncertainty in the whole study.
 - At TSR 7, BEM gives Cp 0.151 with the tunnel polars and 0.391 with the XFOIL polars. The CFD's 0.249 lies between the two.
 
-**Three-way comparison (9 Dec).**
+**Three-way comparison (9 Dec; rig-speed update pending).**
 - **Thrust agrees, power does not.** CFD/BEM Ct is 1.10–1.12 at TSR 5–7; CFD/BEM Cp is 0.41–0.77.
 - **Why:** at the flap mid-span section, the CFD has XFOIL's lift (Cl 0.888 against 0.835) but wind-tunnel-level drag (Cd 0.063, against 0.029 from XFOIL and 0.058 from the tunnel at Re 60k). That puts its Cp between the two BEM curves.
 - **The flap is consistently stronger in CFD:**
