@@ -1,0 +1,26 @@
+{
+ "out": "s2d_f00_coarse",
+ "shape": "00",
+ "alpha": 4.09,
+ "cells_per_side": 45,
+ "cells": 34830,
+ "nodes": 35139,
+ "Ni": 270,
+ "Nk": 129,
+ "wake_cells": 90,
+ "ds_le_c": 0.005,
+ "ds_te_c": 0.008,
+ "h0_c": 0.0001,
+ "growth": 1.08,
+ "R_c": 25.0,
+ "min_area_c2": 5.253534543919217e-07,
+ "n_negative": 0,
+ "max_cos_wall_layer": 0.21029445749630327,
+ "max_cos": 0.7243590507421616,
+ "face_zones": {
+  "interior-fluid": 69351,
+  "airfoil": 90,
+  "inlet": 270,
+  "outlet": 258
+ }
+}
