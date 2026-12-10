@@ -24,7 +24,7 @@ All numbers are 2D and steady, at Mach 0, with no hinge gap and no rotation. Eve
 - **Airfoil:** `inputs\sd7062.dat`, repanelled with `PANE` (160 nodes).
 - **Solver settings:** viscous, Mach 0, `ITER 200` for the polar sets (300 for single points).
 - **Alpha sweep:** 0 → 16° and then 0 → −10°, in 0.25° steps, restarting the boundary layer (`INIT`) between the two halves. This is the same command file as the 30 Nov polars.
-- **Flap:** `GDES FLAP` at x/c 0.794, mid-thickness (y/c 0.0211). This is the R3 hinge-pin position that the CFD used. Since 9 Dec the briefs also use 0.794 and a flap over 73–91 % span (r 0.46–0.57 m); before that they said 0.80 and 70–90 %. Positive δ moves the trailing edge down (pressure side) and adds lift.
+- **Flap:** `GDES FLAP` at x/c 0.794, mid-thickness (y/c 0.0211). This is the R3 hinge-pin position that the CFD used. Since 9 Dec the plans also use 0.794 and a flap over 73–91 % span (r 0.46–0.57 m); before that they said 0.80 and 70–90 %. Positive δ moves the trailing edge down (pressure side) and adds lift.
 - **Ncrit:**
   - 5 for the BEM set, the same as on 30 Nov.
   - 1 for the rig set. The fan wall gives about 1.8–2 % turbulence relative to the blade (CFD Case 5), and Mack's relation turns that into Ncrit 0.9–1.2.
@@ -42,7 +42,7 @@ Polars are in `xfoil\2 - XFOIL polars\` (flapped ones in `flapped\`), in XFOIL P
 ## 2. Validation
 - **Repeatability:** the 50k and 70k files from step 1 match the 30 Nov polars to 0.0 in Cl and Cd at every alpha.
 - **Wind-tunnel data (step 6).**
-  - Source: UIUC Low-Speed Airfoil Tests, Vol. 3 (Selig et al., 1996), model SD7062 "B", clean. I downloaded it on 9 Dec with Badr's approval into `xfoil\data\raw\uiuc_lsat_vol3\`, unchanged.
+  - Source: UIUC Low-Speed Airfoil Tests, Vol. 3 (Selig et al., 1996), model SD7062 "B", clean. Downloaded on 9 Dec into `xfoil\data\raw\uiuc_lsat_vol3\`, unchanged.
   - Lift is from the balance and drag from the wake rake (mean of four spanwise stations).
   - Nearest Reynolds numbers to the rotor: 60k and 100k.
   - XFOIL was run at the tunnel Re with Ncrit 9 (a low-turbulence tunnel) and with Ncrit 5 (the BEM set).
@@ -84,7 +84,7 @@ All values are XFOIL. Beyond stall, Cl oscillates from point to point at Re ≤ 
 | 46k | 0.739 | 0.0260 | 29.4 | 1.105 |
 | 50k | 0.749 | 0.0249 | 31.1 | 1.129 |
 
-All values are XFOIL. The rig blade spans Re 23k–47k at 3.3 m/s and TSR 7 (BEM). That is why the set goes below the brief's 46k–50k.
+All values are XFOIL. The rig blade spans Re 23k–47k at 3.3 m/s and TSR 7 (BEM). That is why the set goes below the plan's 46k–50k.
 
 **Bubble check.** The upper surface was read from the XFOIL boundary-layer dump. Separation is the first point with Cf < 0; reattachment is where Cf returns to ≥ 0. Results are in `rig_bubble_check.csv`.
 

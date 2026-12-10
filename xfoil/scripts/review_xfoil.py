@@ -1,6 +1,6 @@
 r"""Small XFOIL 6.99 driver for the 7 Dec 2026 review (R2, R3, R4.2, R5.2).
 
-XFOIL is C:\XFOIL\xfoil.exe (MIT, 6.99, installed 8 Dec 2026 with Badr's approval). Each call runs XFOIL in a fresh
+XFOIL is C:\XFOIL\xfoil.exe (MIT, 6.99, installed 8 Dec 2026). Each call runs XFOIL in a fresh
 scratch folder with a keystroke script on stdin, graphics off (PLOP G). Airfoil: inputs\sd7062.dat (read-only).
 Flap: GDES FLAP at (x/c 0.794, y/c 0 -> 'mid-camber' choice below), deflection + = trailing edge down (pressure side),
 which is XFOIL's sign and the CFD's (+delta adds lift).

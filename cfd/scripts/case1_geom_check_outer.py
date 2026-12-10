@@ -1,4 +1,4 @@
-r"""Outer-blade and flap geometry check (Badr, 5 Dec: "if Cp does not move toward BEM with refinement, check
+r"""Outer-blade and flap geometry check (note of 5 Dec: "if Cp does not move toward BEM with refinement, check
 outer-blade and flap geometry before the flap variants").
 
 Independent of blade_geometry.py's own section arrays: the blade is read back from the SURFACE MESH that Fluent

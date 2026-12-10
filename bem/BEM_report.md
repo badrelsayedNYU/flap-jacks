@@ -11,7 +11,7 @@
 - Polars:
   - the XFOIL sets (`xfoil\XFOIL_report.md`);
   - a sensitivity run on UIUC wind-tunnel polars.
-- Air: ρ 1.225 kg/m³, the CFD's value (Badr, 9 Dec); ν 1.5e-5 m²/s.
+- Air: ρ 1.225 kg/m³, the CFD's value (9 Dec); ν 1.5e-5 m²/s.
 - Operating points:
   - D7: 5 m/s, 530.5 rpm, TSR 7.
   - RIG: 3.3 m/s at 350 rpm (TSR 7), the main point.
@@ -22,7 +22,7 @@ Every number is labelled BEM, CFD, XFOIL, hand calc or assumed. Commands and che
 **Overall conclusions:**
 - **The solver is validated at full scale (BEM against the NREL 5-MW reference):** Cp max 0.493 against the published 0.482 (+2.3 %), at TSR 7.75 against 7.55 (§2).
 - **At D7 with the CFD blade and the XFOIL polar set (BEM):** Cp 0.391 and Ct 0.816 at TSR 7. Both targets pass without a pitch change: Cp ≥ 0.30, and Ct is inside the NREL band of 0.692–0.846.
-  - The brief's Ct overshoot (0.853) came from the 30 Nov setup: 5.7 m/s, a 0.060 m hub, and only the 50k/70k polars.
+  - The plan's Ct overshoot (0.853) came from the 30 Nov setup: 5.7 m/s, a 0.060 m hub, and only the 50k/70k polars.
   - On that setup, +0.5° of pitch fixes it.
 - **At RIG with the rig polars (Ncrit 1, BEM):**
   - 350 rpm: Cp 0.364, Ct 0.761.
@@ -55,7 +55,7 @@ Every number is labelled BEM, CFD, XFOIL, hand calc or assumed. Commands and che
     - hub radius 0.130 m, where the CFD blade starts at the R3 shell root;
     - section angle = table twist + 0.19°, the CFD blade's precone and trailing-edge chord definition, measured 6 Dec.
 - **Flap model (step 5).**
-  - Elements whose mid-point lies in r 0.46–0.57 m (73–91 % R, the CFD/R3 flap; brief corrected 9 Dec) use the flapped XFOIL set at the same δ, with hinge x/c 0.794. All other elements use the clean set.
+  - Elements whose mid-point lies in r 0.46–0.57 m (73–91 % R, the CFD/R3 flap; updated 9 Dec) use the flapped XFOIL set at the same δ, with hinge x/c 0.794. All other elements use the clean set.
   - The solver function is wrapped, not edited.
   - Root out-of-plane moment per blade about the rotor axis: M = Σ dT/B · r.
 - **Unsteady BEM (step 6).**
@@ -91,7 +91,7 @@ Every number is labelled BEM, CFD, XFOIL, hand calc or assumed. Commands and che
 - **What was run.** The same element solver (`fb.solve_element`, unchanged) on the public NREL 5-MW rotor (`bem\scripts\bem_nrel5mw_validation.py`):
   - Blade: R 63 m, hub 1.5 m, 3 blades, the 17 AeroDyn elements of Jonkman et al. (2009).
   - Airfoils: the eight 360° tables from the OpenFAST regression-test repository (`OpenFAST/r-test`, `glue-codes/openfast/5MW_Baseline`). NREL has already corrected them for rotational stall delay.
-  - I downloaded these on 9 Dec into `bem\data\raw\nrel5mw_openfast\`, unchanged.
+  - Downloaded on 9 Dec into `bem\data\raw\nrel5mw_openfast\`, unchanged.
   - Conditions: 8 m/s, pitch 0, ρ 1.225, with the same Prandtl tip and hub loss and Buhl correction as every FlapJacks run.
 - **Reference.** Jonkman, Butterfield, Musial and Scott (2009), *Definition of a 5-MW Reference Wind Turbine for Offshore System Development*, NREL/TP-500-38060, §7.1:
   - a peak power coefficient of 0.482 at TSR 7.55 and pitch 0°, from FAST with AeroDyn at 8 m/s;

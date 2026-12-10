@@ -1,9 +1,9 @@
-r"""Review R4.2 / R4.4 / R5.2 (7 Dec 2026 brief): flapped SD7062 polars from XFOIL 6.99 (installed 8 Dec 2026).
+r"""Review R4.2 / R4.4 / R5.2 (7 Dec 2026 review): flapped SD7062 polars from XFOIL 6.99 (installed 8 Dec 2026).
 
 Flap: GDES FLAP, hinge x/c 0.794 at mid-thickness, + = trailing edge to the pressure side (adds lift).
 Sets (alpha -4 ... 12 deg, 0.5 deg; delta -10 ... +10 deg, 2.5 deg):
   Re 50k / 70k, Ncrit 5  -> same basis as the BEM polars (sd7062_re50k/70k.pol) and as inputs\flap_results.csv
-  Re 50k / 70k, Ncrit 9  -> the brief's R4.2 setting (CFD-like inflow, review R3)
+  Re 50k / 70k, Ncrit 9  -> the review's R4.2 setting (CFD-like inflow, review R3)
   Re 46.6k, Ncrit 9 / 1.2 -> rig (3.32 m/s, 352 rpm, r = 0.516 m; review R6), R4.4
 Check: inputs\flap_results.csv (labelled 'Ncrit 9' in our earlier scripts) vs these runs at alpha 4.
 Strip gain: review_R4_plant.Plant with dCl/ddelta = [Cl(+d) - Cl(-d)] / 2d at alpha 4 (BEM flap-span alpha 3.96-4.25 deg),

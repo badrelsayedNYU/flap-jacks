@@ -60,7 +60,7 @@ txt = f"""# Case 5 – Fan-wall test rig (fan-sizing study), course track
 5. Main caveat: the fan curves (shut-off pressure) and straightener/screen losses are assumed. Measure one fan's flow against a known resistance, or find a published fan curve, before buying.
 
 ## 2. Why this simulation
-The test rig has no fans in the $1,500 budget. Before buying fans, the team needs to know: whether a box-fan wall can produce the 5.0 m/s design wind at the rotor at all; how big the uniform core is compared with the 1.26 m rotor; and how much turbulence and swirl reach the rotor. Those numbers decide the rig layout and whether testing must drop to 3.0–3.5 m/s. At those speeds TSR 7 means 318–371 rpm and Re ≈ 42–49k at 75 % span (hand calc, brief §0.4), back in the low-Re range the 1.4× chord was meant to avoid.
+The test rig has no fans in the $1,500 budget. Before buying fans, the team needs to know: whether a box-fan wall can produce the 5.0 m/s design wind at the rotor at all; how big the uniform core is compared with the 1.26 m rotor; and how much turbulence and swirl reach the rotor. Those numbers decide the rig layout and whether testing must drop to 3.0–3.5 m/s. At those speeds TSR 7 means 318–371 rpm and Re ≈ 42–49k at 75 % span (hand calc, project plan §0.4), back in the low-Re range the 1.4× chord was meant to avoid.
 
 ## 3. Model and boundary conditions
 | Boundary / zone | Type | Value |
@@ -107,8 +107,8 @@ All values are CFD except where labelled otherwise. Hand-calc continuity at free
 | Each default input listed and flagged | Pass (section 3, C5_assumptions.csv) |
 
 ## 8. Deviations from the plan
-- Fans are modelled as velocity inlets, and the operating point comes from the CFD system curve crossed with an assumed linear fan curve, rather than from a Fluent fan (pressure-jump) boundary. This lets the fan-exit TI and swirl be imposed directly (brief §10.2 lists them as inputs).
-- About 0.59M cells (course track, approved). Full domain on every run; no mirror plane, so swirl and no-swirl runs share one mesh.
+- Fans are modelled as velocity inlets, and the operating point comes from the CFD system curve crossed with an assumed linear fan curve, rather than from a Fluent fan (pressure-jump) boundary. This lets the fan-exit TI and swirl be imposed directly (project plan §10.2 lists them as inputs).
+- About 0.59M cells (course track). Full domain on every run; no mirror plane, so swirl and no-swirl runs share one mesh.
 - Swirl and TI brackets run on one fan option only (C5-a, 40 Pa); the shear (graded-screen) case was not run.
 - Straightener and screen are lumped into one porous zone.
 

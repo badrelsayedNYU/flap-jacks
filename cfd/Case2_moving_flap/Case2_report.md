@@ -1,4 +1,4 @@
-# Case 2 — transient moving flap (dynamic mesh, rotating frame)
+# Case 2: transient moving flap (dynamic mesh, rotating frame)
 
 **Coarse mesh, Ansys Student licence (278,044 cells, dynamic-mesh flap).** Time step 2° of rotation = 0.628 ms at 530.5 rpm; C2-1: 1.69 revolutions in total, 1.53 after the ramp start; C2-2: 2.95 revolutions (steps 0–531). Uniform axial inflow (5 m/s, TSR 7), no tilt or shear. Hinge cove and flap-end gaps sealed (course-track deviation). Every number is **CFD** unless labelled otherwise.
 
@@ -16,8 +16,8 @@ The controller (the controls lead) needs to know how fast, and by how much, the 
 - the aerodynamic hinge moment the D131MW servo has to hold.
 
 ## 3. Model and boundary conditions
-Boundaries, physics (Transition SST, ρ 1.225 kg/m³), solver and the rotating frame are as in Case 1 (`..\Case1_steady_rotor\Case1_report.md`, section 3), run transient. D7: V = 5 m/s, 530.5 rpm. **Deviation from the brief: dynamic mesh instead of overset.**
-Overset needs a physical gap around the flap. The course-track blade has the hinge cove and the flap-end gaps sealed (GATE 0), so I used the brief's dynamic-mesh fallback.
+Boundaries, physics (Transition SST, ρ 1.225 kg/m³), solver and the rotating frame are as in Case 1 (`..\Case1_steady_rotor\Case1_report.md`, section 3), run transient. D7: V = 5 m/s, 530.5 rpm. **Deviation from the plan: dynamic mesh instead of overset.**
+Overset needs a physical gap around the flap. The course-track blade has the hinge cove and the flap-end gaps sealed (checkpoint 0), so I used the plan's dynamic-mesh fallback.
 - **Start:** the converged C1-1 solution (mesh M2, D7, Transition SST, MRF about +Z, 120° periodic sector). The rotating frame is kept.
 - **Flap motion:** a compiled UDF (`DEFINE_GRID_MOTION`, `scripts\case2_udf.py`) does three things:
   - it turns the flap rigidly about the R3 hinge axis;
@@ -88,7 +88,7 @@ For the CAD lead and the electronics lead: divide by the D131 effective arm (min
 
 **4. C2-2: ±10° sinusoid at 1P (8.84 Hz), δ = 10° sin(ωt), same model as C2-1, 2nd-order implicit, 15 inner iterations.**
 - **The run diverged at step 532 of 540.** The k equation blew up (AMG divergence; reversed flow over the whole pressure outlet; floating-point exception at step 535). Steps 0–531 (2.95 rev) are clean: the loads are smooth and periodic right up to step 531, then jump by 10⁶ at step 532. The flap was at δ ≈ −3° and rising (−2.8° at step 532), so this is not a mesh-motion extreme; it started in the far-field wake.
-- **Fit window: steps 172–531, the last two whole cycles before the divergence (rev 0.96–2.95).** The brief asks to discard 2 rev and fit 3 cycles, which needs 5 rev. Fitting each of the two cycles on its own gives the same 1P amplitude to 0.2 % (M_oop) and 0.2 % (thrust), and the same phase to 0.1°, so the response is periodic from the first revolution on (`C2_sine_cycles_C2-2.csv`).
+- **Fit window: steps 172–531, the last two whole cycles before the divergence (rev 0.96–2.95).** The plan asks to discard 2 rev and fit 3 cycles, which needs 5 rev. Fitting each of the two cycles on its own gives the same 1P amplitude to 0.2 % (M_oop) and 0.2 % (thrust), and the same phase to 0.1°, so the response is periodic from the first revolution on (`C2_sine_cycles_C2-2.csv`).
 - Fit: mean + linear drift + 1P, 2P and 3P sine/cosine, least squares. Amplitude ratio = 1P gain / quasi-steady gain, where the quasi-steady gain is the Case 1 steady slope (C1-2 − C1-3)/20°.
 
 | Quantity | 1P gain (CFD) | Quasi-steady (C1 steady CFD) | Amplitude ratio | Phase vs δ | 2nd harmonic | Fit R² |
@@ -169,8 +169,8 @@ The fast response and the gains change by ≤ 2 % between the schemes. The time 
 ## 8. Deviations from the plan
 - **Dynamic mesh (UDF morph) instead of overset.** The sealed course-track gaps leave no room for an overset component. The morph turns the flap rigidly and blends into the cove and flap ends; the real flap has gaps and a separate hinge.
 - Time scheme is plain second-order implicit, not bounded: Fluent refuses bounded second order with dynamic mesh and silently switches to first order. The first-order run is kept as a sensitivity check (`*_1st` files); folder C2-1-2nd repeated it bit-for-bit.
-- C2-2 (±10° sine at 1P, optional at GATE 0) was run on 6–7 Dec after Badr approved the dynamic mesh. It diverged at step 532 of 540 (k equation), so the fit uses the last two clean cycles (rev 0.96–2.95) instead of "discard 2 rev, fit 3 cycles". Wall time 117 min.
-- Only 1.5 rev after the step (trimmed plan, GATE 0).
+- C2-2 (±10° sine at 1P, optional at checkpoint 0) was run on 6–7 Dec once the dynamic mesh was in place. It diverged at step 532 of 540 (k equation), so the fit uses the last two clean cycles (rev 0.96–2.95) instead of "discard 2 rev, fit 3 cycles". Wall time 117 min.
+- Only 1.5 rev after the step (trimmed plan, checkpoint 0).
 
 ## 9. Open items and caveats
 - The dynamic-inflow tail is not settled after 1.5 rev, so K_ss is an extrapolation. A longer run (≥ 4 rev, about 3 h) would pin it down.

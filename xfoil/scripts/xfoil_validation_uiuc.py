@@ -1,7 +1,7 @@
-r"""XFOIL brief step 6 (9 Dec 2026): clean SD7062 against the UIUC low-speed wind-tunnel data.
+r"""XFOIL study, step 6 (9 Dec 2026): clean SD7062 against the UIUC low-speed wind-tunnel data.
 
 Data: UIUC Low-Speed Airfoil Tests, Volume 3 (Selig, Lyon, Giguere, Ninham, Guglielmo 1996), files SD7062B.LFT/.DRG
-(clean model "B") downloaded 9 Dec 2026 with Badr's approval from https://m-selig.ae.illinois.edu/pd/pub/lsat/vol3/
+(clean model "B") downloaded 9 Dec 2026 from https://m-selig.ae.illinois.edu/pd/pub/lsat/vol3/
 into xfoil\data\raw\uiuc_lsat_vol3\ (unchanged; read as text only). Lift: alpha/Cl/Cm from balance; drag: wake rake,
 mean of 4 spanwise stations. Nearest Re to the rotor: 60k and 100k.
 XFOIL: same airfoil file and paneling as the polar set, at the tunnel Re, Ncrit 9 (low-turbulence tunnel, the usual

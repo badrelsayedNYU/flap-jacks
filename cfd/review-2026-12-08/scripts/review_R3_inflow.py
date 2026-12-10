@@ -1,4 +1,4 @@
-r"""Review R3 (7 Dec 2026 brief): inflow turbulence, CFD (Cases 1/2) vs the fan-wall rig (Case 5).
+r"""Review R3 (7 Dec 2026 review): inflow turbulence, CFD (Cases 1/2) vs the fan-wall rig (Case 5).
 
 Hand calcs (labelled "hand calc") checked against CFD exports (labelled "CFD"):
   1. SST freestream decay of the Case 1/2 inlet turbulence (Tu 0.5 %, viscosity ratio 5) over the 2.52 m inlet run:
@@ -8,7 +8,7 @@ Hand calcs (labelled "hand calc") checked against CFD exports (labelled "CFD"):
      CFD: results\review\R1_bubble\data\R1_upstream_Tu.csv (read-only export of C1-1 / C1-6 case+data).
   2. Tu relative to the blade: Tu_W = sqrt(2k/3) / W, W = sqrt(V^2 + (Omega r)^2) (geometric, no induction).
   3. Mack's correlation N_crit = -8.43 - 2.4 ln(Tu) (Tu as a fraction; Mack 1977, as quoted in the XFOIL 6.9 docs);
-     validity about 0.07 % < Tu < 3 % (brief); flagged where a value is at or beyond the edge.
+     validity about 0.07 % < Tu < 3 % (review); flagged where a value is at or beyond the edge.
   4. Rig (Case 5, CFD k-omega SST, assumed fan-exit TI 10 % / 20 %, length scale 0.05 m): disc-mean TI 10.40 % / 11.89 %
      of the local mean speed at the 1.5 m plane (results\course\Case5_fan_wall\data\C5_summary.csv, C5-a-hi / -TI20;
      same at every fan flow), applied at 3.32 m/s (C5-b-hi), TSR 7 -> 352 rpm. Integral length scale at the rotor

@@ -1,8 +1,8 @@
-r"""XFOIL brief step 3 (9 Dec 2026): flapped SD7062 polars for BEM.
+r"""XFOIL study, step 3 (9 Dec 2026): flapped SD7062 polars for BEM.
 
 Re 30k / 40k / 50k / 60k / 70k / 85k (Ncrit 5, the BEM set) and the rig set Re 20k / 30k / 40k / 46k / 50k (Ncrit 1),
 flap -10 to +10 deg in 2.5 deg steps (0 deg = the clean polars from xfoil_polar_set.py / xfoil_rig_polars.py).
-Flap: GDES FLAP, hinge x/c 0.794 at mid-thickness (the R3 hinge-pin position the CFD used; the briefs' 0.80 is the
+Flap: GDES FLAP, hinge x/c 0.794 at mid-thickness (the R3 hinge-pin position the CFD used; the plans' 0.80 is the
 nominal value), + = trailing edge down (pressure side), adds lift. Same alpha sweep and PACC format as step 1.
 Files: xfoil\2 - XFOIL polars\flapped\sd7062_reNNk[_n1]_fSDD.d.pol  (S = p/m, e.g. f_m07.5 = -7.5 deg) + command files.
 Outputs: xfoil\results\flapped_set_summary.csv (dCl/d delta at alpha 4 deg per Re, Ncrit; converged counts),

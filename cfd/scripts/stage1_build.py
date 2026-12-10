@@ -1,4 +1,4 @@
-﻿r"""Stage 1: build the clean blade variants, export named-surface STL (R3 hub frame, mm) and the GATE 1
+﻿r"""Stage 1: build the clean blade variants, export named-surface STL (R3 hub frame, mm) and the checkpoint 1
 figures (render with flap 0 / +10 / -10, section at mid-flap, flap sign mapping).
 
 Run: .venv\Scripts\python.exe scripts\stage1_build.py [--twist-sense 1|-1]

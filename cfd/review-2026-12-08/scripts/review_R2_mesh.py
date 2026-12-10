@@ -1,4 +1,4 @@
-r"""Review R2.3 (7 Dec 2026 brief): suction-side chordwise resolution on M1 / M2 / M3, compared with the Ansys guidance
+r"""Review R2.3 (7 Dec 2026 review): suction-side chordwise resolution on M1 / M2 / M3, compared with the Ansys guidance
 for Transition SST meshes, plus the R1 bubble metrics on the three meshes.
 
 Inputs: results\review\R1_bubble\data\fluent\C1-1-M1|C1-1|C1-1-M3_y<mm>.csv (read-only Fluent export, cell centres on the

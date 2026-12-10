@@ -1,7 +1,7 @@
-# Review response: course-track CFD (brief rev 2, 7 Dec 2026), answered 8 Dec 2026 (updated 8 Dec evening)
+# Review response: course-track CFD (review rev 2, 7 Dec 2026), answered 8 Dec 2026 (updated 8 Dec evening)
 
-Labels: **CFD** (Fluent 2026 R1, coarse mesh, Ansys Student licence), **BEM**, **XFOIL** (XFOIL 6.99 from the MIT page, installed in `C:\XFOIL\` on 8 Dec with Badr's OK), **panel** (Badr's vortex-panel app), **hand calc**, **model** (Pitt–Peters + Theodorsen strip model), **controls SIL** (his Dec 7 package, `incoming\controls_20261207\`), **assumed**.
-- Fluent: read-only exports from saved case and data files, plus the two runs Badr approved on 8 Dec (C5-d and C2-1 long; see the runs table at the end).
+Labels: **CFD** (Fluent 2026 R1, coarse mesh, Ansys Student licence), **BEM**, **XFOIL** (XFOIL 6.99 from the MIT page, installed in `C:\XFOIL\` on 8 Dec), **panel** (the vortex-panel app), **hand calc**, **model** (Pitt–Peters + Theodorsen strip model), **controls SIL** (his Dec 7 package, `incoming\controls_20261207\`), **assumed**.
+- Fluent: read-only exports from saved case and data files, plus the two runs added on 8 Dec (C5-d and C2-1 long; see the runs table at the end).
 - Scripts: `scripts\review_R*.py`. Log: `RUN_LOG.md`, under "Review 2026-12-07".
 
 ## Five-line summary
@@ -41,7 +41,7 @@ Labels: **CFD** (Fluent 2026 R1, coarse mesh, Ansys Student licence), **BEM**, *
 | Integrated Cp / Ct / M_oop vs C1-1 | — | +3.3 % / −0.1 % / −0.4 % |
 
 - Reversed area in the other runs: C1-2 34.7 %, C1-3 34.4 %, C1-7 53.8 %, C1-8 25.9 %, M1 28.4 %, M3 38.0 %.
-- The brief's reading of `C1_surface_cp_C1-1_r516.csv` checks out: plateau at x/c ≈ 0.54–0.64, recovery ahead of the hinge.
+- The review's reading of `C1_surface_cp_C1-1_r516.csv` checks out: plateau at x/c ≈ 0.54–0.64, recovery ahead of the hinge.
 - γ and μt/μ in C1-1: near-wall γ ≈ 0.01–0.2 and μt/μ ≈ 0 up to x/c 0.46 (r 0.35) and 0.56 (r 0.516), then μt/μ rises to 2–8 in the shear layer. That is laminar separation, then transition, then reattachment.
 - At r 0.60, μt/μ stays below 0.01 to the trailing edge.
 
@@ -58,7 +58,7 @@ Labels: **CFD** (Fluent 2026 R1, coarse mesh, Ansys Student licence), **BEM**, *
 ## C2: Where does the extra drag come from (section Cd ≈ 0.06 vs 0.023)?
 **Method:**
 - R2.1: XFOIL 6.99, SD7062, at r = 0.35 / 0.516 / 0.60 m. Re (66.7k / 69.9k / 57.0k) and α (3.91 / 4.09 / 4.27°) are the CFD section values with the BEM inflow (`C1_section_backout_C1-1-M2.csv`). Cases: Ncrit 9, Ncrit 1.2, forced transition at x/c 0.05.
-- R2.2: Badr's vortex-panel app (https://vortex-panel-solver.streamlit.app, 160 panels, M 0) at α 4.09°, overlaid with XFOIL and CFD C1-1 / C1-6 Cp at r = 0.516 m. The app has no Cp export, so I digitised its plot; it matches XFOIL inviscid within a mean 0.01.
+- R2.2: the vortex-panel app (https://vortex-panel-solver.streamlit.app, 160 panels, M 0) at α 4.09°, overlaid with XFOIL and CFD C1-1 / C1-6 Cp at r = 0.516 m. The app has no Cp export, so I digitised its plot; it matches XFOIL inviscid within a mean 0.01.
 - R2.3: suction-side chordwise cells on M1–M3 at three radii, and the prism settings, against Ansys Fluent Theory Guide §4.7.3 "Mesh Requirements" (Transition SST).
 
 **Numbers:**
@@ -76,7 +76,7 @@ Labels: **CFD** (Fluent 2026 R1, coarse mesh, Ansys Student licence), **BEM**, *
 - **Side finding:** the panel app returned non-physical Cp (|Cp| to 27, α_L0 −15°) with `inputs\sd7062.dat` as is, because its last point is x = 1.00001 next to x = 1.0. With that point set to 1.0 the app gives α_L0 −4.03°, cl_α 0.122 /deg, Cl 0.99 at 4.09°. Worth a fix in the app.
 - **Side finding:** `inputs\flap_results.csv` is Ncrit 5, not 9 (XFOIL 6.99 reproduces it within 0.007 in Cl and 0.0002 in Cd at Ncrit 5), even though `inputs\run70k.log` prints Ncrit 9. Labels corrected in `review_R4_plant.py` and `review_R5_specs.py`; the numbers don't change.
 
-**Verdict (R2.4):** XFOIL Cd at Ncrit 9 is 0.029–0.032 inboard of the tip, in the brief's 0.02–0.03 band. **The CFD's ~0.06 is mostly numerical**, most likely the under-resolved chordwise mesh, which both turbulence models share; the trailing-edge recovery deficit is where it shows. BEM's 0.021–0.023 is low for quiet inflow (Ncrit 9 gives 0.029), but right for rig-like turbulence (Ncrit 1.2: 0.021). No BEM rerun is needed for the rig. Use CFD deltas, not absolute CFD power.
+**Verdict (R2.4):** XFOIL Cd at Ncrit 9 is 0.029–0.032 inboard of the tip, in the review's 0.02–0.03 band. **The CFD's ~0.06 is mostly numerical**, most likely the under-resolved chordwise mesh, which both turbulence models share; the trailing-edge recovery deficit is where it shows. BEM's 0.021–0.023 is low for quiet inflow (Ncrit 9 gives 0.029), but right for rig-like turbulence (Ncrit 1.2: 0.021). No BEM rerun is needed for the rig. Use CFD deltas, not absolute CFD power.
 
 **Files:** `R2_drag\` (`R2_xfoil_points.csv`, `R2_xfoil_cp_r516.csv`, `R2_panel_app_cp_r516.csv`, `R2_cp_departure.csv`, figures `R2_xfoil_cd.png`, `R2_cp_overlay_r516.png`); `Case1_report.md` §1 and §9.
 
@@ -162,7 +162,7 @@ Labels: **CFD** (Fluent 2026 R1, coarse mesh, Ansys Student licence), **BEM**, *
 - XFOIL doesn't show the CFD up/down asymmetry.
 - Pitch servo torque: the electronics lead's BOM is not in the project. Needed.
 
-**Decision (Badr, 8 Dec): spec basis = CFD, with BEM as a lower bound.**
+**Decision (8 Dec): spec basis = CFD, with BEM as a lower bound.**
 - Proposed torsion spec: |ΔT| ≤ 6 mN·m at ±10°, or elastic twist ≤ 0.25° (confirm with the structures lead's GJ). The CFD values (−6.0 / +5.8 mN·m) sit at that limit.
 - The −10° power loss stays a CFD-only result. The BEM can't confirm it, and CFD absolute drag is high (C2), so the −22.9 % is an upper bound.
 
@@ -253,12 +253,12 @@ Each changed report has a `## Revisions (7 Dec review)` section. No original CFD
 |---|---|
 | R5.1 elastic twist, actuator margin, propeller moment | The structures lead's section properties (GJ), the electronics lead's BOM (pitch servo torque), blade inertia (Mass_properties_by_component.csv) |
 | Rig root-moment conversion | Strain-gauge radius on the rig |
-| R4.3 cyclic plant beyond the model | C2-3 (full rotor, cyclic flap): not approved |
+| R4.3 cyclic plant beyond the model | C2-3 (full rotor, cyclic flap): not run |
 | R4.7 | OpenFAST (not available) |
 | R6.3 sensors | The electronics lead's BOM |
 | Panel app | Fix for Selig files whose last x is slightly above 1.0; a Cp export would help |
 
-## Runs approved on 8 Dec
+## Runs added on 8 Dec
 | Run | Status | Result |
 |---|---|---|
 | C5-d (4×4, 1730 CFM per fan) | **done**, 15:13–15:31, 300 it, monitor converged | disc mean 3.08 m/s at 1.5 m; core 0.09 m (C6) |
@@ -266,7 +266,7 @@ Each changed report has a `## Revisions (7 Dec review)` section. No original CFD
 
 The "+ one higher-CFM option" for the 4×4 was not run (one Fluent session at a time; it adds nothing to the core finding).
 
-## Proposed new runs (still need Badr's approval)
+## Proposed new runs (not yet run)
 Order of value for the controls lead: C2-3, then the C2-2 rerun.
 
 | Run | Purpose | Cells | Wall time (estimate) |

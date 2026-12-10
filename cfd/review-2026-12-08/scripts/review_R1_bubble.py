@@ -1,4 +1,4 @@
-r"""Review R1 (7 Dec 2026 brief): is there a laminar separation bubble in C1-1, and does C1-6 have it?
+r"""Review R1 (7 Dec 2026 review): is there a laminar separation bubble in C1-1, and does C1-6 have it?
 Post-processing only, from the saved final-iteration blade-face exports (no Fluent).
 
 Runs: C1-1 (= C1-1-M2, Transition SST), C1-6 (k-omega SST, fully turbulent), C1-2 (flap +10), C1-3 (flap -10),

@@ -1,4 +1,4 @@
-r"""BEM brief steps 1-3 (9 Dec 2026), steady BEM with inputs\flapjacks_bem.py (the Nov 30 code, imported, not copied).
+r"""BEM study, steps 1-3 (9 Dec 2026), steady BEM with inputs\flapjacks_bem.py (the Nov 30 code, imported, not copied).
 
 Staged so each change is visible on its own (TSR 7 values and full sweeps):
   A  original      : 5.7 m/s, rho 1.2, table blade (hub 0.060 m), Nov 30 polars 50k + 70k -> must reproduce 0.408 / 0.853
@@ -8,10 +8,10 @@ Staged so each change is visible on its own (TSR 7 values and full sweeps):
                      precone / TE-thickness chord definition, RUN_LOG 6 Dec 08:45)              (step 2)
   E  D7 + CFD blade + full polar set (Re 30k-85k, Ncrit 5, xfoil\2 - XFOIL polars\)              (step 3)
   F  RIG + CFD blade + full polar set
-Air: rho 1.225 kg/m3 (matches the CFD; Badr, 9 Dec), nu 1.5e-5 m2/s. Row G gives E at the old brief value 1.2.
-RIG: 3.3 m/s, TSR 7 = 350 rpm main point; 320 rpm = TSR 6.4 for the controls cases (Badr, 9 Dec). Row H uses the rig polars (Ncrit 1).
-The "R3 geometry with corrected twist" in the brief is the station table itself (the R3 CAD matches the table in chord and
-twist magnitude, with the twist sense mirrored; the CFD used the table with the turbine-correct sense, Badr's option A).
+Air: rho 1.225 kg/m3 (matches the CFD; 9 Dec), nu 1.5e-5 m2/s. Row G gives E at the earlier value 1.2.
+RIG: 3.3 m/s, TSR 7 = 350 rpm main point; 320 rpm = TSR 6.4 for the controls cases (9 Dec). Row H uses the rig polars (Ncrit 1).
+The "R3 geometry with corrected twist" in the plan is the station table itself (the R3 CAD matches the table in chord and
+twist magnitude, with the twist sense mirrored; the CFD used the table with the turbine-correct sense, option A).
 So step 2 changes only the hub radius and the 0.19 deg section-angle offset.
 Clamping: an element is clamped if its local Re is outside the polar set's Re range (PolarSet clamps to the end polar).
 Outputs: bem\results\bem_steps_1to3_tsr7.csv, bem_steps_1to3_sweeps.csv, bem_vs_cfd_case1.csv,
@@ -80,7 +80,7 @@ def main():
             ("D D7 + CFD blade (hub 0.130, +0.19 deg)", 5.0, OLD_POL, CFD_HUB, TWIST_OFF, RHO),
             ("E D7 + CFD blade + polar set 30k-85k", 5.0, NEW_POL, CFD_HUB, TWIST_OFF, RHO),
             ("F RIG + CFD blade + polar set 30k-85k", 3.3, NEW_POL, CFD_HUB, TWIST_OFF, RHO),
-            ("G as E, rho 1.2 (old brief value)", 5.0, NEW_POL, CFD_HUB, TWIST_OFF, 1.2),
+            ("G as E, rho 1.2 (earlier value)", 5.0, NEW_POL, CFD_HUB, TWIST_OFF, 1.2),
             ("H RIG + CFD blade + rig set Ncrit 1", 3.3, RIG_POL, CFD_HUB, TWIST_OFF, RHO)]
     sweeps, clamps = [], []
     for d in defs:

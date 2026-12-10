@@ -1,16 +1,16 @@
-r"""Review R4.1 (7 Dec 2026 brief): cross-check the controls lead's Dec 7 package (Python only; his MEX / Simulink are not run).
+r"""Review R4.1 (7 Dec 2026 review): cross-check the controls lead's Dec 7 package (Python only; his MEX / Simulink are not run).
 
 Inputs (read-only): incoming\controls_20261207\Flap_Jacks_Controls_CFD_530rpm\results\CFD_validation.json,
   results\C2_1_step_replay.csv (his replay on the CFD time grid), results\SIL_comparison.csv;
   results\course\Case2_flap_TF\C2_timeseries_C2-1.csv (our original export).
-(a) 1P values at 8.842 Hz from his JSON parameters (also done from the brief's A8 in review_R4_plant_sets.py).
+(a) 1P values at 8.842 Hz from his JSON parameters (also done from the review's A8 in review_R4_plant_sets.py).
 (b) Replay of the C2-1 ramp through each of his three plants with the sampled CFD flap angle:
     - "ZOH 1 ms": flap angle held (previous value) on a 1 ms grid, plant discretized by ZOH at 1 ms, output read back at
       the CFD sample times (previous value) - our reading of his stated 1 ms ZOH;
     - "continuous": linear-interpolated input, scipy lsim at a 0.01 ms grid.
     R^2 = 1 - SS_res / SS_tot of the CFD delta (his `CFD_delta_Nm` column, checked against our export) over steps >= 20,
     as in his verify_cfd_replays.m (his replay is a continuous first-order-hold replay, not the 1 ms ZOH).
-(c) C2-2 refit windows: in review_R7_divergence.py (refit_sensitivity_C2-2.csv); the brief's 'ending at 460' and
+(c) C2-2 refit windows: in review_R7_divergence.py (refit_sensitivity_C2-2.csv); the review's 'ending at 460' and
     'discard first revolution' windows are added here.
 (d)-(f) conventions, 0.0115 origin, 11.85 scaling: printed and written to R4_controls_check.csv.
 Output: results\review\R4_plant\data\R4_controls_check.csv, R4_replay_C2-1.csv; figure R4_replay_C2-1.png

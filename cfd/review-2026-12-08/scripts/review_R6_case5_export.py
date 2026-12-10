@@ -1,4 +1,4 @@
-r"""Review R6.2 (7 Dec 2026 brief): read-only export of the Case 5 rotor planes for an azimuth-resolved BEM.
+r"""Review R6.2 (7 Dec 2026 review): read-only export of the Case 5 rotor planes for an azimuth-resolved BEM.
 Reads the saved C5-a-hi and C5-b-hi case + data (no iterations) and exports, at cell centres on the yz-planes
 x = 1.6 m and 2.1 m (1.5 m and 2.0 m from the straightener exit; case5_make_mesh.X_PLANES), the x/y/z velocity and k.
 The existing C5_grid_*.csv maps are only 5 x 5 points over +-0.445 m, which does not cover the 0.63 m rotor radius.

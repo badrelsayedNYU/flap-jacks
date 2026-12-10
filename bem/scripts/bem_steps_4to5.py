@@ -1,16 +1,16 @@
-r"""BEM brief steps 4-5 (9 Dec 2026), on inputs\flapjacks_bem.py (imported, unchanged).
+r"""BEM study, steps 4-5 (9 Dec 2026), on inputs\flapjacks_bem.py (imported, unchanged).
 
 Step 4, thrust overshoot: collective pitch 0 to +3 deg in 0.5 deg steps at TSR 7 for
-   A  original setup (5.7 m/s, table blade, Nov 30 polars 50k + 70k)  -> the case the brief's "Ct 0.853" comes from
+   A  original setup (5.7 m/s, table blade, Nov 30 polars 50k + 70k)  -> the case the plan's "Ct 0.853" comes from
    E  D7, CFD blade (hub 0.130 m, +0.19 deg), XFOIL set 30k-85k Ncrit 5       (bem_steps_1to3.py case E)
    F  RIG 3.3 m/s, same blade and polars, TSR 7 (350 rpm)
    Pass = Ct in 0.692-0.846 and Cp >= 0.30. dCt at +1.5 deg is compared with CFD C1-4 (-11.0 %).
 Step 5, flap model: flapped XFOIL polars (hinge x/c 0.794) on the flap elements, clean polars elsewhere. Flap -10..+10 deg
-   in 2.5 deg steps. Flap span 73-91 % R (r 0.46-0.57 m, the CFD/R3 flap; brief corrected 9 Dec); an element is
+   in 2.5 deg steps. Flap span 73-91 % R (r 0.46-0.57 m, the CFD/R3 flap; updated 9 Dec); an element is
    flapped if its mid-point is inside. RIG also at 320 rpm (TSR 6.4, the controls cases). D7 uses the Ncrit 5 set (30k-85k); RIG uses the Ncrit 1 rig set (20k-50k), both
    at TSR 7. Output: root out-of-plane (flapwise) moment per blade about the rotor axis, M = sum(dT/B * r), and its slope.
    How the per-element polar is chosen: flapjacks_bem.solve_element is wrapped (it receives r), the solver is unchanged.
-Air rho 1.225 (matches the CFD; Badr, 9 Dec), nu 1.5e-5.
+Air rho 1.225 (matches the CFD; 9 Dec), nu 1.5e-5.
 Outputs: bem\results\bem_pitch_sweep.csv, bem_flap_sweep.csv, bem_flap_gain.csv; figures\bem_pitch_sweep.png, bem_flap_gain.png
 """
 import glob

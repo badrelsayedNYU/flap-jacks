@@ -1,6 +1,6 @@
 item,value,source
-The controls lead 1P disturbance amplitude / CFD C1-1 mean M_oop per blade (D7),0.05638037962788949,controls SIL (via brief) / CFD
-The controls lead fluctuation RMS / CFD C1-1 mean M_oop,0.04064085698177034,controls SIL (via brief) / CFD
+The controls lead 1P disturbance amplitude / CFD C1-1 mean M_oop per blade (D7),0.05638037962788949,controls SIL (via review) / CFD
+The controls lead fluctuation RMS / CFD C1-1 mean M_oop,0.04064085698177034,controls SIL (via review) / CFD
 "rig 1P M_oop amplitude, C5-b-hi 1.5 m (N.m)",0.020423923629721428,BEM in CFD inflow
 The controls lead 1P disturbance / rig 1P amplitude,5.8754626278259705,ratio
 "rig flap authority, +-10 deg collective 1P (N.m)",0.18934687679697737,model anchored to CFD

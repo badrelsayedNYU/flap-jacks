@@ -1,4 +1,4 @@
-r"""Review R2.1 + R3.3 (7 Dec 2026 brief): XFOIL 6.99 SD7062 drag and bubble at the CFD section alpha.
+r"""Review R2.1 + R3.3 (7 Dec 2026 review): XFOIL 6.99 SD7062 drag and bubble at the CFD section alpha.
 
 R2.1: r = 0.35 / 0.516 / 0.60 m, Re from the BEM inflow at D7 (C1_section_backout_C1-1-M2.csv),
       alpha = phi_BEM - twist (CFD section alpha with BEM inflow, as in the back-out), three cases:

@@ -10,7 +10,7 @@
 5. Main caveat: the fan curves (shut-off pressure) and straightener/screen losses are assumed. Measure one fan's flow against a known resistance, or find a published fan curve, before buying.
 
 ## 2. Why this simulation
-The test rig has no fans in the $1,500 budget. Before buying fans, the team needs to know: whether a box-fan wall can produce the 5.0 m/s design wind at the rotor at all; how big the uniform core is compared with the 1.26 m rotor; and how much turbulence and swirl reach the rotor. Those numbers decide the rig layout and whether testing must drop to 3.0–3.5 m/s. At those speeds TSR 7 means 318–371 rpm and Re ≈ 42–49k at 75 % span (hand calc, brief §0.4), back in the low-Re range the 1.4× chord was meant to avoid.
+The test rig has no fans in the $1,500 budget. Before buying fans, the team needs to know: whether a box-fan wall can produce the 5.0 m/s design wind at the rotor at all; how big the uniform core is compared with the 1.26 m rotor; and how much turbulence and swirl reach the rotor. Those numbers decide the rig layout and whether testing must drop to 3.0–3.5 m/s. At those speeds TSR 7 means 318–371 rpm and Re ≈ 42–49k at 75 % span (hand calc, project plan §0.4), back in the low-Re range the 1.4× chord was meant to avoid.
 
 ## 3. Model and boundary conditions
 | Boundary / zone | Type | Value |
@@ -30,17 +30,17 @@ Assumed inputs (all flagged):
 | item | value | source |
 |---|---|---|
 | fan model | velocity inlet on each fan annulus (r 0.06-0.254 m); operating point = CFD system curve x linear fan curve | assumed (no fan curve available) |
-| standard fan rated free-air flow | 2000 CFM | brief 0.4 (rating, 20-in box fan) |
-| high-velocity fan rated free-air flow | 2390 CFM | brief 0.4 (Lasko 20-in Wind Tunnel) |
+| standard fan rated free-air flow | 2000 CFM | project plan §0.4 (rating, 20-in box fan) |
+| high-velocity fan rated free-air flow | 2390 CFM | project plan §0.4 (Lasko 20-in Wind Tunnel) |
 | shut-off static pressure, standard fan | 20 Pa / 40 Pa bracket | assumed |
 | shut-off static pressure, high-velocity fan | 28.6 Pa / 57.1 Pa (fan law x (2390/2000)^2) | assumed |
 | motor-hub blockage radius | 0.06 m | assumed |
 | straightener | egg-crate, 0.10 m deep, K = 0.5, transverse resistance x1000 (removes swirl) | assumed, literature range 0.2-0.5 |
 | screen | one screen, K = 1.0, lumped into the straightener zone | assumed |
-| room | floor (no-slip wall) + open sides/top (pressure openings) >= 1.5 m from the jet edge; behind-wall open | brief 10.1 default |
-| fan-exit turbulence | TI 10 % (bracket 20 %), length scale 0.05 m | brief 10.2 |
+| room | floor (no-slip wall) + open sides/top (pressure openings) >= 1.5 m from the jet edge; behind-wall open | project plan §10.1 default |
+| fan-exit turbulence | TI 10 % (bracket 20 %), length scale 0.05 m | project plan §10.2 |
 | swirl when on | constant tangential velocity = 0.4 x axial (about 22 deg), all fans same sense (+x right-hand) | assumed |
-| wall position | 3 x 3, 1.562 x 1.657 m, centred on hub height 0.90 m; rotor planes 1.5 and 2.0 m from straightener exit | brief 0.4 / 5.6 |
+| wall position | 3 x 3, 1.562 x 1.657 m, centred on hub height 0.90 m; rotor planes 1.5 and 2.0 m from straightener exit | project plan §0.4 / 5.6 |
 
 ## 4. Mesh
 Structured hex mesh written by `scripts\case5_make_mesh.py`: **586,656 cells** (straightener 10,560). Core spacing 35 mm (about 14 cells across each 0.508 m fan), 20 mm through the straightener, stretched (ratio 1.15–1.18) toward the far boundaries. Domain: x 0–6.5 m, y ±2.53 m, z 0–3.33 m. Coarse mesh, Ansys Student licence; no mesh-independence study (course track).
@@ -88,8 +88,8 @@ All values are CFD except where labelled otherwise. Hand-calc continuity at free
 | Each default input listed and flagged | Pass (section 3, C5_assumptions.csv) |
 
 ## 8. Deviations from the plan
-- Fans are modelled as velocity inlets, and the operating point comes from the CFD system curve crossed with an assumed linear fan curve, rather than from a Fluent fan (pressure-jump) boundary. This lets the fan-exit TI and swirl be imposed directly (brief §10.2 lists them as inputs).
-- About 0.59M cells (course track, approved). Full domain on every run; no mirror plane, so swirl and no-swirl runs share one mesh.
+- Fans are modelled as velocity inlets, and the operating point comes from the CFD system curve crossed with an assumed linear fan curve, rather than from a Fluent fan (pressure-jump) boundary. This lets the fan-exit TI and swirl be imposed directly (project plan §10.2 lists them as inputs).
+- About 0.59M cells (course track). Full domain on every run; no mirror plane, so swirl and no-swirl runs share one mesh.
 - Swirl and TI brackets run on one fan option only (C5-a, 40 Pa); the shear (graded-screen) case was not run.
 - Straightener and screen are lumped into one porous zone.
 

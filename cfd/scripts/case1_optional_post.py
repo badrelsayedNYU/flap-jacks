@@ -1,4 +1,4 @@
-r"""Case 1 optional runs (GATE 0 "unless time is left"): C1-6 (D7, fully turbulent k-omega SST), C1-7 (D5, TSR 5),
+r"""Case 1 optional runs (checkpoint 0 "unless time is left"): C1-6 (D7, fully turbulent k-omega SST), C1-7 (D5, TSR 5),
 C1-8 (D9, TSR 9), all on M2_d0 (254k mesh as solved; Fluent reads it as 278,044 cells, same mesh as C1-1-M2).
 
 Same conventions as case1_deliverables.py (imported): integrated values = mean of the last 500 iterations of the

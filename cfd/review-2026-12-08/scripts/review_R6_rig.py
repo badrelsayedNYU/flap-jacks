@@ -1,4 +1,4 @@
-r"""Review R6.1, R6.2, R6.4 and R4.4-R4.6 (7 Dec 2026 brief): what the fan-wall rig can measure.
+r"""Review R6.1, R6.2, R6.4 and R4.4-R4.6 (7 Dec 2026 review): what the fan-wall rig can measure.
 
 R6.1 rig table at TSR 7, V = 2.33 / 2.77 / 2.79 / 3.32 (/ 5.0 reference):
   rpm, 1P, Re at r = 0.35 / 0.516 / 0.60, available power 1/2 rho A V^3 (hand calc), BEM shaft power (flapjacks_bem copy in
@@ -10,7 +10,7 @@ R6.2 azimuth-resolved quasi-steady BEM in the Case 5 inflow (read-only Fluent ex
   and 2.0 m from the straightener; scripts\review_R6_case5_export.py). Each element is solved with its local axial speed
   (annulus momentum, no dynamic inflow, no in-plane velocity, no tower); Omega at TSR 7 on the disc-mean speed; hub at
   y = 0, z = 0.90 m, psi = 0 blade up. Per-blade root M_oop (about r = 0.060 m) harmonics 1P / 2P / 3P.
-R4.6 disturbance check: the controls lead's synthetic disturbance (1P 0.12 N.m, RMS 0.0865 N.m per blade, from the brief; his package
+R4.6 disturbance check: the controls lead's synthetic disturbance (1P 0.12 N.m, RMS 0.0865 N.m per blade, from the review; his package
   is missing) vs the CFD C1-1 mean M_oop per blade and the R6.2 rig 1P amplitude.
 R6.4 4 x 4 wall: continuity hand calc from u_disc / Q_fan = 4.060 (m/s)/(m3/s) (Case 5, 3 x 3, 1.5 m); C5-d mesh cell count
   from case5\mesh\c5_4x4_meta.json (case5_make_mesh.py --grid 4; not solved).
@@ -40,7 +40,7 @@ OUT = ROOT + r"\results\review\R6_rig"
 FIG, DAT = OUT + r"\figures", OUT + r"\data"
 RHO, NU, R0, ZHUB = 1.225, 1.5e-5, 0.060, 0.90
 TSR = 7.0
-CTRL = dict(dist_1P=0.12, dist_rms=0.0865, P_nom=11.85, P_hi=30.0)      # brief C8 / R4.6 / R6.1 (controls SIL, via brief)
+CTRL = dict(dist_1P=0.12, dist_rms=0.0865, P_nom=11.85, P_hi=30.0)      # review C8 / R4.6 / R6.1 (controls SIL, via the review)
 CFD = dict(steady=0.0354, oneP=0.0457, Moop_C1_1=2.1284)                 # CFD (Case 1 mean slope, C2-2, C1-1 M_oop)
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
 
@@ -160,8 +160,8 @@ def main():
     rig = T[T.V_m_s == 3.32].iloc[0]
     dist = pd.DataFrame([
         dict(item="The controls lead 1P disturbance amplitude / CFD C1-1 mean M_oop per blade (D7)", value=CTRL["dist_1P"] / CFD["Moop_C1_1"],
-             source="controls SIL (via brief) / CFD"),
-        dict(item="The controls lead fluctuation RMS / CFD C1-1 mean M_oop", value=CTRL["dist_rms"] / CFD["Moop_C1_1"], source="controls SIL (via brief) / CFD"),
+             source="controls SIL (via review) / CFD"),
+        dict(item="The controls lead fluctuation RMS / CFD C1-1 mean M_oop", value=CTRL["dist_rms"] / CFD["Moop_C1_1"], source="controls SIL (via review) / CFD"),
         dict(item="rig 1P M_oop amplitude, C5-b-hi 1.5 m (N.m)", value=b15.Moop_1P_amp_Nm, source="BEM in CFD inflow"),
         dict(item="The controls lead 1P disturbance / rig 1P amplitude", value=CTRL["dist_1P"] / b15.Moop_1P_amp_Nm, source="ratio"),
         dict(item="rig flap authority, +-10 deg collective 1P (N.m)", value=rig.swing_pm10_1P_col_Nm, source="model anchored to CFD"),

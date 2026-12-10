@@ -1,9 +1,9 @@
-r"""XFOIL brief step 2 (9 Dec 2026): rig-condition polars and the laminar-bubble question.
+r"""XFOIL study, step 2 (9 Dec 2026): rig-condition polars and the laminar-bubble question.
 
 The fan wall gives about 1.8-2 % turbulence relative to the blade (CFD Case 5 / review R3); Mack's relation
-Ncrit = -8.43 - 2.4 ln(Tu) gives Ncrit 0.9-1.2, so Ncrit 1 is used (brief: "about 1").
+Ncrit = -8.43 - 2.4 ln(Tu) gives Ncrit 0.9-1.2, so Ncrit 1 is used (plan: "about 1").
 (a) Polars for BEM at the rig: Ncrit 1, Re 20k / 30k / 40k / 46k / 50k, alpha -10..16 (same command file as the
-    Ncrit 5 set). The rig blade spans Re 23k-47k at 3.3 m/s (BEM case F), wider than the brief's 46k-50k, so the
+    Ncrit 5 set). The rig blade spans Re 23k-47k at 3.3 m/s (BEM case F), wider than the plan's 46k-50k, so the
     lower Re are added. Files: xfoil\2 - XFOIL polars\sd7062_reNNk_n1.pol (+ command files).
 (b) Bubble check: upper-surface laminar separation (first Cf < 0) and reattachment from the boundary-layer dump, at
     alpha 2 / 4 / 6 deg (the rig blade's working range, BEM case F), Re 30k / 46k / 50k, Ncrit 1 vs 5 vs 9.

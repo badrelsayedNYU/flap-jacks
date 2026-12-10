@@ -11,7 +11,7 @@
   - `section_r516.csv`
   - `figures\aero_comparison.png`
 
-Every number is labelled CFD, BEM, XFOIL, UIUC (wind tunnel), hand calc or assumed. The pass mark is ±15 %, as in the study briefs. Nothing was tuned to close a gap.
+Every number is labelled CFD, BEM, XFOIL, UIUC (wind tunnel), hand calc or assumed. The pass mark is ±15 %, as in the study plans. Nothing was tuned to close a gap.
 
 **Overall conclusions:**
 - **Thrust agrees and power does not.**
@@ -137,6 +137,6 @@ Figure: `comparison\results\figures\aero_comparison.png`:
 ## 7. Next
 - **To narrow Cp:**
   - a rig measurement of power at RIG, with and without a trip strip at x/c 0.05;
-  - or a CFD run with 100–150 chordwise cells on the suction side. That needs Badr's approval for a new Fluent solve.
+  - or a CFD run with 100–150 chordwise cells on the suction side. That needs a new Fluent solve.
 - **To settle the flap gain:** the rig's flap-step test. The CFD predicts that the root moment rises within 3 ms and relaxes over about one revolution (Case 2).
 - **BEM solver check:** the BEM solver reproduces the NREL 5-MW reference Cp max within 2.3 % (`bem\BEM_report.md` §2). So the gaps in this comparison come from section data and mesh, not from the BEM code.

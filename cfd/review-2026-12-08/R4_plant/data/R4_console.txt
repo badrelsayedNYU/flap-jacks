@@ -31,9 +31,9 @@ cyc_1P_phase_deg                                    -2.4629            -2.0184  
 cyc_over_col_1P                                      0.6437             0.5727                                      0.6351                      0.6477
 hub_tilt_yaw_Nm_per_deg                              0.0342             0.0305                                      0.0342                      0.0143
 source                                                model              model                                       model                       model
-GATE M_oop amplitude ratio: model 1.346 vs CFD 1.29 -> +4.4 %
-GATE thrust amplitude ratio: model 1.608 vs CFD 1.28 -> +25.6 %
-GATE phase M_oop: model 0.95 deg vs CFD -0.64; thrust model 2.93 vs CFD -2.00
+check M_oop amplitude ratio: model 1.346 vs CFD 1.29 -> +4.4 %
+check thrust amplitude ratio: model 1.608 vs CFD 1.28 -> +25.6 %
+check phase M_oop: model 0.95 deg vs CFD -0.64; thrust model 2.93 vs CFD -2.00
   condition        mode     K_ss        b  tau_f_s  tau_i_s  rms_rel_err   f1P_Hz  G1P_mag                   source
 0        D7  collective  0.02336  0.34658  0.00083  0.06354      0.01848  8.84194  0.03089  model, fitted 0.1-30 Hz
 1        D7      cyclic  0.03456 -0.18773  0.00033  0.04546      0.06350  8.84194  0.02903  model, fitted 0.1-30 Hz

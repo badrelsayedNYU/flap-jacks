@@ -1,4 +1,4 @@
-r"""Review R6 follow-up (8 Dec 2026): post-process C5-d, the 4x4 fan wall (Badr approved the run on 8 Dec).
+r"""Review R6 follow-up (8 Dec 2026): post-process C5-d, the 4x4 fan wall (run on 8 Dec).
 
 Run: case5_run.py --mesh case5\mesh\c5_4x4.msh --plan 4x4 --q4 0.8166792663194737 (1730 CFM per fan = C5-b-hi operating
 point, the 3x3 high-velocity fan; the 4x4 operating point on the fan curve was NOT re-solved, so this is the same flow per
