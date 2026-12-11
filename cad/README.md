@@ -1,6 +1,9 @@
 # CAD and mechanical design
 
-*CAD by the team's CAD and fabrication lead (SolidWorks, exported to STEP). The native and STEP files stay in the team's private repository; this page shows the design and its checks.*
+**Owner: Zezhong "John" An**, CAD and fabrication lead. All CAD in this section is his.<br>
+*SolidWorks, exported to STEP. The native and STEP files are not published here; this page shows the design and its checks.*
+
+> **Status (11 Dec 2026):** R3 is the released design used for analysis and the BOM. **In progress:** later revisions, added here as they are released. Open before printing: widen the flap-to-shell clearance to 2 mm and apply the blade-twist correction from the [aero geometry check](../aero/cfd/Stage1_geometry/NOTE_R3_twist_for_CAD.md).
 
 The rotor went through several layout revisions before the R3 design used for analysis and the concept BOM:
 

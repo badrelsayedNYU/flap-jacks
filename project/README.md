@@ -1,13 +1,30 @@
-# System design
+# Project overview
+
+*Whole-team material. Each discipline's own work is in its section: [Aerodynamics](../aero/) (Badr Elsayed), [Structures](../structures/) (Carl Lin), [Controls](../controls/) (Simon Song), [CAD](../cad/) (Zezhong "John" An), [Integration, electronics and BOM](../integration/) (Tyler Morris).*
 
 A 1:100 model of the NREL 5-MW offshore reference rotor that combines **individual pitch control (IPC)** with one **active trailing-edge flap (ATEF)** per blade, built to show that a small flap can cut the once-per-revolution (1P) blade-root bending load.
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="renders/R3_rotor_isometric.png" alt="R3 rotor isometric"><br><sub>R3 rotor, isometric view, rendered from the team's R3 CAD (CAD by the team's CAD lead).</sub></td>
+<td width="50%" valign="top"><img src="renders/R3_rotor_isometric.png" alt="R3 rotor isometric"><br><sub>R3 rotor, isometric view, rendered from Zezhong "John" An's R3 CAD.</sub></td>
 <td width="50%" valign="top"><img src="renders/R3_hub_isometric_closeup.png" alt="R3 hub close-up"><br><sub>Hub close-up: pitch servos, flap servos and pushrods at the blade roots.</sub></td>
 </tr>
 </table>
+
+## Requirements
+
+The design question: can individual pitch plus a trailing-edge flap cut the swing in blade-root bending by at least 10 % while losing no more than 5 % of mean power?
+
+| Specification | Target |
+|---|---|
+| Cut in fluctuating flapwise root-moment RMS | ≥ 10 % (goal 25–30 %) |
+| Mean power lost with control on | ≤ 5 % |
+| Thrust coefficient Ct vs NREL 5-MW at TSR 7 | within ±10 %, with Cp ≥ 0.30 |
+| Rise in peak blade torsion | ≤ 10 % |
+| Control loop rate | ≥ 200 Hz |
+| Total budget, testing included | ≤ $1,500 |
+
+The actuators must also track flap ±5° and pitch ±2° once per turn (10 Hz at 600 rpm), with blade-angle sensing to ±0.2°.
 
 ## Key parameters
 
@@ -22,8 +39,8 @@ A 1:100 model of the NREL 5-MW offshore reference rotor that combines **individu
 | Flap drive | Hitec D131MW servo per blade, root pushrod and bellcrank |
 | Pitch drive | Hitec D145SW servo per blade, ±7° |
 | Control | Teensy 4.1 in the hub, ADS1256 ADC on root strain bridges, AS5600 angle sensors, slip ring to the ground station |
-| Budget | $1,500 cap; concept BOM $1,497.51 |
-| Test rig | 3 × 3 box-fan wall, 3.3 m/s at the rotor, so tests run at 318–371 rpm |
+| Budget | $1,500 cap; BOM $1,497.51 (in progress) |
+| Test rig | 3 × 3 box-fan wall, 3.3 m/s at the rotor, so tests run at about 320 rpm |
 
 ## Sub-assemblies (FJ-0000 structure)
 
@@ -35,6 +52,8 @@ A 1:100 model of the NREL 5-MW offshore reference rotor that combines **individu
 | FJ-4000 | Stationary measurement and control (logger, power monitors, e-stop interlock) | Buy boards, make harness |
 | FJ-5000 | Power and e-stop (24 V supply, UBECs, protection) | Buy; supply borrowed |
 
-- Full product concept write-up (problem, alternatives, analysis, sub-assemblies, spring plan): [`PRODUCT_CONCEPT.md`](PRODUCT_CONCEPT.md)
-- Costed bill of materials, budget and mass: [`bom/`](bom/)
-- CAD revisions, figures and the R3 mechanical review: [`cad/`](cad/)
+## Documents
+
+- [Product concept](PRODUCT_CONCEPT.md): problem, alternatives, analysis, sub-assemblies, cost and weight, spring plan (Senior Design I, Dec 2026).
+- [Bill of materials](../integration/bom/): **in progress, under team review**.
+- Interim design report: to be added when final.
