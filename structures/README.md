@@ -1,6 +1,9 @@
 # Structures: static strength and fatigue (Case 3)
 
-*Analysis by the team's structures lead. ANSYS Mechanical APDL 2026 R1 (Student).*
+**Owner: Carl Lin**, structures lead. All analysis in this section is his.<br>
+*ANSYS Mechanical APDL 2026 R1 (Student).*
+
+> **Status (11 Dec 2026): in progress.** Preliminary results; the factor-of-safety-2 sign-off is still open (see [Status](#status)). The rotor modal and Campbell check (Case 4) is by Simon Song and lives in [Controls](../controls/case4-modal/).
 
 Case 3 checks whether the R3 blade module carries the worst-case loads with a factor of safety of 2, and screens the printed shell for fatigue at 10⁶ cycles. The full three-page handoff report is in [`Case3_R3_structural_report.pdf`](Case3_R3_structural_report.pdf).
 
