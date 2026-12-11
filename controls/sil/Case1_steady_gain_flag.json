@@ -1,0 +1,9 @@
+{
+  "flag": "CFD steady gain exceeds the former assumed SIL gain",
+  "positive_Nm_per_deg": 0.03335506576595506,
+  "negative_Nm_per_deg": 0.0373556613357227,
+  "mean_Nm_per_deg": 0.035355363550838875,
+  "side_spread_percent": 11.315385186225067,
+  "former_Nm_per_deg": 0.0115,
+  "ratio_to_former_SIL": 3.0743794392033803
+}

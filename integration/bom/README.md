@@ -1,6 +1,10 @@
 # Bill of materials and budget
 
-Concept-stage BOM for the Flap Jacks model turbine, Senior Design I (December 2026). Costs come from the team's Procurement and Budget Draft 2 (30 Nov 2026), mapped onto the FJ-0000 assembly structure. Prices are USD. This is **complete but not final**: allowance lines (slip ring, generator, load, e-stop) still need quotes, and the first servo samples will confirm the horn fits.
+**Owner: Tyler Morris** (BOM, budget and procurement), part of [Integration, electronics and BOM](../).
+
+> **Status (11 Dec 2026): in progress, under team review.** Numbers may change before the final version. Allowance lines (slip ring, generator, load, e-stop) still need quotes, and the first servo samples will confirm the horn fits.
+
+Concept-stage BOM for the Flap Jacks model turbine, Senior Design I (December 2026). Costs come from the team's Procurement and Budget Draft 2 (30 Nov 2026), mapped onto the FJ-0000 assembly structure. Prices are USD.
 
 Machine-readable copy: [`BOM.csv`](BOM.csv).
 
