@@ -145,3 +145,17 @@ Figure: `comparison\results\figures\aero_comparison.png`:
   - the 2-D section CFD (10 Dec) ruled out chordwise resolution; a finer 3-D mesh at the flap ends would be next, but it doesn't fit the Student licence's 1M cells.
 - **To settle the flap gain:** the rig's flap-step test. The CFD predicts that the root moment rises within 3 ms and relaxes over about one revolution (Case 2).
 - **BEM solver check:** the BEM solver reproduces the NREL 5-MW reference Cp max within 2.3 % (`bem\BEM_report.md` §2). So the gaps in this comparison come from section data and mesh, not from the BEM code.
+
+## Update, 11 Dec: rig speed (Case 1 rig)
+
+Case 1 was re-run at the fan-wall speed, 3.32 m/s, with the rig's inlet turbulence ([`../cfd/Case1_rig/Case1_rig_report.md`](../cfd/Case1_rig/Case1_rig_report.md); BEM line-up in [`../bem/results/bem_rig_lineup.csv`](../bem/results/bem_rig_lineup.csv)).
+
+| 352.3 rpm (TSR 7), flap 0 unless stated | CFD rig | BEM rig (Ncrit 1) |
+|---|---|---|
+| Cp / Ct | 0.201 / 0.888 | 0.364 / 0.762 |
+| Root out-of-plane moment per blade | 0.924 N·m | 0.927 N·m |
+| Flap gain, mean | 0.0151 N·m/deg | 0.0092 N·m/deg |
+| Flap gain at 320 rpm (TSR 6.36) | 0.0126 N·m/deg | 0.0079 N·m/deg |
+
+The pattern is the same as at the design point: thrust and root moment agree, power does not, and the flap is about 1.6× stronger in CFD than in BEM.
+

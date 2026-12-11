@@ -25,19 +25,19 @@ Project-wide material:
 |---|---|
 | [Project overview](project/) | Problem, requirements and key parameters, system concept, sub-assemblies, spring plan |
 | [Product concept](project/PRODUCT_CONCEPT.md) | The full Senior Design I product concept: alternatives, analysis, sub-assemblies, cost and weight |
-| [Bill of materials](integration/bom/) | Costed BOM ($1,412.51 parts, $1,497.51 with shipping and contingency), **in progress** |
+| [Bill of materials](integration/bom/) | Costed BOM, FJ-0000 Rev A ($1,423.20 parts, $1,488.20 with shipping and reserve), **in progress** |
 
 The interim design report will be added here once it is final.
 
 ## Results so far
 
-- **The flap has the authority the controller needs.** It moves the root moment by 0.035 N·m per degree of flap (steady CFD), 3× what the original control model assumed, and 0.046 N·m/deg at the 1P frequency ([Aerodynamics](aero/)). Rig-speed update pending.
+- **The flap has authority, but less at the rig.** At the 5 m/s design point it moves the root moment by 0.035 N·m per degree of flap (steady CFD), 3× what the original control model assumed, and 0.046 N·m/deg at the 1P frequency. At the rig's 3.32 m/s the CFD gain is 0.0151 N·m/deg at 352 rpm and 0.0126 at 320 rpm, scaling with dynamic pressure, and +10° flap costs only 3.4 % of power at 320 rpm ([Aerodynamics](aero/)). Both rig gains sit below the range the controller was checked over, so a controls re-run at the rig gain is next.
 - **It is fast.** The root moment reaches 90 % of a flap step in 2.8 ms, against a 113 ms rotor revolution ([Aerodynamics](aero/)).
 - **The controller cuts the 1P load in simulation.** On the CFD plant at 320 rpm, the 1P root moment drops 29–55 % depending on gain and plant model; with the lower BEM gains for the rig it drops 7–22 % ([Controls](controls/)).
 - **The test rig sets the test speed.** The best 3 × 3 box-fan wall gives 3.3 m/s at the rotor instead of the 5 m/s design speed ([Aerodynamics](aero/)), and the Campbell check keeps the rig at 318–320 rpm, where 2P sits 10 % from the first flapwise mode ([Controls](controls/)).
 - **The structure is close but not signed off.** At 720 rpm the spar peaks at 79 MPa and the root carrier at 59 MPa; flap control lowers the shell strength needed for fatigue from 76 to 61 MPa ([Structures](structures/)).
-- **The concept fits the $1,500 budget, just.** The costed BOM totals $1,497.51, and the R3 rotor weighs 1.23 kg in CAD ([BOM](integration/bom/), [CAD](cad/)).
-- **Known limit:** on the Student-licence mesh, absolute CFD power is about a third low, so CFD is used for differences between runs, with BEM alongside for absolute performance.
+- **The concept fits the $1,500 budget.** At current vendor prices the BOM (FJ-0000 Rev A) is $1,423.20 in parts; with $25 shipping and a $40 reserve the plan is $1,488.20, $11.80 under the cap. The full build is estimated at 4.58 kg, and the R3 rotor weighs 1.23 kg in CAD ([BOM](integration/bom/), [CAD](cad/)).
+- **Known limit:** absolute CFD power is about a third below BEM. A 2-D section check rules out the chordwise mesh and points to 3-D flow at the blade, so CFD is used for differences between runs, with BEM alongside for absolute performance.
 
 ## Spring 2027 plan
 

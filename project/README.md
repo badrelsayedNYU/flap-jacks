@@ -39,7 +39,7 @@ The actuators must also track flap ±5° and pitch ±2° once per turn (10 Hz at
 | Flap drive | Hitec D131MW servo per blade, root pushrod and bellcrank |
 | Pitch drive | Hitec D145SW servo per blade, ±7° |
 | Control | Teensy 4.1 in the hub, ADS1256 ADC on root strain bridges, AS5600 angle sensors, slip ring to the ground station |
-| Budget | $1,500 cap; BOM $1,497.51 (in progress) |
+| Budget | $1,500 cap; BOM $1,488.20 incl. shipping and reserve (Rev A, in progress) |
 | Test rig | 3 × 3 box-fan wall, 3.3 m/s at the rotor, so tests run at about 320 rpm |
 
 ## Sub-assemblies (FJ-0000 structure)
