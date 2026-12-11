@@ -26,7 +26,7 @@ Sensing targets: root moment ≤ 1 % of full scale at ≥ 1 kHz per channel; azi
 
 ## Bill of materials and budget
 
-The concept BOM totals **$1,412.51 in parts, $1,497.51 with shipping and contingency**, against the $1,500 cap. It holds only with NYU tax-exempt purchasing and a borrowed 24 V supply. Full line items, mass and assumptions: [`bom/`](bom/) (**in progress, under team review**).
+The concept BOM (FJ-0000 Rev A, current vendor prices) totals **$1,423.20 in parts, $1,488.20 with $25 shipping and a $40 reserve**, $11.80 under the $1,500 cap. The full build is estimated at 4,583 g. It holds only with NYU tax-exempt purchasing and a borrowed 24 V supply. Full line items, mass and assumptions: [`bom/`](bom/) (**in progress, under team review**).
 
 ## Open items
 
