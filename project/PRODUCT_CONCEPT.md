@@ -2,7 +2,7 @@
 
 *Senior Design I product concept, 11 Dec 2026. The costed BOM is in [`integration/bom/`](../integration/bom/) and the CAD in [`cad/`](../cad/).*
 
-Our product concept is a 1:100-scale, three-blade model of the NREL 5-MW offshore rotor in which every blade has its own pitch servo (individual pitch control, IPC) and one active trailing-edge flap (ATEF), closed around blade-root strain and rotor azimuth by a Teensy controller. The rotor is 1.26 m in diameter, weighs 1.234 kg in CAD, and the full build is estimated at $1,497.51 against the $1,500 budget.
+Our product concept is a 1:100-scale, three-blade model of the NREL 5-MW offshore rotor in which every blade has its own pitch servo (individual pitch control, IPC) and one active trailing-edge flap (ATEF), closed around blade-root strain and rotor azimuth by a Teensy controller. The rotor is 1.26 m in diameter, weighs 1.234 kg in CAD, and the full build is planned at $1,488.20 against the $1,500 budget (FJ-0000 Rev A, 11 Dec).
 
 ## Problem and goal
 
@@ -65,13 +65,14 @@ Modelling this semester supports the concept on aerodynamics, control, structure
 | Rotor performance | XFOIL polars + BEM, 16 stations | Cp = 0.391, Ct = 0.816 at TSR 7 | Cp ≥ 0.30 and Ct within ±10 % met in BEM |
 | Low-Re penalty | XFOIL viscous, Ncrit 5 | Laminar separation bubble, transition near 53% chord; 1.4× chord lifts Re 50k → 70k and L/D at α = 4° from 29 to 39 | Wider chord adopted |
 | Flap authority | XFOIL, flap ±5° at α = 4° | ΔCl ≈ 0.042 per degree, 64% of inviscid; ±5° gives about ±0.21 | Gains sized on the viscous value |
+| Flap authority at the rig | ANSYS Fluent steady CFD at 3.32 m/s, rig turbulence (11 Dec) | 0.0151 N·m/deg at 352 rpm, 0.0126 at 320 rpm (BEM 0.0092 / 0.0079); +10° flap costs 3.4 % of power at 320 rpm | Below the 0.020–0.046 range the controller was checked over; SIL re-run at the rig gain next |
 | Flap dynamics | ANSYS Fluent moving-flap CFD, 0 → 10° step | Root moment t90 = 2.8 ms, peak 0.419 N·m | Far faster than the 10 Hz (100 ms) load cycle |
 | Load reduction | Simulink software-in-the-loop, root-moment feedback to flap | 16.1% cut in root-moment RMS (viscous XFOIL plant); 25.5% at 320 rpm with the CFD flap model | ≥ 10% met in simulation |
 | Blade-root strength | ANSYS static, 720 rpm (120 % of rated speed) | Centrifugal only: M3 class 8.8 pin 183 MPa, FoS 3.5 on yield. With gravity and +10° flap loads: spar 79 MPa, Al carrier 59.2 MPa (not yet mesh-converged) | FoS 2 for the assembly still open; see [`../structures/`](../structures/) |
 | Rotor dynamics | Campbell diagram (Case 4) | Clear test band at 318–371 rpm | Sets spring test speed |
 | Flap linkage | R3 CAD kinematics, 401 poses | Linkage closes from −20° to +20°; minimum arm 8.97 mm; 0.55 mm minimum flap clearance | ±10° operating range inside travel |
 
-The CFD was run on a coarse mesh under the Ansys Student licence, and the steady-rotor CFD gives a lower Cp (0.249) than BEM, so rotor power will be measured rather than assumed.
+The CFD was run on a coarse mesh under the Ansys Student licence, and the steady-rotor CFD gives a lower Cp (0.249) than BEM. A 2-D section check rules out the chordwise mesh and points to 3-D flow at the blade; either way, rotor power will be measured rather than assumed.
 
 ## Sub-assemblies and main components
 
@@ -90,9 +91,11 @@ The full line-item BOM, with every FJ part number mapped to its cost line, is in
 
 ## Bill of materials, cost and weight
 
-The projected build cost is $1,497.51, $2.49 under the $1,500 budget, and the modelled rotor weighs 1.234 kg. The margin depends on NYU tax-exempt purchasing: at 9% sales tax the total would rise by about $127.
+**Update, 11 Dec (FJ-0000 Rev A):** at current vendor prices the parts come to $1,423.20; with $25 shipping and a $40 reserve the plan is **$1,488.20, $11.80 under the $1,500 budget**. The full build is estimated at 4,583 g. The changes since Draft 2 are listed in [`integration/bom/`](../integration/bom/). The margin depends on NYU tax-exempt purchasing.
 
-| Cost category | Cost ($) |
+Draft 2 (30 Nov), as submitted in the product concept: $1,497.51, $2.49 under budget; the modelled rotor weighs 1.234 kg. At 9% sales tax the total would rise by about $127.
+
+| Cost category (Draft 2) | Cost ($) |
 |---|---|
 | Six servos (3 D131MW flap, 3 D145SW pitch) | 497.94 |
 | Rotor mechanics, blades and material | 258.20 |

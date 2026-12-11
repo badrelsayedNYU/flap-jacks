@@ -311,6 +311,30 @@ class Case1:
         if "floating point exception" in new.lower():
             raise RuntimeError("Fluent stopped: floating point exception in this block (see %s)" % self.trn)
 
+    def tu_probe(self, V, zs=(-2.4, -1.5, -0.6, -0.3)):
+        """Free-stream turbulence decay: area-averaged k on planes z = const upstream of the rotor,
+        Tu = sqrt(2k/3)/V. Returns {z: Tu} (empty if the planes or reports cannot be made)."""
+        s = self.s
+        out = {}
+        for z in zs:
+            nm = "tu_z%03d" % int(round(-100 * z))
+            try:
+                if nm not in s.settings.results.surfaces.plane_surface.keys():
+                    s.settings.results.surfaces.plane_surface[nm] = {"method": "xy-plane", "z": float(z)}
+                rd = s.settings.solution.report_definitions.surface
+                if nm not in rd.keys():
+                    rd[nm] = {"report_type": "surface-areaavg", "field": "turb-kinetic-energy", "surface_names": [nm]}
+                r = s.settings.solution.report_definitions.compute(report_defs=[nm])
+                k = None
+                for item in r:
+                    for kk, v in item.items():
+                        k = v[0] if isinstance(v, (list, tuple)) else v
+                out[z] = float(np.sqrt(2.0 * float(k) / 3.0) / V)
+            except Exception:  # noqa: BLE001
+                log("tu probe at z %.2f failed\n%s" % (z, traceback.format_exc()[-500:]))
+        log("free-stream Tu by z: %s" % {k: round(v, 4) for k, v in out.items()})
+        return out
+
     def compute(self):
         r = self.s.settings.solution.report_definitions.compute(report_defs=["mz_sector", "fz_sector"])
         out = {}
@@ -329,6 +353,9 @@ def main():
     ap.add_argument("--iters", type=int, default=2000)
     ap.add_argument("--block", type=int, default=100)
     ap.add_argument("--tu-inlet", type=float, default=0.005)
+    ap.add_argument("--tvr-inlet", type=float, default=5.0)
+    ap.add_argument("--tu-check-iters", type=int, default=0,
+                    help="only run this many first-order iterations, report the free-stream Tu decay and stop")
     ap.add_argument("--model", default="transition-sst")
     ap.add_argument("--min-iters", type=int, default=800)
     ap.add_argument("--first-order-iters", type=int, default=300)
@@ -338,9 +365,17 @@ def main():
     d = os.path.join(DATA, "runs", a.run)
     os.makedirs(d, exist_ok=True)
     hist = []
+    tu = {}
     try:
-        c.setup(a.V, a.rpm, a.tu_inlet, model=a.model)
+        c.setup(a.V, a.rpm, a.tu_inlet, tvr_inlet=a.tvr_inlet, model=a.model)
         c.stable_start()
+        if a.tu_check_iters > 0:
+            c.iterate(a.tu_check_iters)
+            tu = c.tu_probe(a.V)
+            json.dump(dict(run=a.run, V=a.V, rpm=a.rpm, tu_inlet=a.tu_inlet, tvr_inlet=a.tvr_inlet,
+                           iters=a.tu_check_iters, tu_by_z={str(k): v for k, v in tu.items()}),
+                      open(os.path.join(d, "tu_check.json"), "w"), indent=1)
+            a.iters = 0
         n = 0
         while n < a.iters:
             if n == a.first_order_iters:
@@ -366,6 +401,12 @@ def main():
                 if (max(q3) - min(q3)) <= 0.003 * abs(q3[-1]) and (max(t3) - min(t3)) <= 0.003 * abs(t3[-1]):
                     log("%s converged at it %d (torque/thrust band < 0.3%% over 300 it)" % (a.run, n))
                     break
+        if a.tu_check_iters > 0:
+            return
+        try:
+            tu = c.tu_probe(a.V)
+        except Exception:  # noqa: BLE001
+            tu = {}
         c.s.settings.file.write(file_type="case-data", file_name=os.path.join(d, a.run))
         q = ["pressure", "x-wall-shear", "y-wall-shear", "z-wall-shear", "x-face-area", "y-face-area", "z-face-area",
              "y-plus", "wall-shear"]
@@ -379,7 +420,8 @@ def main():
     except Exception:  # noqa: BLE001
         log("FATAL\n" + traceback.format_exc())
     finally:
-        json.dump(dict(run=a.run, V=a.V, rpm=a.rpm, wind=c.wind, mesh=a.mesh, model=a.model, tu_inlet=a.tu_inlet,
+        json.dump(dict(run=a.run, V=a.V, rpm=a.rpm, wind=c.wind, mesh=a.mesh, model=a.model, tu_inlet=a.tu_inlet, tvr_inlet=a.tvr_inlet,
+                       tu_by_z={str(k): v for k, v in tu.items()},
                        cells=meta.get("cells"), periodic=getattr(c, "periodic", None), hist=hist), open(os.path.join(d, "run.json"), "w"), indent=1)
         c.s.exit()
 

@@ -54,6 +54,7 @@ Because the real rig flap gain is uncertain (0.008–0.046 N·m/deg depending on
 - 296 Simulink cases at 318, 320 and 352 rpm over flap gains 0.020–0.046 N·m/deg: all stable (largest closed-loop pole magnitude 0.985), none hit the angle or rate limits, and an independent C++ replay matches.
 - At 320 rpm with the BEM rig gains, the 1P cut is 9.8 % (P = 11.85) and 22.0 % (P = 30) for collective flap, and 6.7 % and 15.6 % for cyclic flap.
 - Under realistic rig loads (1P disturbance 0.015–0.030 N·m) the flap moves less than 1°.
+- **Rig-speed CFD gain (11 Dec, [Aerodynamics](../aero/cfd/Case1_rig/Case1_rig_report.md)):** 0.0126 N·m/deg at 320 rpm and 0.0151 at 352 rpm. That is 1.6× the BEM rig gain used in the SIL above (0.0079 at 320 rpm) but below the 0.020–0.046 range swept for stability, so a SIL re-run at 0.0126 is the next step.
 - **Open:** the remaining ripple at the rig is mostly 4P from the 3 × 3 fan wall, which a 1P controller does not target, so the ≥ 10 % RMS target is not yet shown at rig speed. Adding 2P/4P harmonics is a spring task.
 
 ## Case 4: rotor modes and the test-speed band

@@ -4,23 +4,29 @@
 
 > **Status (11 Dec 2026): in progress, under team review.** Numbers may change before the final version. Allowance lines (slip ring, generator, load, e-stop) still need quotes, and the first servo samples will confirm the horn fits.
 
-Concept-stage BOM for the Flap Jacks model turbine, Senior Design I (December 2026). Costs come from the team's Procurement and Budget Draft 2 (30 Nov 2026), mapped onto the FJ-0000 assembly structure. Prices are USD.
+Concept-stage BOM for the Flap Jacks model turbine, Senior Design I (December 2026), structured as the FJ-0000 assembly (Rev A is the submitted revision). Prices are USD.
 
-Machine-readable copy: [`BOM.csv`](BOM.csv).
+## Summary (FJ-0000 Rev A, 11 Dec 2026)
 
-## Summary
-
-| Category | Cost ($) |
+| | Cost ($) |
 |---|---:|
-| Servos (3 × D131MW flap, 3 × D145SW pitch) | 497.94 |
-| Rotor mechanics | 258.20 |
-| Shaft, nacelle, tower | 85.00 |
-| Controls, sensing, power | 571.37 |
-| **Parts subtotal** | **1,412.51** |
+| **Parts, at current vendor prices** | **1,423.20** |
 | Shipping (consolidated orders) | 25.00 |
-| Rework / sample contingency | 60.00 |
-| **Planning total** | **1,497.51** |
+| Reserve | 40.00 |
+| **Planning total** | **1,488.20** |
 | Budget limit | 1,500.00 |
+| Margin | 11.80 |
+
+Estimated mass of the full build: 4,583 g.
+
+**Changes since Draft 2 (30 Nov, $1,497.51):**
+- Sensor boards moved from generic estimates to real vendor prices: AS5600 angle sensors as HiLetgo 2-packs with magnets, TCA9548A multiplexer from Adafruit ($6.95), Raspberry Pi Pico 2 ($5.75).
+- Flap hinge pivot bushing decided: bronze.
+- Flap pushrod (FJ-1150) now runs inside the blade: 404.9 mm rod with a 13 mm bellcrank.
+- Spar lengths set by the R3 clash check (161, 205 and 190 mm), and the ball-joint packs, hinge pin set and I2C/logger boards became their own part numbers.
+- The $60 rework contingency became a $40 reserve, which keeps the plan under $1,500.
+
+Machine-readable copy of the Draft 2 line items: [`BOM.csv`](BOM.csv). The line-item table below is still Draft 2; it will be replaced with the Rev A line prices.
 
 Assumes NYU tax-exempt purchasing (at 9 % tax the total would rise by about $127) and a borrowed 24 V bench supply.
 
@@ -35,7 +41,7 @@ Assumes NYU tax-exempt purchasing (at 9 % tax the total would rise by about $127
 
 Not in the rotor mass: main shaft and flange, slip ring, wiring, hub electronics, nacelle, drivetrain, tower and base.
 
-## Line items
+## Line items (Draft 2, 30 Nov; being updated to Rev A)
 
 | Line | Part no. | Item | Qty | Unit $ | Ext. $ | Basis |
 |---|---|---|---:|---:|---:|---|
@@ -79,7 +85,7 @@ Not in the rotor mass: main shaft and flange, slip ring, wiring, hub electronics
 
 1. Tax-exempt purchasing through NYU. Confirm with the department.
 2. Horns supplied with the servos fit the 10 mm (D131) and 19.1 mm (D145) arm radii. Check on the first samples.
-3. Generic AS5600 and TCA9548A prices are estimates.
+3. Sensor-board prices are now vendor prices (Rev A); the allowance lines are still estimates.
 4. Slip ring, generator, load/brake and e-stop are allowances without a qualified design. Quote them before ordering the remaining servos.
 5. AS5600 accuracy is 0.4° advertised against a ±0.2° target. Calibrate against a reference.
 6. The ADS1256 must sample three strain bridges at ≥ 1 kHz each. Bench-test it.

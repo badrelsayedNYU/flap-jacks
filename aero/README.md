@@ -5,7 +5,7 @@ ANSYS Fluent CFD, XFOIL and blade-element momentum (BEM) analysis of a 1:100-sca
 **Owner: Badr Elsayed**, aerodynamics lead of the [Flap Jacks project](../README.md). Everything in this section is my own work.<br>
 *ANSYS Fluent 2026 R1 (scripted with PyFluent) · XFOIL 6.99 · Python / NumPy / Matplotlib.*
 
-> **Status (11 Dec 2026):** fall results complete. **In progress:** CFD re-run at the rig operating point (about 320–350 rpm); the flap-authority and CFD-vs-BEM numbers below will be updated with it.
+> **Status (11 Dec 2026):** fall results complete, including the CFD re-run at the rig operating point (3.32 m/s, 320 and 352 rpm, rig turbulence). **Next:** a 1P flap sine at rig speed, and the spring rig test.
 
 ![Suction-side wall shear on the CFD blade](cfd/Presentation_figures/09_C1_wallshear_C1-1_suction.png)
 
@@ -19,6 +19,7 @@ ANSYS Fluent CFD, XFOIL and blade-element momentum (BEM) analysis of a 1:100-sca
 | **XFOIL flap authority** | How much lift does the SD7062 airfoil gain per degree of flap at the model's Reynolds numbers? | XFOIL viscous and inviscid polars, Re 50k and 70k |
 | **XFOIL study** | What are the SD7062's polars at the rotor's Reynolds numbers and at rig turbulence? Is there a laminar bubble? What hinge moment does the flap see, and does XFOIL match wind-tunnel data? | XFOIL 6.99, Re 20k–85k, Ncrit 1 and 5, 88 flapped polars; UIUC wind-tunnel SD7062 data |
 | **BEM** | What are Cp, Ct, the pitch response and the flap gain at the design and rig operating points, and which 1P/2P loads must the flap controller reject? | Steady BEM on the XFOIL polars; unsteady, azimuth-stepped BEM with Øye dynamic inflow; validated on the NREL 5-MW rotor |
+| **Case 1 at rig speed** | What flap gain and power cost does the fan-wall rig actually give? | Case 1 setup at 3.32 m/s: 352.3 rpm (TSR 7) and 320 rpm (TSR 6.36), flap 0/±10°, inlet turbulence matched to the fan wall (9.4–9.5 % at the rotor) |
 | **2-D section CFD** | Is the 3-D CFD's extra section drag, flap gain and hinge moment the airfoil, or the chordwise mesh? | SD7062 at r 0.516 m, flap 0/±10°, Re 70k and 47k; URANS Transition SST on C-grids with 45, 260 and 400 cells per side; XFOIL at the same points |
 | **Three-way comparison** | Where do CFD, BEM and XFOIL agree, where do they not, and why? | Ratios of every shared quantity, and a section-level check against the wind tunnel |
 
@@ -28,11 +29,18 @@ All CFD runs used the Ansys Student licence: coarse meshes of 159k–587k cells,
 
 Every number below is taken from the reports in this folder and labelled with its source.
 
-**Rotor performance (Case 1).** At TSR 7 the CFD gives Cp 0.249 and Ct 0.901, against BEM's 0.390 and 0.826. The Cp shortfall is outboard pressure drag. A fully turbulent run changes Cp by only +3 %, so the laminar separation bubble that Transition SST predicts is not the cause. In the 8 Dec review, XFOIL gave section drag of Cd 0.029–0.044 at the CFD section angles, against the CFD's 0.062–0.076, so about half of the CFD section drag is numerical. The suction side has 33–56 chordwise cells, against the 100–150 that Ansys recommends, and fixing that would need about 3× the Student cell cap. The CFD is therefore used for differences between runs, with BEM alongside for absolute performance.
+**Rotor performance (Case 1).** At TSR 7 the CFD gives Cp 0.249 and Ct 0.901, against BEM's 0.390 and 0.826. The Cp shortfall is outboard pressure drag. A fully turbulent run changes Cp by only +3 %, so the laminar separation bubble that Transition SST predicts is not the cause. In the 8 Dec review, XFOIL gave section drag of Cd 0.029–0.044 at the CFD section angles, against the CFD's 0.062–0.076. The 8 Dec review first blamed the coarse chordwise mesh (33–56 cells on the suction side), but the 10 Dec 2-D section check ruled that out: in 2-D the same airfoil gives 1.1–1.2× XFOIL drag from 45 to 400 cells per side, against 2.2× backed out of the 3-D run. So the power gap is 3-D flow at the blade (and the section back-out), not the chordwise mesh. The CFD is used for differences between runs, with BEM alongside for absolute performance.
 
-> **Rig-speed update pending:** a CFD re-run at the rig operating point is in progress. The flap-authority and CFD-vs-BEM numbers below are for the 530.5 rpm design point and will be updated with the rig-speed results.
+**Flap authority at rig speed (Case 1 rig, 10–11 Dec).** The fan wall gives 3.32 m/s, not 5 m/s, so Case 1 was re-run at the rig operating point with the rig's inlet turbulence:
+- **Flap gain: 0.0151 N·m/deg at 352.3 rpm and 0.0126 N·m/deg at 320 rpm (CFD).** BEM gives 0.0092 and 0.0079, and a hand calc (design-point gain × dynamic-pressure ratio) gives 0.0156.
+- The gain scales with dynamic pressure: 0.43× the design-point value against a (3.32/5)² ratio of 0.44, and 0.83× from 352 to 320 rpm against (320/352.3)² = 0.83. So the lower Reynolds number and the rig turbulence barely change the flap's authority per unit dynamic pressure.
+- CFD/BEM stays at about 1.6×, as at the design point; the 2-D section CFD puts that excess in 3-D effects at the flap.
+- **Power cost:** at 320 rpm, +10° flap costs 3.4 % of power, inside the 5 % limit; −10° costs 17 %. At 352 rpm the costs are 9.6 % and 21.7 %.
+- **Rotor loads at 352 rpm:** Ct 0.888 and root moment 0.92 N·m per blade, within 0.4 % of BEM; Cp 0.20 against BEM's 0.36, the same power gap as at the design point. The rig turbulence costs 14 % of Cp but only 1 % of thrust and root moment.
+- **For controls:** both rig gains sit below the 0.020–0.046 N·m/deg range the controller was checked over, and the 320 rpm SIL used the BEM gain (0.0079). A SIL re-run with 0.0126 is the next controls step ([Controls](../controls/)).
+- Report: [`cfd/Case1_rig/Case1_rig_report.md`](cfd/Case1_rig/Case1_rig_report.md).
 
-**Flap authority (Cases 1 and 2).** The steady flap gain is 0.0354 N·m/deg (Case 1, CFD), 3.1× the 0.0115 N·m/deg that the original control model assumed. A 0→10° flap step moves the root moment with t63 = 1.9 ms and t90 = 2.8 ms. It peaks at 0.419 N·m at 34 ms, then relaxes over about one revolution as the rotor's induced inflow catches up. The fitted transfer function has K_ss = 0.0295 N·m/deg steady and 0.0407 N·m/deg at 1P and above, with τ_f = 0.4 ms and τᵢ = 147 ms. A direct 1P sinusoid (±10° at 8.84 Hz) gives 0.0457 N·m/deg at −0.6° phase. That is an amplitude ratio of 1.29 over the steady slope, against Theodorsen's 2D prediction of 0.94 at −5.1°: the rotor's dynamic inflow raises the gain and cancels the 2D lag.
+**Flap authority at the design point (Cases 1 and 2, 530.5 rpm).** The steady flap gain is 0.0354 N·m/deg (Case 1, CFD), 3.1× the 0.0115 N·m/deg that the original control model assumed. A 0→10° flap step moves the root moment with t63 = 1.9 ms and t90 = 2.8 ms. It peaks at 0.419 N·m at 34 ms, then relaxes over about one revolution as the rotor's induced inflow catches up. The fitted transfer function has K_ss = 0.0295 N·m/deg steady and 0.0407 N·m/deg at 1P and above, with τ_f = 0.4 ms and τᵢ = 147 ms. A direct 1P sinusoid (±10° at 8.84 Hz) gives 0.0457 N·m/deg at −0.6° phase. That is an amplitude ratio of 1.29 over the steady slope, against Theodorsen's 2D prediction of 0.94 at −5.1°: the rotor's dynamic inflow raises the gain and cancels the 2D lag.
 
 **Airfoil flap authority (XFOIL).** On the SD7062 at α = 4°, the viscous lift slope with flap angle is 0.040 per degree at Re 50k and 0.042 at Re 70k. The inviscid value is 0.065, so viscous effects leave about 64 % of the inviscid authority.
 
@@ -42,7 +50,7 @@ Every number below is taken from the reports in this folder and labelled with it
 - The rotor sections run at Re 35k–71k, so this is the largest uncertainty in the whole study.
 - At TSR 7, BEM gives Cp 0.151 with the tunnel polars and 0.391 with the XFOIL polars. The CFD's 0.249 lies between the two.
 
-**Three-way comparison (9 Dec; rig-speed update pending).**
+**Three-way comparison (9 Dec, design point; the rig-speed runs above show the same pattern).**
 - **Thrust agrees, power does not.** CFD/BEM Ct is 1.10–1.12 at TSR 5–7; CFD/BEM Cp is 0.41–0.77.
 - **Why:** at the flap mid-span section, the CFD has XFOIL's lift (Cl 0.888 against 0.835) but wind-tunnel-level drag (Cd 0.063, against 0.029 from XFOIL and 0.058 from the tunnel at Re 60k). That puts its Cp between the two BEM curves.
 - **The flap is consistently stronger in CFD:**
@@ -112,6 +120,7 @@ Every number below is taken from the reports in this folder and labelled with it
 | [`cfd/Case1_steady_rotor/`](cfd/Case1_steady_rotor/) | Case 1 report, data, figures and Fluent screenshots |
 | [`cfd/Case2_moving_flap/`](cfd/Case2_moving_flap/), [`cfd/Case2_flap_TF/`](cfd/Case2_flap_TF/) | Case 2 report, data, figures and scripts; the fitted flap transfer function and time series |
 | [`cfd/Case5_fan_wall/`](cfd/Case5_fan_wall/), [`cfd/Case5_inflow/`](cfd/Case5_inflow/) | Case 5 report, data, figures and scripts; the inflow profile at the rotor plane |
+| [`cfd/Case1_rig/`](cfd/Case1_rig/) | Case 1 at rig speed (10–11 Dec): report, gain table, run data, section Cp and figures; BEM line-up in [`bem/results/bem_rig_lineup.csv`](bem/results/bem_rig_lineup.csv) |
 | [`cfd/Stage1_geometry/`](cfd/Stage1_geometry/) | Blade geometry checks before meshing: R3 CAD sections and twist against the design table |
 | [`cfd/review-2026-12-08/`](cfd/review-2026-12-08/) | Follow-up review (`REVIEW_RESPONSE.md`): laminar bubble (R1), drag vs XFOIL and mesh resolution (R2), inflow turbulence (R3), collective vs cyclic flap plant (R4), specs (R5), rig (R6), C2-2 divergence (R7), longer C2-1 run |
 | [`cfd/scripts/`](cfd/scripts/) | PyFluent scripts for meshing, solving and post-processing, plus figure scripts |
