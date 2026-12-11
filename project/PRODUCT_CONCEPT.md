@@ -1,6 +1,6 @@
 # Product concept
 
-*Senior Design I product concept, 11 Dec 2026. The costed BOM is in [`bom/`](bom/) and the CAD in [`cad/`](cad/).*
+*Senior Design I product concept, 11 Dec 2026. The costed BOM is in [`integration/bom/`](../integration/bom/) and the CAD in [`cad/`](../cad/).*
 
 Our product concept is a 1:100-scale, three-blade model of the NREL 5-MW offshore rotor in which every blade has its own pitch servo (individual pitch control, IPC) and one active trailing-edge flap (ATEF), closed around blade-root strain and rotor azimuth by a Teensy controller. The rotor is 1.26 m in diameter, weighs 1.234 kg in CAD, and the full build is estimated at $1,497.51 against the $1,500 budget.
 
@@ -38,7 +38,7 @@ Three identical pitch-and-flap blade modules sit at 120° around a 120 mm hub. A
 | Stop safely | Independent hardware e-stop and interlock; reset does not restart motion | separate from controller |
 | Support and test | Tower and base (hub height 0.90 m), fan-wall inflow and spin rig | test band 318–371 rpm |
 
-The aerodynamic design point is 5 m/s at TSR 7 (530.5 rpm), and the rated speed is 600 rpm. Spring testing starts at about 320 rpm, inside the 318–371 rpm band that the structures team cleared on the Campbell diagram.
+The aerodynamic design point is 5 m/s at TSR 7 (530.5 rpm), and the rated speed is 600 rpm. Spring testing starts at about 320 rpm, inside the 318–371 rpm band checked on the Case 4 Campbell diagram ([Controls](../controls/)); the rig stays at 318–320 rpm.
 
 ## Alternatives considered
 
@@ -86,7 +86,7 @@ The prototype FJ-0000 breaks into five sub-assemblies; the smart blade module FJ
 | FJ-4000 | Stationary measurement | Electronics enclosure (FJ-4500), anemometer/wind vane (FJ-4700), generator voltage and current channels (FJ-4710/4720) | 1 |
 | FJ-5000 | Power and emergency stop | Hardware e-stop and interlock (FJ-4400), 24 V bench supply (FJ-5100, borrowed), regulation (FJ-5200), power cable and fuses (FJ-5300) | 1 |
 
-The full line-item BOM, with every FJ part number mapped to its cost line, is in [`bom/`](bom/).
+The full line-item BOM, with every FJ part number mapped to its cost line, is in [`integration/bom/`](../integration/bom/).
 
 ## Bill of materials, cost and weight
 
@@ -112,7 +112,7 @@ Aluminum and steel parts make up about two-thirds of the rotor mass; one printed
 
 ### Line-item BOM
 
-See [`bom/README.md`](bom/README.md) for all 35 lines.
+See [`integration/bom/README.md`](../integration/bom/README.md) for all 35 lines.
 
 Draft 2 (Nov 30) cut $358.34 from Draft 1 (Nov 10) by assuming tax-exempt purchasing, using the horns that ship with the servos, switching to DU-BRO ball joints and generic sensor boards, and borrowing the department 24 V supply. The slip ring and e-stop stayed at full value: cheaper rings fail the 660 rpm trip speed, and the stop is a safety item.
 

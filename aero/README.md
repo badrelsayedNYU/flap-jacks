@@ -2,9 +2,10 @@
 
 ANSYS Fluent CFD, XFOIL and blade-element momentum (BEM) analysis of a 1:100-scale model of the NREL 5-MW offshore reference rotor fitted with active trailing-edge flaps (ATEFs). The goal is to measure how much blade-root bending moment a small flap can control, and how fast, so the flap controller can be designed around real numbers instead of an assumed plant.
 
-*Badr Elsayed. ANSYS Fluent 2026 R1 (scripted with PyFluent) · XFOIL 6.99 · Python / NumPy / Matplotlib.*
+**Owner: Badr Elsayed**, aerodynamics lead of the [Flap Jacks project](../README.md). Everything in this section is my own work.<br>
+*ANSYS Fluent 2026 R1 (scripted with PyFluent) · XFOIL 6.99 · Python / NumPy / Matplotlib.*
 
-This is the aerodynamics section of the [Flap Jacks project](../README.md). I was the team's aerodynamics lead, and this folder contains my aerodynamic analysis.
+> **Status (11 Dec 2026):** fall results complete. **In progress:** CFD re-run at the rig operating point (about 320–350 rpm); the flap-authority and CFD-vs-BEM numbers below will be updated with it.
 
 ![Suction-side wall shear on the CFD blade](cfd/Presentation_figures/09_C1_wallshear_C1-1_suction.png)
 
