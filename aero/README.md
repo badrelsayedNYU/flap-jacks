@@ -29,12 +29,12 @@ All CFD runs used the Ansys Student licence: coarse meshes of 159k–587k cells,
 
 Every number below is taken from the reports in this folder and labelled with its source.
 
-**Rotor performance (Case 1).** At TSR 7 the CFD gives Cp 0.249 and Ct 0.901, against BEM's 0.390 and 0.826. The Cp shortfall is outboard pressure drag. A fully turbulent run changes Cp by only +3 %, so the laminar separation bubble that Transition SST predicts is not the cause. In the 8 Dec review, XFOIL gave section drag of Cd 0.029–0.044 at the CFD section angles, against the CFD's 0.062–0.076. The 8 Dec review first blamed the coarse chordwise mesh (33–56 cells on the suction side), but the 10 Dec 2-D section check ruled that out: in 2-D the same airfoil gives 1.1–1.2× XFOIL drag from 45 to 400 cells per side, against 2.2× backed out of the 3-D run. So the power gap is 3-D flow at the blade (and the section back-out), not the chordwise mesh. The CFD is used for differences between runs, with BEM alongside for absolute performance.
+**Rotor performance (Case 1).** At TSR 7 the CFD gives Cp 0.249 and Ct 0.901, against BEM's 0.390 and 0.826. The Cp shortfall is outboard pressure drag. A fully turbulent run changes Cp by only +3 %, so the laminar separation bubble that Transition SST predicts is not the cause. In the 8 Dec review, XFOIL gave section drag of Cd 0.029–0.044 at the CFD section angles, against the CFD's 0.062–0.076. The 8 Dec review first blamed the coarse chordwise mesh (33–56 cells on the suction side), but the 10 Dec 2-D section check makes that unlikely: in 2-D the same airfoil gives 1.1–1.2× XFOIL drag from 45 to 400 cells per side, against 2.2× backed out of the 3-D run. So 3-D flow over the blade (flap ends, tip and root) is the likely contributor, along with the section back-out; a 3-D mesh-sensitivity check, which the Student cell cap doesn't allow, would confirm it. The CFD is used for differences between runs, with BEM alongside for absolute performance.
 
 **Flap authority at rig speed (Case 1 rig, 10–11 Dec).** The fan wall gives 3.32 m/s, not 5 m/s, so Case 1 was re-run at the rig operating point with the rig's inlet turbulence:
 - **Flap gain: 0.0151 N·m/deg at 352.3 rpm and 0.0126 N·m/deg at 320 rpm (CFD).** BEM gives 0.0092 and 0.0079, and a hand calc (design-point gain × dynamic-pressure ratio) gives 0.0156.
 - The gain scales with dynamic pressure: 0.43× the design-point value against a (3.32/5)² ratio of 0.44, and 0.83× from 352 to 320 rpm against (320/352.3)² = 0.83. So the lower Reynolds number and the rig turbulence barely change the flap's authority per unit dynamic pressure.
-- CFD/BEM stays at about 1.6×, as at the design point; the 2-D section CFD puts that excess in 3-D effects at the flap.
+- CFD/BEM stays at about 1.6×, as at the design point; the 2-D section CFD points to 3-D effects at the flap for that excess.
 - **Power cost:** at 320 rpm, +10° flap costs 3.4 % of power, inside the 5 % limit; −10° costs 17 %. At 352 rpm the costs are 9.6 % and 21.7 %.
 - **Rotor loads at 352 rpm:** Ct 0.888 and root moment 0.92 N·m per blade, within 0.4 % of BEM; Cp 0.20 against BEM's 0.36, the same power gap as at the design point. The rig turbulence costs 14 % of Cp but only 1 % of thrust and root moment.
 - **For controls:** both rig gains sit below the 0.020–0.046 N·m/deg range the controller was checked over, and the 320 rpm SIL used the BEM gain (0.0079). A SIL re-run with 0.0126 is the next controls step ([Controls](../controls/)).
@@ -61,7 +61,7 @@ Every number below is taken from the reports in this folder and labelled with it
 **2-D section CFD (10 Dec).** The same section in 2-D, from the 3-D mesh's chordwise resolution (45 cells per side) to 400:
 - Section drag Cd 0.031 converged (0.035 at 45 per side), 1.1× XFOIL against 2.2× in 3-D.
 - Flap gain ΔCl/δ 0.033 per degree, 0.85× XFOIL; hinge moment 1.2–1.3× XFOIL on every mesh.
-- So the 3-D gaps are 3-D effects (flap-end spill, rotation, the 3-D mesh at the flap ends) or the section back-out, not the airfoil or the chordwise mesh. At the rig's Re 47k with inlet turbulence, the 2-D CFD matches XFOIL at Ncrit 1.2.
+- So the 3-D gaps are most likely 3-D effects (flap-end spill, rotation, the 3-D mesh at the flap ends) or the section back-out, rather than the airfoil or the chordwise mesh; a 3-D mesh-sensitivity check is still open. At the rig's Re 47k with inlet turbulence, the 2-D CFD matches XFOIL at Ncrit 1.2.
 - Write-up: [`section2d/SECTION_2D_report.md`](section2d/SECTION_2D_report.md).
 
 **Unsteady loads for the controller (BEM, 9 Dec).** Root-moment disturbance per blade:

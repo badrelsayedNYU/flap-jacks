@@ -72,7 +72,7 @@ Modelling this semester supports the concept on aerodynamics, control, structure
 | Rotor dynamics | Campbell diagram (Case 4) | Clear test band at 318–371 rpm | Sets spring test speed |
 | Flap linkage | R3 CAD kinematics, 401 poses | Linkage closes from −20° to +20°; minimum arm 8.97 mm; 0.55 mm minimum flap clearance | ±10° operating range inside travel |
 
-The CFD was run on a coarse mesh under the Ansys Student licence, and the steady-rotor CFD gives a lower Cp (0.249) than BEM. A 2-D section check rules out the chordwise mesh and points to 3-D flow at the blade; either way, rotor power will be measured rather than assumed.
+The CFD was run on a coarse mesh under the Ansys Student licence, and the steady-rotor CFD gives a lower Cp (0.249) than BEM. A 2-D section check makes the chordwise airfoil mesh an unlikely cause, and 3-D flow at the blade is the likely contributor until a 3-D mesh-sensitivity check confirms it; either way, rotor power will be measured rather than assumed.
 
 ## Sub-assemblies and main components
 
