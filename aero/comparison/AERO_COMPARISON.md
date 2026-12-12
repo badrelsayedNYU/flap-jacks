@@ -142,7 +142,7 @@ Figure: `comparison\results\figures\aero_comparison.png`:
 ## 7. Next
 - **To narrow Cp:**
   - a rig measurement of power at RIG, with and without a trip strip at x/c 0.05;
-  - the 2-D section CFD (10 Dec) ruled out chordwise resolution; a finer 3-D mesh at the flap ends would be next, but it doesn't fit the Student licence's 1M cells.
+  - the 2-D section CFD (10 Dec) makes chordwise resolution an unlikely cause; a finer 3-D mesh at the flap ends would be next, but it doesn't fit the Student licence's 1M cells.
 - **To settle the flap gain:** the rig's flap-step test. The CFD predicts that the root moment rises within 3 ms and relaxes over about one revolution (Case 2).
 - **BEM solver check:** the BEM solver reproduces the NREL 5-MW reference Cp max within 2.3 % (`bem\BEM_report.md` §2). So the gaps in this comparison come from section data and mesh, not from the BEM code.
 
