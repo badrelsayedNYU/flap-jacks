@@ -1,0 +1,62 @@
+name: Hub request
+description: Ask the SolidWorks, ANSYS or MATLAB hub for a piece of work. Add the matching hub label.
+title: "[hub] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        See [HUBS.md](../blob/main/HUBS.md) for the protocol. This repo is **public**: do not paste the OMAE draft, emails, Odoo, Brightspace or unpublished teammate work here. Use `flap-jacks-archive` for those.
+        After creating the issue, add exactly one label: `hub:solidworks`, `hub:ansys` or `hub:matlab`.
+  - type: dropdown
+    id: hub
+    attributes:
+      label: Hub
+      options:
+        - SolidWorks Hub
+        - ANSYS Hub
+        - MATLAB Hub
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What question this answers and why the team needs it.
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Inputs
+      description: Repo paths (and model revision, operating point, units). Note anything that lives outside the repo and how to get it.
+      placeholder: |
+        - aero/cfd/Case1_rig/... (rig speed 3.32 m/s, 320 rpm)
+        - Model: R3
+    validations:
+      required: true
+  - type: textarea
+    id: outputs
+    attributes:
+      label: Expected outputs and where they go
+      description: Files to produce and the section folder they land in (aero/, structures/, controls/, cad/, integration/, project/).
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance checks
+      description: How the main project will judge the result (numbers to compare against, convergence, sanity checks).
+    validations:
+      required: true
+  - type: input
+    id: owner
+    attributes:
+      label: Section owner
+      description: Team member whose section this feeds and who is credited (e.g. Badr Elsayed, Carl Lin, Simon Song, Zezhong "John" An, Tyler Morris).
+    validations:
+      required: true
+  - type: input
+    id: due
+    attributes:
+      label: Needed by
+      description: Optional date.
