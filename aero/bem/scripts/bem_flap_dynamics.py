@@ -27,6 +27,12 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from pathlib import Path  # noqa: E402
+sys.path.insert(0, next(str(p / "plot_style") for p in Path(__file__).resolve().parents
+                        if (p / "plot_style").is_dir()))
+import house_style as hs  # noqa: E402
+hs.use("web")
+plt.rcParams["figure.constrained_layout.use"] = False  # layout done below with tight_layout
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from scipy.optimize import least_squares  # noqa: E402
@@ -48,7 +54,6 @@ OPS = {"D7": dict(bu.OPS["D7"], suffix=""), "RIG350": dict(bu.OPS["RIG350"], suf
 # CFD references (C2-1 long refit, C2-2) and the review's Pitt-Peters model (R4_model_summary.csv)
 CFD = dict(K_ss=0.0325, b=0.27, tau_i=0.078, initial=0.0414, fopdt_K=0.0340, G1P_C21=0.0410, G1P_C22=0.0457,
            phase_C22=-0.64)
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
 
 
 def flapped_files(suffix, d):
@@ -294,10 +299,10 @@ def main():
     print(G.drop(columns=["source"]).round(4).to_string())
 
     # figures
-    fig, ax = plt.subplots(1, 3, figsize=(15, 4.4))
+    fig, ax = plt.subplots(1, 3, figsize=hs.fs(15, 4.4))
     for a_, (opn, (tt, y, yf, fit)) in zip(ax, plots.items()):
-        a_.plot(1e3 * tt, y, color="#1f5fa8", lw=1.2, label="BEM ΔM (blade 1)")
-        a_.plot(1e3 * tt, yf, "--", color="#c0392b", lw=1,
+        a_.plot(1e3 * tt, y, color="#0072B2", lw=1.2, label="BEM ΔM (blade 1)")
+        a_.plot(1e3 * tt, yf, "--", color="#D55E00", lw=1,
                 label="fit: K_ss %.4f N·m/deg, b %.2f, τᵢ %.0f ms" % (fit["K_ss"], fit["b"], fit["tau_i_ms"]))
         if opn == "D7":
             ts = os.path.join(ROOT, r"results\course\Case2_moving_flap\data\C2_timeseries_C2-1-long.csv")
@@ -306,27 +311,27 @@ def main():
                 tc = c.t_s - c.t_s[c.delta_deg > 0].iloc[0] + 6.2832e-4
                 a_.plot(1e3 * tc, c.M_oop_Nm - hold, color="0.5", lw=0.8, label="CFD C2-1 long (per blade)")
         a_.set_xlim(-20, 1e3 * 4.2 * 60 / OPS[opn]["rpm"]); a_.set_xlabel("time from flap ramp start, ms"); a_.grid(alpha=0.3)
-        a_.set_title("%s: collective flap step 0 → +10°" % opn, fontsize=10); a_.legend(fontsize=7.5)
+        a_.set_title("%s: collective flap step 0 → +10°" % opn); a_.legend(fontsize="small")
     ax[0].set_ylabel("Δ root out-of-plane moment, N·m")
     fig.text(0.01, 0.01, "BEM: Øye dynamic inflow (multiblade filter), XFOIL flapped polars on r 0.46–0.57 m, no shed-wake lag. "
-             "CFD: Case 2 C2-1 long (coarse mesh, Student licence).", fontsize=7, style="italic")
+             "CFD: Case 2 C2-1 long (coarse mesh, Student licence).", fontsize="x-small", style="italic")
     fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(os.path.join(RES, "figures", "bem_flap_step.png"), dpi=300)
     plt.close(fig)
 
-    fig, ax = plt.subplots(figsize=(8.5, 7.5))
+    fig, ax = plt.subplots(figsize=hs.fs(8.5, 7.5))
     sel = G[(G.amp_deg == 10) | (G.source != "BEM (unsteady)")]
     labels, vals, cols = [], [], []
     for _, r in sel.iterrows():
         lab = "%s %s\n%s" % (r.op, r["mode"], ("BEM, %s-frame inflow" % r.inflow_filter) if r.source == "BEM (unsteady)"
                              else r.source.split(" (")[0])
         labels.append(lab); vals.append(r.G1P_Nm_per_deg)
-        cols.append({"CFD": "0.4", "model": "#8e44ad"}.get(r.source.split(" ")[0], "#1f5fa8" if r["mode"] == "collective" else "#e67e22"))
+        cols.append({"CFD": "0.4", "model": "#CC79A7"}.get(r.source.split(" ")[0], "#0072B2" if r["mode"] == "collective" else "#E69F00"))
     ax.barh(range(len(vals)), vals, color=cols)
-    ax.set_yticks(range(len(vals))); ax.set_yticklabels(labels, fontsize=6.5); ax.invert_yaxis()
+    ax.set_yticks(range(len(vals))); ax.set_yticklabels(labels, fontsize="x-small"); ax.invert_yaxis()
     ax.set_xlabel("1P flap gain, N·m per deg (root out-of-plane, per blade)"); ax.grid(alpha=0.3, axis="x")
-    ax.set_title("1P flap gain: collective vs cyclic (±10°)", fontsize=10)
+    ax.set_title("1P flap gain: collective vs cyclic (±10°)")
     fig.text(0.01, 0.01, "Blue/orange: BEM (unsteady). Purple: Pitt–Peters strip model (8 Dec review). Grey: CFD C2-2.",
-             fontsize=7, style="italic")
+             fontsize="x-small", style="italic")
     fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(os.path.join(RES, "figures", "bem_flap_1P.png"), dpi=300)
     plt.close(fig)
 

@@ -10,6 +10,12 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import sys  # noqa: E402
+sys.path.insert(0, next(str(p / "plot_style") for p in Path(__file__).resolve().parents
+                        if (p / "plot_style").is_dir()))
+import house_style as hs  # noqa: E402
+hs.use("web")
+plt.rcParams["figure.constrained_layout.use"] = False  # layout done below with tight_layout
 import matplotlib.ticker
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -20,7 +26,6 @@ BEM = ROOT / "bem" / "results"
 XF = ROOT / "xfoil" / "results"
 R2 = ROOT / "results" / "review" / "R2_drag" / "data"
 
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9})
 
 integ = pd.read_csv(C1 / "C1_integrated.csv").set_index("run")
 roots = pd.read_csv(C1 / "C1_root_moments.csv").set_index("run")
@@ -88,40 +93,40 @@ sec.to_csv(OUT / "section_r516.csv", index=False)
 print(sec.to_string())
 
 # figure
-fig, (a, b) = plt.subplots(1, 2, figsize=(12, 5.2), gridspec_kw=dict(width_ratios=[1.25, 1]))
+fig, (a, b) = plt.subplots(1, 2, figsize=hs.fs(12, 5.2), gridspec_kw=dict(width_ratios=[1.25, 1]))
 lab = [f"{r.quantity}  [{r.model_name}]" for r in df.itertuples()]
 y = np.arange(len(df))[::-1]
-col = ["#2e7d32" if w else "#c62828" for w in df.within_15pct]
-a.axvspan(0.85, 1.15, color="#2e7d32", alpha=0.12, label="within +/-15 %")
+col = ["#009E73" if w else "#D55E00" for w in df.within_15pct]
+a.axvspan(0.85, 1.15, color="#009E73", alpha=0.12, label="within +/-15 %")
 a.axvline(1.0, color="k", lw=0.8)
 a.barh(y, df.ratio_CFD_over_model, left=0, color=col, height=0.6)
 for yi, v in zip(y, df.ratio_CFD_over_model):
-    a.text(v * 1.03, yi, f"{v:.2f}", va="center", fontsize=8)
-a.set_yticks(y, lab, fontsize=8)
+    a.text(v * 1.03, yi, f"{v:.2f}", va="center", fontsize="small")
+a.set_yticks(y, lab, fontsize="small")
 a.set_xscale("log"); a.set_xlim(0.3, 4.5)
 a.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
-a.set_xticks([0.4, 0.6, 0.85, 1, 1.15, 1.5, 2, 3, 4], ["0.4", "0.6", "0.85", "1", "1.15", "1.5", "2", "3", "4"])
+a.set_xticks([0.4, 0.6, 1, 1.5, 2, 3, 4], ["0.4", "0.6", "1", "1.5", "2", "3", "4"])  # 0.85 and 1.15 shown by the shaded band
 a.set_xlabel("CFD / lower-order model")
-a.set_title("(a) CFD against BEM and XFOIL, D7", fontsize=10)
-a.legend(loc="upper right", fontsize=8); a.grid(axis="x", alpha=0.3)
+a.set_title("(a) CFD against BEM and XFOIL, D7")
+a.legend(loc="upper right", fontsize="small"); a.grid(axis="x", alpha=0.3)
 
 STY = {"CFD C1-1 back-out, Re 70k": ("s", "k"),
-       "XFOIL Ncrit 9, Re 70k": ("o", "#1565c0"),
-       "XFOIL Ncrit 1.2, Re 70k": ("o", "#64b5f6"),
-       "XFOIL tripped x/c 0.05, Re 70k": ("v", "#1565c0"),
-       "BEM polar set (Ncrit 5), Re 70k": ("D", "#0d47a1"),
-       "UIUC tunnel, Re 99k, 3.9 deg": ("^", "#ef9a9a"),
-       "UIUC tunnel, Re 60k, 3.9 deg": ("^", "#c62828")}
+       "XFOIL Ncrit 9, Re 70k": ("o", "#0072B2"),
+       "XFOIL Ncrit 1.2, Re 70k": ("o", "#56B4E9"),
+       "XFOIL tripped x/c 0.05, Re 70k": ("v", "#0072B2"),
+       "BEM polar set (Ncrit 5), Re 70k": ("D", "#009E73"),
+       "UIUC tunnel, Re 99k, 3.9 deg": ("^", "#E69F00"),
+       "UIUC tunnel, Re 60k, 3.9 deg": ("^", "#D55E00")}
 for r in sec.itertuples():
     m, c = STY[r.label]
     b.scatter(r.Cd, r.Cl, marker=m, color=c, s=60, zorder=3, edgecolor="k", linewidth=0.4, label=r.label)
-b.legend(loc="center right", bbox_to_anchor=(1.0, 0.58), fontsize=7.5)
+b.legend(loc="center right", bbox_to_anchor=(1.0, 0.58), fontsize="small")
 b.set_xlabel("Cd"); b.set_ylabel("Cl")
 b.set_xlim(0, 0.1); b.set_ylim(0.45, 0.95); b.grid(alpha=0.3)
-b.set_title("(b) SD7062 section, alpha about 4 deg, r 0.516 m", fontsize=10)
+b.set_title("(b) SD7062 section, alpha about 4 deg, r 0.516 m")
 fig.text(0.01, 0.01, "Sources: CFD Case 1 (Transition SST, coarse mesh, Ansys Student licence); BEM flapjacks_bem.py, rho 1.225; "
          "XFOIL 6.99; UIUC Low-Speed Airfoil Tests Vol. 3 (Selig et al. 1996), SD7062 (B). Hinge model = XFOIL Ch with BEM W (hand calc).",
-         fontsize=7, style="italic")
+         fontsize="x-small", style="italic")
 fig.tight_layout(rect=(0, 0.04, 1, 1))
 fig.savefig(FIG / "aero_comparison.png", dpi=300)
 print("saved")

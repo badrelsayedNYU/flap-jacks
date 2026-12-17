@@ -10,6 +10,12 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from pathlib import Path  # noqa: E402
+sys.path.insert(0, next(str(p / "plot_style") for p in Path(__file__).resolve().parents
+                        if (p / "plot_style").is_dir()))
+import house_style as hs  # noqa: E402
+hs.use("web")
+plt.rcParams["figure.constrained_layout.use"] = False  # layout done below with tight_layout
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
@@ -34,7 +40,6 @@ RUNS = {
 BEM = {"D7 (5.0 m/s, 530.5 rpm, Tu 0.5 %)": dict(Cp=0.391, Ct=0.816, gain=0.0213, src="BEM bem_flap_gain.csv (Ncrit 5)"),
        "RIG 352.3 rpm, rig Tu": "Ncrit 1 rig set|352.3", "RIG 352.3 rpm, quiet inflow": "Ncrit 5 set|352.3",
        "RIG 320 rpm, rig Tu": "Ncrit 1 rig set|320.0"}
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
 
 
 def main():
@@ -90,8 +95,8 @@ def main():
     G = pd.DataFrame(g); G.to_csv(os.path.join(DAT, "C1R_gain_table.csv"), index=False)
     print(G.round(4).to_string())
     # section Cp at r 0.516 m: rig vs D7, one panel per flap angle
-    fig, ax = plt.subplots(1, 3, figsize=(15, 4.8), sharey=True)
-    sty = {"D7": ("k", "-"), "RIG 352": ("#1f5fa8", "-"), "quiet": ("#7fb2e5", "--"), "RIG 320": ("#e07b20", "-")}
+    fig, ax = plt.subplots(1, 3, figsize=hs.fs(15, 4.8), sharey=True)
+    sty = {"D7": ("k", "-"), "RIG 352": ("#0072B2", "-"), "quiet": ("#56B4E9", "--"), "RIG 320": ("#E69F00", "-")}
     for a, fl in zip(ax, (-10, 0, 10)):
         for name, r in RUNS.items():
             if name not in res or r["flap"] != fl:
@@ -101,19 +106,19 @@ def main():
             a.plot(t.x_over_c, t.Cp_upper, ls, color=col, label="CFD %s, %s" % (name, r["set"]))
             a.plot(t.x_over_c, t.Cp_lower, ls, color=col, lw=0.9)
         a.axvline(0.794, color="0.6", lw=0.7, ls=":"); a.invert_yaxis(); a.grid(alpha=0.3)
-        a.set_title("flap %+d°" % fl); a.set_xlabel("x/c"); a.legend(fontsize=7)
+        a.set_title("flap %+d°" % fl); a.set_xlabel("x/c"); a.legend(fontsize="x-small")
     ax[0].set_ylabel("Cp = p / (½ρ(V² + (Ωr)²))")
     fig.suptitle("Section Cp at r 0.516 m (mid-flap): rig speed vs D7, CFD Case 1")
     cd.save(fig, "C1R_cp_r516.png")
     for name, fa in res.items():
         fa["secs"][0.516].to_csv(os.path.join(DAT, "C1R_surface_cp_%s_r516.csv" % name), index=False)
     # spanwise Cn: rig vs D7 at flap 0
-    fig, a = plt.subplots(figsize=(7.5, 4.5))
+    fig, a = plt.subplots(figsize=hs.fs(7.5, 4.5))
     for name in ("C1-1", "C1R-1", "C1R-0", "C1R-4"):
         if name in res:
             sp = res[name]["span"]; a.plot(sp.r_m, sp.Cn, "o-", ms=3, label="CFD %s, %s" % (name, RUNS[name]["set"]))
     a.axvspan(0.46, 0.57, color="0.9", label="flap span"); a.set_xlabel("r, m"); a.set_ylabel("Cn (local ½ρW²c)")
-    a.grid(alpha=0.3); a.legend(fontsize=7); fig.suptitle("Spanwise normal-force coefficient, flap 0°")
+    a.grid(alpha=0.3); a.legend(fontsize="x-small"); fig.suptitle("Spanwise normal-force coefficient, flap 0°")
     cd.save(fig, "C1R_spanwise_cn.png")
 
 

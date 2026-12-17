@@ -16,13 +16,19 @@ import os
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import sys  # noqa: E402
+from pathlib import Path  # noqa: E402
+sys.path.insert(0, next(str(p / "plot_style") for p in Path(__file__).resolve().parents
+                        if (p / "plot_style").is_dir()))
+import house_style as hs  # noqa: E402
+hs.use("web")
+plt.rcParams["figure.constrained_layout.use"] = False  # layout done below with tight_layout
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 ROOT = r"C:\FlapJacks_CFD"
 O = ROOT + r"\results\review\R2_drag"
 R1 = ROOT + r"\results\review\R1_bubble\data"
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
 
 
 def split(x, cp):
@@ -55,21 +61,21 @@ def main():
                      Cp_min_suction=pa.Cp_suction_panel.min(), source="panel"))
     R = pd.DataFrame(rows); R.to_csv(O + r"\data\R2_cp_departure.csv", index=False); print(R.round(3).to_string())
 
-    fig, ax = plt.subplots(figsize=(10, 6))
+    fig, ax = plt.subplots(figsize=hs.fs(10, 6))
     ax.plot(pa.x_over_c, pa.Cp_suction_panel, "k-", lw=2.2, label="panel (vortex-panel app, inviscid)")
     ax.plot(pa.x_over_c, pa.Cp_pressure_panel, "k-", lw=2.2)
-    sty = {"XFOIL inviscid": ("#7f7f7f", ":", 1.4), "XFOIL Ncrit 9": ("#1f5fa8", "-", 1.3),
-           "XFOIL forced x/c 0.05": ("#5b9bd5", "--", 1.3), "CFD C1-1": ("#c0392b", "-", 1.6), "CFD C1-6": ("#e67e22", "--", 1.6)}
+    sty = {"XFOIL inviscid": ("#7f7f7f", ":", 1.4), "XFOIL Ncrit 9": ("#0072B2", "-", 1.3),
+           "XFOIL forced x/c 0.05": ("#56B4E9", "--", 1.3), "CFD C1-1": ("#D55E00", "-", 1.6), "CFD C1-6": ("#E69F00", "--", 1.6)}
     for k, (col, ls, lw) in sty.items():
         su, pr = curves[k]
         mk = "o" if k.startswith("CFD") else None
         ax.plot(*su, ls, color=col, lw=lw, marker=mk, ms=3, label=k + (" (Transition SST)" if k == "CFD C1-1" else
                                                                          " (fully turbulent SST)" if k == "CFD C1-6" else ""))
         ax.plot(*pr, ls, color=col, lw=lw, marker=mk, ms=3)
-    ax.invert_yaxis(); ax.set_xlabel("x/c"); ax.set_ylabel("Cp"); ax.grid(alpha=0.3); ax.legend(fontsize=8.5, loc="lower right")
-    ax.set_title("R2.2: SD7062 at r = 0.516 m, α = 4.09° (D7 section α, BEM inflow), Re 69.9k", fontsize=11)
+    ax.invert_yaxis(); ax.set_xlabel("x/c"); ax.set_ylabel("Cp"); ax.grid(alpha=0.3); ax.legend(fontsize="small", loc="lower right")
+    ax.set_title("R2.2: SD7062 at r = 0.516 m, α = 4.09° (D7 section α, BEM inflow), Re 69.9k")
     fig.text(0.99, 0.006, "panel = vortex-panel app (digitised from its plot); XFOIL 6.99; CFD C1-1 / C1-6 M2 "
-             "(coarse mesh, Ansys Student licence)", ha="right", fontsize=6.5, style="italic")
+             "(coarse mesh, Ansys Student licence)", ha="right", fontsize="x-small", style="italic")
     fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(O + r"\figures\R2_cp_overlay_r516.png", dpi=300); plt.close(fig)
 
 

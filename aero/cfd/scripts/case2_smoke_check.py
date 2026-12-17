@@ -16,6 +16,12 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from pathlib import Path  # noqa: E402
+sys.path.insert(0, next(str(p / "plot_style") for p in Path(__file__).resolve().parents
+                        if (p / "plot_style").is_dir()))
+import house_style as hs  # noqa: E402
+hs.use("web")
+plt.rcParams["figure.constrained_layout.use"] = False  # layout done below with tight_layout
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
@@ -27,7 +33,6 @@ ROOT = r"C:\FlapJacks_CFD"
 OUT = ROOT + r"\results\course\Case2_moving_flap"
 HD = pc.HINGE_DIR / np.linalg.norm(pc.HINGE_DIR)
 NOTE = "coarse mesh, Ansys Student licence · dynamic-mesh flap (UDF morph: rigid turn about the hinge, blended into cove/flap ends, faded through the volume)"
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
 
 
 def load(f):
@@ -88,17 +93,17 @@ def main():
     print("PASSED" if ok else "FAILED")
     # mid-flap section slice
     band = np.abs(s - 0.516) < 0.0025
-    fig, ax = plt.subplots(figsize=(9, 4.2))
-    for k, col in zip(sorted(files), ("k", "#9ecae1", "#1f5fa8", "#c0392b", "#2ca02c")):
+    fig, ax = plt.subplots(figsize=hs.fs(9, 4.2))
+    for k, col in zip(sorted(files), ("k", "#9ecae1", "#0072B2", "#D55E00", "#009E73")):
         X = load(files[k]); rl = X - pc.P0 - ((X - pc.P0) @ e_s)[:, None] * e_s
         cc = c[band]
         ax.plot(((rl * dch).sum(1)[band]) / cc + g["xc_pitch"], ((rl * mch).sum(1)[band]) / cc, ".", ms=3, color=col,
                 label="step %d, commanded δ = %+g°" % (k, exp.get(k, np.nan)))
-    ax.axvline(g["xc_hinge"], color="orange", ls=":", label="hinge x/c 0.794")
+    ax.axvline(g["xc_hinge"], color="#E69F00", ls=":", label="hinge x/c 0.794")
     ax.set_xlim(0.6, 1.02); ax.set_aspect("equal", adjustable="datalim"); ax.grid(alpha=0.3)
     ax.set_xlabel("x/c (section frame at δ = 0)"); ax.set_ylabel("y/c (+ = suction side)")
-    ax.set_title("Smoke test: flap/cove/flap-end face centres at r = 0.516 m (mid-flap), CFD mesh motion"); ax.legend(fontsize=7)
-    fig.text(0.99, 0.01, NOTE, ha="right", fontsize=7, style="italic"); fig.tight_layout(rect=(0, 0.03, 1, 1))
+    ax.set_title("Smoke test: flap/cove/flap-end face centres at r = 0.516 m (mid-flap), CFD mesh motion"); ax.legend(fontsize="x-small")
+    fig.text(0.99, 0.01, NOTE, ha="right", fontsize="x-small", style="italic"); fig.tight_layout(rect=(0, 0.03, 1, 1))
     fig.savefig(OUT + r"\figures\C2_smoke_slices.png", dpi=300)
 
 

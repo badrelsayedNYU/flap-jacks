@@ -18,6 +18,12 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from pathlib import Path  # noqa: E402
+sys.path.insert(0, next(str(p / "plot_style") for p in Path(__file__).resolve().parents
+                        if (p / "plot_style").is_dir()))
+import house_style as hs  # noqa: E402
+hs.use("web")
+plt.rcParams["figure.constrained_layout.use"] = False  # layout done below with tight_layout
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from scipy.spatial import cKDTree  # noqa: E402
@@ -34,7 +40,6 @@ DELTA = {"00": 0.0, "p10": 10.0, "m10": -10.0}
 C1_RUN = {"00": "C1-1", "p10": "C1-2", "m10": "C1-3"}
 # reference section values at r 0.516 m, alpha 4.09 deg (comparison\AERO_COMPARISON.md, xfoil\XFOIL_report.md)
 REF = dict(cfd3d_Cl=0.888, cfd3d_Cd=0.063, uiuc60k_Cl=0.528, uiuc60k_Cd=0.0578)
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
 
 
 def hinge_point():
@@ -210,10 +215,10 @@ def main():
 
     # ---- figures
     R = {r["run"]: r for r in res}
-    fig, ax = plt.subplots(1, 3, figsize=(15, 4.6), sharey=True)
+    fig, ax = plt.subplots(1, 3, figsize=hs.fs(15, 4.6), sharey=True)
     for a_, shp in zip(ax, ("00", "p10", "m10")):
-        for rn, col in (("R70_%s_fine" % ("f" + shp), "#1f5fa8"), ("R70_f00_coarse" if shp == "00" else "", "#7fa7d6"),
-                        ("R47_%s_fine" % ("f" + shp), "#e67e22")):
+        for rn, col in (("R70_%s_fine" % ("f" + shp), "#0072B2"), ("R70_f00_coarse" if shp == "00" else "", "#7fa7d6"),
+                        ("R47_%s_fine" % ("f" + shp), "#E69F00")):
             if rn in R and "_cp" in R[rn]:
                 a_.plot(*R[rn]["_cp"], color=col, lw=1.2, label="CFD 2-D %s" % rn)
         for n_, ls in ((9.0, "--"), (1.2, ":")):
@@ -223,18 +228,18 @@ def main():
         f = os.path.join(C1, "C1_surface_cp_%s_r516.csv" % C1_RUN[shp])
         if os.path.exists(f):
             d = pd.read_csv(f)
-            a_.plot(d.x_over_c, d.Cp_upper, "o", ms=3, color="#c0392b", label="CFD 3-D %s, r 0.516 m" % C1_RUN[shp])
-            a_.plot(d.x_over_c, d.Cp_lower, "o", ms=3, color="#c0392b", mfc="none")
+            a_.plot(d.x_over_c, d.Cp_upper, "o", ms=3, color="#D55E00", label="CFD 3-D %s, r 0.516 m" % C1_RUN[shp])
+            a_.plot(d.x_over_c, d.Cp_lower, "o", ms=3, color="#D55E00", mfc="none")
         a_.axvline(HINGE_X, color="0.6", lw=0.6, ls=":")
-        a_.set_title("flap %+.0f°" % DELTA[shp], fontsize=10); a_.set_xlabel("x/c"); a_.grid(alpha=0.3)
-        a_.legend(fontsize=6.5)
+        a_.set_title("flap %+.0f°" % DELTA[shp]); a_.set_xlabel("x/c"); a_.grid(alpha=0.3)
+        a_.legend(fontsize="x-small")
     ax[0].invert_yaxis(); ax[0].set_ylabel("Cp")
-    fig.suptitle("SD7062 at r 0.516 m, α 4.09°: time-averaged 2-D CFD vs XFOIL vs 3-D CFD", fontsize=11)
+    fig.suptitle("SD7062 at r 0.516 m, α 4.09°: time-averaged 2-D CFD vs XFOIL vs 3-D CFD")
     fig.tight_layout(); fig.savefig(os.path.join(FIG, "sec2d_cp.png"), dpi=300); plt.close(fig)
 
-    fig, ax = plt.subplots(figsize=(8, 4.2))
-    for rn, col in (("R70_f00_coarse", "#7fa7d6"), ("R70_f00_fine", "#1f5fa8"), ("R70_f00_xfine", "#0b2e59"),
-                    ("R47_f00_fine", "#e67e22")):
+    fig, ax = plt.subplots(figsize=hs.fs(8, 4.2))
+    for rn, col in (("R70_f00_coarse", "#7fa7d6"), ("R70_f00_fine", "#0072B2"), ("R70_f00_xfine", "#0b2e59"),
+                    ("R47_f00_fine", "#E69F00")):
         if rn in R and "_cf" in R[rn]:
             ax.plot(R[rn]["_cf"][0], R[rn]["_cf"][1], color=col, lw=1.1, label="CFD 2-D %s (suction side)" % rn)
     for n_, ls in ((9.0, "--"), (1.2, ":")):
@@ -244,30 +249,31 @@ def main():
             i = int(np.argmin(pd.read_csv(f).x.to_numpy()[:200])) if False else None  # noqa: F841
             ax.plot(d.x, d.Cf, ls, color="k", lw=0.9, label="XFOIL Re 70k Ncrit %g (upper)" % n_)
     ax.axhline(0, color="0.5", lw=0.6); ax.set_xlabel("x/c"); ax.set_ylabel("Cf"); ax.set_ylim(-0.01, 0.03)
-    ax.grid(alpha=0.3); ax.legend(fontsize=7); ax.set_title("Suction-side skin friction, flap 0°", fontsize=10)
+    ax.grid(alpha=0.3); ax.legend(fontsize="x-small"); ax.set_title("Suction-side skin friction, flap 0°")
     fig.tight_layout(); fig.savefig(os.path.join(FIG, "sec2d_cf.png"), dpi=300); plt.close(fig)
 
-    fig, ax = plt.subplots(2, 1, figsize=(9, 5.5), sharex=True)
-    for rn, r in R.items():
+    fig, ax = plt.subplots(2, 1, figsize=hs.fs(9, 5.5), sharex=True)
+    for i_, (rn, r) in enumerate(R.items()):
         tc, cl, cd = r["_hist"]
-        ax[0].plot(tc, cl, lw=0.8, label=rn); ax[1].plot(tc, cd, lw=0.8)
+        ls_ = "-" if i_ < 7 else "--"  # palette has 7 colours
+        ax[0].plot(tc, cl, lw=0.8, ls=ls_, label=rn); ax[1].plot(tc, cd, lw=0.8, ls=ls_)
     ax[0].set_ylabel("Cl"); ax[1].set_ylabel("Cd"); ax[1].set_xlabel("time, convective units c/W")
-    ax[0].legend(fontsize=6.5, ncol=4); [a_.grid(alpha=0.3) for a_ in ax]
+    ax[0].legend(fontsize="x-small", ncol=4); [a_.grid(alpha=0.3) for a_ in ax]
     ax[1].set_ylim(0, 0.15)
     fig.tight_layout(); fig.savefig(os.path.join(FIG, "sec2d_history.png"), dpi=200); plt.close(fig)
 
     ms = S[(S["shape"] == "00") & (S.Re > 60000)].sort_values("cells")
     if len(ms):
-        fig, ax = plt.subplots(1, 2, figsize=(10, 3.8))
+        fig, ax = plt.subplots(1, 2, figsize=hs.fs(10, 3.8))
         ax[0].plot(ms.cells_per_side, ms.Cl, "o-", label="CFD 2-D"); ax[1].plot(ms.cells_per_side, ms.Cd, "o-")
         for a_, key, x9 in ((ax[0], "Cl", "CL"), (ax[1], "Cd", "CD")):
-            a_.axhline(REF["cfd3d_" + key], color="#c0392b", ls="--", lw=0.9, label="CFD 3-D section (r 0.516)")
+            a_.axhline(REF["cfd3d_" + key], color="#D55E00", ls="--", lw=0.9, label="CFD 3-D section (r 0.516)")
             a_.axhline(xf[(xf["shape"] == "00") & (xf.Re > 60000) & (xf.ncrit == 9)][x9].iloc[0], color="k", ls="--",
                        lw=0.9, label="XFOIL Ncrit 9")
-            a_.axhline(REF["uiuc60k_" + key], color="#27ae60", ls=":", lw=0.9, label="UIUC tunnel, Re 60k")
+            a_.axhline(REF["uiuc60k_" + key], color="#009E73", ls=":", lw=0.9, label="UIUC tunnel, Re 60k")
             a_.set_xlabel("cells per surface side"); a_.set_ylabel(key); a_.grid(alpha=0.3)
-        ax[0].legend(fontsize=7)
-        fig.suptitle("Mesh study, flap 0°, Re 70k (45 per side ≈ the 3-D mesh M2)", fontsize=10)
+        ax[0].legend(fontsize="x-small")
+        fig.suptitle("Mesh study, flap 0°, Re 70k (45 per side ≈ the 3-D mesh M2)")
         fig.tight_layout(); fig.savefig(os.path.join(FIG, "sec2d_mesh_study.png"), dpi=300); plt.close(fig)
 
 

@@ -26,6 +26,12 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from pathlib import Path  # noqa: E402
+sys.path.insert(0, next(str(p / "plot_style") for p in Path(__file__).resolve().parents
+                        if (p / "plot_style").is_dir()))
+import house_style as hs  # noqa: E402
+hs.use("web")
+plt.rcParams["figure.constrained_layout.use"] = False  # layout done below with tight_layout
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from scipy.interpolate import LinearNDInterpolator  # noqa: E402
@@ -42,7 +48,6 @@ RHO, NU, R0, ZHUB = 1.225, 1.5e-5, 0.060, 0.90
 TSR = 7.0
 CTRL = dict(dist_1P=0.12, dist_rms=0.0865, P_nom=11.85, P_hi=30.0)      # review C8 / R4.6 / R6.1 (controls SIL, via the review)
 CFD = dict(steady=0.0354, oneP=0.0457, Moop_C1_1=2.1284)                 # CFD (Case 1 mean slope, C2-2, C1-1 M_oop)
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
 
 
 def setup():
@@ -193,36 +198,36 @@ def main():
     print(pd.DataFrame(fan).drop(columns=["note"]).round(3).to_string())
 
     # ---- figures
-    fig, ax = plt.subplots(1, 2, figsize=(14, 5))
+    fig, ax = plt.subplots(1, 2, figsize=hs.fs(14, 5))
     for (run, lab), ls in zip([(a, b) for a in ("C5-a-hi", "C5-b-hi") for b in ("1.5 m", "2.0 m")], ("-", "--", "-", "--")):
         z = Az[(Az.run == run) & (Az.plane == lab)]
-        col = "#1f5fa8" if run == "C5-a-hi" else "#c0392b"
+        col = "#0072B2" if run == "C5-a-hi" else "#D55E00"
         ax[0].plot(z.psi_deg, z.Moop_Nm, ls, color=col, label="%s, %s" % (run, lab))
-    ax[0].set_xlabel("blade azimuth ψ, deg (0 = up)"); ax[0].set_ylabel("root M_oop, 1 blade, N·m"); ax[0].grid(alpha=0.3); ax[0].legend(fontsize=8)
-    ax[0].set_title("BEM (quasi-steady) in the CFD fan-wall inflow, TSR 7", fontsize=10)
+    ax[0].set_xlabel("blade azimuth ψ, deg (0 = up)"); ax[0].set_ylabel("root M_oop, 1 blade, N·m"); ax[0].grid(alpha=0.3); ax[0].legend(fontsize="small")
+    ax[0].set_title("BEM (quasi-steady) in the CFD\nfan-wall inflow, TSR 7")
     x = np.arange(len(H)); w = 0.2
     for k_, (col_, lab) in enumerate((("Moop_1P_amp_Nm", "1P"), ("Moop_2P_amp_Nm", "2P"), ("Moop_3P_amp_Nm", "3P"), ("Moop_4P_amp_Nm", "4P"))):
         ax[1].bar(x + (k_ - 1.5) * w, H[col_], w, label=lab)
     ax[1].axhline(rig.swing_pm10_1P_cyc_Nm, color="k", ls="--", lw=1, label="flap ±10° cyclic at 3.32 m/s (model, CFD-anchored)")
     ax[1].axhline(CTRL["dist_1P"], color="#7f7f7f", ls=":", lw=1.2, label="Controls SIL 1P disturbance 0.12 N·m")
-    ax[1].set_xticks(x); ax[1].set_xticklabels([a + "\n" + b for a, b in zip(H.run, H.plane)], fontsize=8)
-    ax[1].set_ylabel("harmonic amplitude, N·m"); ax[1].grid(alpha=0.3, axis="y"); ax[1].legend(fontsize=7.5, loc="upper left", bbox_to_anchor=(1.01, 1.0))
-    ax[1].set_title("per-blade root-moment harmonics vs flap authority", fontsize=10)
-    fig.suptitle("R6.2: rig loads from the non-uniform fan-wall inflow (Case 5 planes, read-only Fluent export)", fontsize=11)
+    ax[1].set_xticks(x); ax[1].set_xticklabels([a + "\n" + b for a, b in zip(H.run, H.plane)], fontsize="small")
+    ax[1].set_ylabel("harmonic amplitude, N·m"); ax[1].grid(alpha=0.3, axis="y"); ax[1].legend(fontsize="small", loc="upper left", bbox_to_anchor=(1.01, 1.0))
+    ax[1].set_title("per-blade root-moment harmonics\nvs flap authority")
+    fig.suptitle("R6.2: rig loads from the non-uniform fan-wall inflow (Case 5 planes, read-only Fluent export)")
     fig.text(0.99, 0.006, "BEM: quasi-steady, local annulus momentum, Ncrit-5 polars clamped at Re 50k; inflow: CFD Case 5 "
-             "(coarse mesh, Ansys Student licence, fan curves assumed)", ha="right", fontsize=6.5, style="italic")
+             "(coarse mesh, Ansys Student licence, fan curves assumed)", ha="right", fontsize="x-small", style="italic")
     fig.tight_layout(rect=(0, 0.03, 1, 0.95)); fig.savefig(os.path.join(FIG, "R6_azimuthal_moop.png"), dpi=300); plt.close(fig)
 
-    fig, ax = plt.subplots(1, 2, figsize=(12, 5.4))
+    fig, ax = plt.subplots(1, 2, figsize=hs.fs(12, 5.4))
     for a, run in zip(ax, ("C5-a-hi", "C5-b-hi")):
         m = maps[(run, "1.5 m")]
-        tc = a.tricontourf(m["y-coordinate"], m["z-coordinate"], m["x-velocity"], 30, cmap="viridis")
+        tc = a.tricontourf(m["y-coordinate"], m["z-coordinate"], m["x-velocity"], 30, cmap="magma")
         a.add_patch(plt.Circle((0, ZHUB), R, fill=False, color="w", lw=1.2)); a.add_patch(plt.Circle((0, ZHUB), Rhub, fill=False, color="w", lw=0.8))
-        a.set_aspect("equal"); a.set_xlabel("y, m"); a.set_ylabel("z, m"); a.set_title("%s, 1.5 m plane" % run, fontsize=10)
+        a.set_aspect("equal"); a.set_xlabel("y, m"); a.set_ylabel("z, m"); a.set_title("%s, 1.5 m plane" % run)
         fig.colorbar(tc, ax=a, shrink=0.8, label="axial u, m/s")
-    fig.suptitle("R6.2: axial velocity at the rotor plane (CFD Case 5, read-only export); circle = rotor disc", fontsize=11)
+    fig.suptitle("R6.2: axial velocity at the rotor plane (CFD Case 5, read-only export); circle = rotor disc")
     fig.text(0.01, 0.006, "CFD Case 5 · coarse mesh, Ansys Student licence · fan curves, straightener and screen assumed",
-             ha="left", fontsize=6.5, style="italic")
+             ha="left", fontsize="x-small", style="italic")
     fig.tight_layout(rect=(0, 0.05, 1, 0.95)); fig.subplots_adjust(bottom=0.13); fig.savefig(os.path.join(FIG, "R6_inflow_maps.png"), dpi=300); plt.close(fig)
 
 

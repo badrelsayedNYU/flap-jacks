@@ -20,6 +20,12 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from pathlib import Path  # noqa: E402
+sys.path.insert(0, next(str(p / "plot_style") for p in Path(__file__).resolve().parents
+                        if (p / "plot_style").is_dir()))
+import house_style as hs  # noqa: E402
+hs.use("web")
+plt.rcParams["figure.constrained_layout.use"] = False  # layout done below with tight_layout
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
@@ -39,7 +45,6 @@ SPANS = {"73-91 % R (CFD flap, r 0.46-0.57 m)": (0.46, 0.57)}
 DELTAS = [-10, -7.5, -5, -2.5, 0, 2.5, 5, 7.5, 10]
 CFD_GAIN, SIL_GAIN = 0.0354, 0.0115
 CFD_M0 = 2.128   # CFD C1-1 root M_oop per blade, N*m (rho 1.225)
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
 
 _orig_solve = fb.solve_element
 
@@ -159,24 +164,24 @@ def main():
     spanwise_check(cfdb, cases["E D7 (5.0 m/s, CFD blade, set 30k-85k Ncrit 5)"][1])
 
     # ---- figures
-    fig, ax = plt.subplots(1, 2, figsize=(12, 4.6))
-    cols = {"A": "0.5", "E": "#1f5fa8", "F": "#e07b20"}
+    fig, ax = plt.subplots(1, 2, figsize=hs.fs(12, 4.6))
+    cols = {"A": "0.5", "E": "#0072B2", "F": "#E69F00"}
     for name in cases:
         q = P[P.case == name]; col = cols[name[0]]; ls = "--" if name.startswith("F1") else "-"
         ax[0].plot(q.pitch_deg, q.Ct, "o" + ls, color=col, ms=4, label=name)
         ax[1].plot(q.pitch_deg, q.Cp, "o" + ls, color=col, ms=4, label=name)
-    ax[0].axhspan(0.692, 0.846, color="g", alpha=0.08, label="Ct target 0.692–0.846")
-    ax[1].axhline(0.30, color="g", ls=":", label="Cp ≥ 0.30")
+    ax[0].axhspan(0.692, 0.846, color="#009E73", alpha=0.08, label="Ct target 0.692–0.846")
+    ax[1].axhline(0.30, color="#009E73", ls=":", label="Cp ≥ 0.30")
     ax[0].set_ylabel("Ct at TSR 7"); ax[1].set_ylabel("Cp at TSR 7")
     for a in ax:
-        a.set_xlabel("collective pitch, deg"); a.grid(alpha=0.3); a.legend(fontsize=7)
-    fig.suptitle("BEM step 4: collective pitch sweep at TSR 7 (BEM)", fontsize=11)
-    fig.text(0.01, 0.01, "BEM flapjacks_bem.py, 60 elements, ρ 1.225. CFD C1-4 (+1.5°) gave ΔCt −11.0 %.", fontsize=7, style="italic")
+        a.set_xlabel("collective pitch, deg"); a.grid(alpha=0.3); a.legend(fontsize="x-small")
+    fig.suptitle("BEM step 4: collective pitch sweep at TSR 7 (BEM)")
+    fig.text(0.01, 0.01, "BEM flapjacks_bem.py, 60 elements, ρ 1.225. CFD C1-4 (+1.5°) gave ΔCt −11.0 %.", fontsize="x-small", style="italic")
     fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(os.path.join(RES, "figures", "bem_pitch_sweep.png"), dpi=300); plt.close(fig)
 
-    fig, ax = plt.subplots(figsize=(7.5, 4.8))
+    fig, ax = plt.subplots(figsize=hs.fs(7.5, 4.8))
     for (cname, sname), q in F.groupby(["case", "span"], sort=False):
-        col = "#1f5fa8" if cname.startswith("E") else "#e07b20"; ls = "--" if "320" in cname else "-"
+        col = "#0072B2" if cname.startswith("E") else "#E69F00"; ls = "--" if "320" in cname else "-"
         k = G[(G.case == cname) & (G.span == sname)].gain_fit_Nm_per_deg.iloc[0]
         ax.plot(q.flap_deg, q.M_oop_Nm - q.M_oop_Nm[q.flap_deg == 0].iloc[0], "o" + ls, color=col, ms=4,
                 label="BEM %s: %.4f N·m/deg" % (cname, k))
@@ -185,9 +190,9 @@ def main():
     ax.plot([-10, 0, 10], [1.755 - CFD_M0, 0, 2.462 - CFD_M0], "k^", ms=7, label="CFD C1-3 / C1-1 / C1-2 (coarse mesh, Student licence)")
     ax.plot(d, SIL_GAIN * d, color="0.5", ls=":", label="SIL/controls model 0.0115 N·m/deg (assumed)")
     ax.set_xlabel("flap δ, deg (+ = TE down)"); ax.set_ylabel("Δ root out-of-plane moment per blade, N·m")
-    ax.grid(alpha=0.3); ax.legend(fontsize=6.5, loc="upper left")
-    ax.set_title("BEM step 5: flap authority, root M_oop vs flap angle (flap 73–91 % R)", fontsize=10)
-    fig.text(0.01, 0.01, "BEM with XFOIL flapped polars (hinge x/c 0.794) on the flap elements (r 0.46–0.57 m); ρ 1.225 (BEM and CFD).", fontsize=7, style="italic")
+    ax.grid(alpha=0.3); ax.legend(fontsize="x-small", loc="upper left")
+    ax.set_title("BEM step 5: flap authority, root M_oop vs flap angle (flap 73–91 % R)")
+    fig.text(0.01, 0.01, "BEM with XFOIL flapped polars (hinge x/c 0.794) on the flap elements (r 0.46–0.57 m); ρ 1.225 (BEM and CFD).", fontsize="x-small", style="italic")
     fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(os.path.join(RES, "figures", "bem_flap_gain.png"), dpi=300); plt.close(fig)
 
 

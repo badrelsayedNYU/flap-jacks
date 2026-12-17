@@ -22,6 +22,12 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from pathlib import Path  # noqa: E402
+sys.path.insert(0, next(str(p / "plot_style") for p in Path(__file__).resolve().parents
+                        if (p / "plot_style").is_dir()))
+import house_style as hs  # noqa: E402
+hs.use("web")
+plt.rcParams["figure.constrained_layout.use"] = False  # layout done below with tight_layout
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
@@ -36,7 +42,6 @@ EQ = ["continuity", "x-velocity", "y-velocity", "z-velocity", "k", "omega", "int
 AMP, F, DT = 10.0, 8.84, 0.00062834
 NOTE = ("CFD transcript (Fluent 2026 R1, Ansys Student licence, coarse mesh M2 278,044 cells) · C2-2: 120° sector, "
         "Transition SST, 2nd-order implicit, dt 0.628 ms, 15 inner iterations, flap by UDF mesh morph")
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
 ROW = re.compile(r"^\s*(\d+)\s+((?:[-+0-9.eE]+\s+){8})\d+:\d\d:\d\d\s+(\d+)\s*$")
 
 
@@ -145,38 +150,38 @@ def main():
     print(C.round(5).to_string())
 
     # figures
-    fig, ax = plt.subplots(2, 1, figsize=(13, 7.5), sharex=True)
-    for q, col in (("continuity", "k"), ("k", "#c0392b"), ("omega", "#1f5fa8"), ("intermit", "#2ca02c"), ("retheta", "#9467bd")):
+    fig, ax = plt.subplots(2, 1, figsize=hs.fs(13, 7.5), sharex=True)
+    for q, col in (("continuity", "k"), ("k", "#D55E00"), ("omega", "#0072B2"), ("intermit", "#009E73"), ("retheta", "#CC79A7")):
         ax[0].semilogy(S.step, S[q + "_last"], color=col, lw=0.9, label=q)
-    ax[0].semilogy(S.step, S.omega_max_in_step, color="#1f5fa8", lw=0.5, ls=":", label="omega, max inside the step")
+    ax[0].semilogy(S.step, S.omega_max_in_step, color="#0072B2", lw=0.5, ls=":", label="omega, max inside the step")
     ax[0].semilogy(S1.step, S1.omega_max_in_step, color="#7f7f7f", lw=0.6, ls="--", label="C2-1 (step run, converged): omega max inside the step")
-    ax[0].set_ylabel("scaled residual, last inner iteration"); ax[0].legend(fontsize=7, ncol=3, loc="upper left"); ax[0].grid(alpha=0.3)
+    ax[0].set_ylabel("scaled residual, last inner iteration"); ax[0].legend(fontsize="x-small", ncol=3, loc="upper left"); ax[0].grid(alpha=0.3)
     ax[0].set_ylim(1e-8, 1e4)
-    ax[1].plot(T.step, T.M_oop_Nm, color="#1f5fa8", lw=1, label="M_oop root, 1 blade, N·m (CFD)")
-    a2 = ax[1].twinx(); a2.plot(S.step, S.delta_deg, color="#e67e22", lw=0.8, label="δ, deg"); a2.set_ylabel("flap δ, deg")
-    ax[1].axvspan(172, 531, color="#2ca02c", alpha=0.08, label="fit window 172-531")
-    ax[1].axvspan(500, 531, color="#c0392b", alpha=0.12, label="steps 500-531")
-    ax[1].axvline(532, color="#c0392b", lw=1); ax[1].text(531, 2.45, "532: k/ω blow-up ", color="#c0392b", fontsize=8, ha="right")
-    ax[1].set_xlabel("time step"); ax[1].set_ylabel("M_oop, N·m"); ax[1].legend(fontsize=7, loc="upper left"); ax[1].grid(alpha=0.3)
-    fig.suptitle("R7: C2-2 residual history (last inner iteration per step) and the M_oop signal up to the divergence", fontsize=11)
-    fig.text(0.99, 0.006, NOTE, ha="right", fontsize=6.5, style="italic")
+    ax[1].plot(T.step, T.M_oop_Nm, color="#0072B2", lw=1, label="M_oop root, 1 blade, N·m (CFD)")
+    a2 = ax[1].twinx(); a2.grid(False); a2.plot(S.step, S.delta_deg, color="#E69F00", lw=0.8, label="δ, deg"); a2.set_ylabel("flap δ, deg")
+    ax[1].axvspan(172, 531, color="#009E73", alpha=0.08, label="fit window 172-531")
+    ax[1].axvspan(500, 531, color="#D55E00", alpha=0.12, label="steps 500-531")
+    ax[1].axvline(532, color="#D55E00", lw=1); ax[1].text(531, 2.45, "532: k/ω blow-up ", color="#D55E00", fontsize="small", ha="right")
+    ax[1].set_xlabel("time step"); ax[1].set_ylabel("M_oop, N·m"); ax[1].legend(fontsize="x-small", loc="upper left"); ax[1].grid(alpha=0.3)
+    fig.suptitle("R7: C2-2 residual history (last inner iteration per step) and the M_oop signal up to the divergence")
+    fig.text(0.99, 0.006, NOTE, ha="right", fontsize="x-small", style="italic")
     fig.tight_layout(rect=(0, 0.02, 1, 0.97)); fig.savefig(os.path.join(FIG, "R7_residual_history.png"), dpi=300); plt.close(fig)
 
     L = R[R.step >= 529].reset_index(drop=True)
-    fig, ax = plt.subplots(figsize=(13, 5.5))
-    for q, col in (("continuity", "k"), ("z-velocity", "#7f7f7f"), ("k", "#c0392b"), ("omega", "#1f5fa8"), ("intermit", "#2ca02c")):
+    fig, ax = plt.subplots(figsize=hs.fs(13, 5.5))
+    for q, col in (("continuity", "k"), ("z-velocity", "#7f7f7f"), ("k", "#D55E00"), ("omega", "#0072B2"), ("intermit", "#009E73")):
         ax.semilogy(L.iter, L[q], "o-", ms=2.5, lw=1, color=col, label=q)
     for st in sorted(L.step.unique()):
         it0 = L[L.step == st].iter.min(); ax.axvline(it0 - 0.5, color="k", lw=0.4, ls=":")
-        ax.text(it0, 1e40, " step %d" % st, fontsize=8)
+        ax.text(it0, 1e40, " step %d" % st, fontsize="small")
     for j, (_, e) in enumerate(E[E.step >= 529].drop_duplicates("kind").iterrows()):
         it = R[R.line < e.line].iter.max()
-        ax.annotate(e.kind.replace("_", " ") + " (first)", (it, 1e-3), xytext=(it - 16, 10.0 ** (30 - 7 * j)), fontsize=7,
+        ax.annotate(e.kind.replace("_", " ") + " (first)", (it, 1e-3), xytext=(it - 16, 10.0 ** (30 - 7 * j)), fontsize="x-small",
                     arrowprops=dict(arrowstyle="->", lw=0.6))
-    ax.set_xlabel("global iteration"); ax.set_ylabel("scaled residual"); ax.grid(alpha=0.3); ax.legend(fontsize=8, loc="upper left")
+    ax.set_xlabel("global iteration"); ax.set_ylabel("scaled residual"); ax.grid(alpha=0.3); ax.legend(fontsize="small", loc="upper left")
     ax.set_ylim(1e-8, 1e56)
-    fig.suptitle("R7: inner iterations of steps 529-533 — ω departs first (inside step 532), then k; backflow at the outlet only after continuity ≈ 1e12", fontsize=11)
-    fig.text(0.99, 0.006, NOTE, ha="right", fontsize=6.5, style="italic")
+    fig.suptitle("R7: inner iterations of steps 529-533 — ω departs first (inside step 532), then k; backflow at the outlet only after continuity ≈ 1e12")
+    fig.text(0.99, 0.006, NOTE, ha="right", fontsize="x-small", style="italic")
     fig.tight_layout(rect=(0, 0.02, 1, 0.96)); fig.savefig(os.path.join(FIG, "R7_last_steps.png"), dpi=300); plt.close(fig)
 
 
