@@ -39,6 +39,12 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from pathlib import Path  # noqa: E402
+sys.path.insert(0, next(str(p / "plot_style") for p in Path(__file__).resolve().parents
+                        if (p / "plot_style").is_dir()))
+import house_style as hs  # noqa: E402
+hs.use("web")
+plt.rcParams["figure.constrained_layout.use"] = False  # layout done below with tight_layout
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from scipy.optimize import least_squares  # noqa: E402
@@ -59,7 +65,6 @@ XC_H = 0.794
 CFD = dict(steady_slope=0.0354, steady_up=0.03336, steady_dn=0.03736, oneP_gain=0.04570, oneP_phase=-0.64,
            ratio=1.29, thrust_ratio=1.28, thrust_phase=-2.0, Kss=0.029515, b=0.378707, tau_f=0.417e-3, tau_i=0.14735,
            thrust_steady=None)
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
 
 
 def theod(k):
@@ -195,23 +200,24 @@ def main():
           % (dcl_th / D, bound, bound_A3))
     print(S.round(5).to_string())
 
-    fig, ax = plt.subplots(figsize=(12, 5))
-    bars = [("old SIL (assumed)", 0.0115, "#7f7f7f"), ("CFD C2-1 K_ss", CFD["Kss"], "#1f5fa8"),
-            ("CFD Case 1 +10°", CFD["steady_up"], "#1f5fa8"), ("CFD Case 1 −10°", CFD["steady_dn"], "#1f5fa8"),
-            ("CFD Case 1 mean", CFD["steady_slope"], "#1f5fa8"), ("CFD C2-2 1P (collective)", CFD["oneP_gain"], "#1f5fa8")]
+    fig, ax = plt.subplots(figsize=hs.fs(12, 5))
+    bars = [("old SIL (assumed)", 0.0115, "#7f7f7f"), ("CFD C2-1 K_ss", CFD["Kss"], "#0072B2"),
+            ("CFD Case 1 +10°", CFD["steady_up"], "#0072B2"), ("CFD Case 1 −10°", CFD["steady_dn"], "#0072B2"),
+            ("CFD Case 1 mean", CFD["steady_slope"], "#0072B2"), ("CFD C2-2 1P (collective)", CFD["oneP_gain"], "#0072B2")]
     s70 = S[S.Re == 70000]
     for d in (-10, -5, 5, 10):
         rw = s70[s70.delta_deg == d].iloc[0]
-        bars.append(("model quasi-steady %+d°" % d, rw.quasi_steady_Nm_per_deg, "#2ca02c"))
-    bars += [("model frozen wake ±10°", float(np.real(P.frozen())) / D, "#2ca02c"),
-             ("thin aerofoil, actual flap span (hand calc)", bound, "#e67e22"), ("A3 bound, 0.70–0.95 R (hand calc)", bound_A3, "#e67e22")]
+        bars.append(("model quasi-steady %+d°" % d, rw.quasi_steady_Nm_per_deg, "#009E73"))
+    bars += [("model frozen wake ±10°", float(np.real(P.frozen())) / D, "#009E73"),
+             ("thin aerofoil, actual flap span (hand calc)", bound, "#E69F00"), ("A3 bound, 0.70–0.95 R (hand calc)", bound_A3, "#E69F00")]
     ax.barh([b_[0] for b_ in bars], [b_[1] for b_ in bars], color=[b_[2] for b_ in bars])
     for i, b_ in enumerate(bars):
-        ax.text(b_[1], i, " %.4f" % b_[1], va="center", fontsize=8)
+        ax.text(b_[1], i, " %.4f" % b_[1], va="center", fontsize="small")
+    ax.margins(x=0.1)  # room for the value labels
     ax.set_xlabel("steady root M_oop gain, N·m/deg (1 blade, about r = 0.060 m)"); ax.grid(alpha=0.3, axis="x")
-    ax.set_title("R4.2: flap gain, strip theory with XFOIL ΔCl (Re 70k, α 4°, Ncrit 5) and BEM induction vs CFD and bounds", fontsize=10.5)
+    ax.set_title("R4.2: flap gain, strip theory with XFOIL ΔCl (Re 70k, α 4°, Ncrit 5) and BEM induction vs CFD and bounds")
     fig.text(0.99, 0.006, "blue = CFD (coarse mesh, Ansys Student licence); green = model; orange = hand calc; grey = assumed",
-             ha="right", fontsize=6.5, style="italic")
+             ha="right", fontsize="x-small", style="italic")
     fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(os.path.join(FIG, "R4_strip_gain.png"), dpi=300); plt.close(fig)
 
     # ---- R4.3 dynamics
@@ -258,12 +264,12 @@ def main():
     Fi = pd.DataFrame(fits); Fi.to_csv(os.path.join(DAT, "R4_leadlag_fits.csv"), index=False)
     print(Fi.round(5).to_string())
 
-    fig, ax = plt.subplots(2, 1, figsize=(12, 8), sharex=True)
+    fig, ax = plt.subplots(2, 1, figsize=hs.fs(12, 8), sharex=True)
     for lab, ls in (("D7", "-"), ("rig", "--")):
         b = B[B.condition == lab]
-        ax[0].semilogx(b.f_Hz, b.col_mag_Nm_deg, ls, color="#1f5fa8", label="collective, %s (model)" % lab)
-        ax[0].semilogx(b.f_Hz, b.cyc_mag_Nm_deg, ls, color="#c0392b", label="cyclic, %s (model)" % lab)
-        ax[1].semilogx(b.f_Hz, b.col_phase_deg, ls, color="#1f5fa8"); ax[1].semilogx(b.f_Hz, b.cyc_phase_deg, ls, color="#c0392b")
+        ax[0].semilogx(b.f_Hz, b.col_mag_Nm_deg, ls, color="#0072B2", label="collective, %s (model)" % lab)
+        ax[0].semilogx(b.f_Hz, b.cyc_mag_Nm_deg, ls, color="#D55E00", label="cyclic, %s (model)" % lab)
+        ax[1].semilogx(b.f_Hz, b.col_phase_deg, ls, color="#0072B2"); ax[1].semilogx(b.f_Hz, b.cyc_phase_deg, ls, color="#D55E00")
     ax[0].plot(8.84, CFD["oneP_gain"], "k*", ms=12, label="CFD C2-2 1P (collective), 0.0457")
     ax[0].plot(0.1, CFD["steady_slope"], "ks", ms=7, label="CFD Case 1 steady slope 0.0354")
     ax[0].plot(0.1, CFD["Kss"], "k^", ms=7, label="CFD C2-1 lead-lag K_ss 0.0295")
@@ -272,12 +278,12 @@ def main():
         for x, t in ((8.84, "1P D7 8.84 Hz"), (5.87, "1P rig 5.87 Hz")):
             a.axvline(x, color="k", lw=0.6, ls=":")
         a.grid(alpha=0.3, which="both")
-    ax[0].text(8.9, ax[0].get_ylim()[0], " 1P D7", fontsize=8); ax[0].text(5.9, ax[0].get_ylim()[0], " 1P rig", fontsize=8)
+    ax[0].text(8.9, ax[0].get_ylim()[0], " 1P D7", fontsize="small"); ax[0].text(5.9, ax[0].get_ylim()[0], " 1P rig", fontsize="small")
     ax[0].set_ylabel("|M_oop / δ|, N·m/deg (1 blade, r0 0.060 m)"); ax[1].set_ylabel("phase, deg"); ax[1].set_xlabel("frequency in the rotating frame, Hz")
-    ax[0].legend(fontsize=8, ncol=2)
-    fig.suptitle("R4.3: flap → root M_oop, strip theory + Pitt–Peters inflow + Theodorsen (model), collective vs cyclic, D7 and rig", fontsize=11)
+    ax[0].legend(fontsize="small", ncol=2)
+    fig.suptitle("R4.3: flap → root M_oop, strip theory + Pitt–Peters inflow + Theodorsen (model), collective vs cyclic, D7 and rig")
     fig.text(0.99, 0.006, "model = BEM D7 state (Ncrit-5 polars) + XFOIL flapped ΔCl (α 4°, Ncrit 5, existing results) + Pitt–Peters "
-             "(axial, χ = 0) + Theodorsen; CFD points: coarse mesh, Ansys Student licence", ha="right", fontsize=6.5, style="italic")
+             "(axial, χ = 0) + Theodorsen; CFD points: coarse mesh, Ansys Student licence", ha="right", fontsize="x-small", style="italic")
     fig.tight_layout(rect=(0, 0.02, 1, 0.96)); fig.savefig(os.path.join(FIG, "R4_bode_collective_cyclic.png"), dpi=300); plt.close(fig)
 
 

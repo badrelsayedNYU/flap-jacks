@@ -22,6 +22,14 @@ import os
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import sys  # noqa: E402
+from pathlib import Path  # noqa: E402
+sys.path.insert(0, next(str(p / "plot_style") for p in Path(__file__).resolve().parents
+                        if (p / "plot_style").is_dir()))
+import house_style as hs  # noqa: E402
+hs.use("web")
+plt.rcParams["figure.constrained_layout.use"] = False  # layout done below with tight_layout
+plt.rcParams["font.family"] = ["Arial", "DejaVu Sans"]  # DejaVu supplies the triangle glyph Arial lacks
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
@@ -34,7 +42,6 @@ BETA, BSTAR = 0.0828, 0.09
 R_TIP, HUB_Z, R_HUB = 0.630, 0.90, 0.130
 ST = pd.read_csv(ROOT + r"\inputs\FlapJacks_blade_stations_from_qpr.csv")
 RADII = (0.35, 0.516, 0.60)
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
 
 
 def mack(tu):
@@ -91,28 +98,28 @@ def main():
                   dict(quantity="CFD inlet length scale (Tu 0.5 %, ratio 5)", value_m=np.sqrt(k0) / (0.09 ** 0.25 * w0),
                        source="hand calc")]).to_csv(os.path.join(DAT, "R3_length_scales.csv"), index=False)
 
-    fig, ax = plt.subplots(1, 2, figsize=(14, 5.2))
+    fig, ax = plt.subplots(1, 2, figsize=hs.fs(14, 5.2))
     ax[0].plot(dec.z_m, dec.Tu_V_pct, "k-", lw=1.5, label="hand calc: SST freestream decay")
     for r0, ls in zip(RADII, ("-", "--", ":")):
         u = U[(U.run == "C1-1") & (U.r_m == r0)]
-        ax[0].plot(u.z_m, u.Tu_V_pct, "o" + ls, color="#1f5fa8", ms=4, lw=0.8, label="CFD C1-1, r = %.3f m" % r0)
+        ax[0].plot(u.z_m, u.Tu_V_pct, "o" + ls, color="#0072B2", ms=4, lw=0.8, label="CFD C1-1, r = %.3f m" % r0)
     ax[0].set_xlabel("z, m (inlet −2.52 m, rotor ≈ 0)"); ax[0].set_ylabel("Tu = √(2k/3)/V, %"); ax[0].grid(alpha=0.3)
-    ax[0].legend(fontsize=8); ax[0].set_title("CFD inflow (Cases 1 and 2): decay from the inlet", fontsize=10)
+    ax[0].legend(fontsize="small"); ax[0].set_title("CFD inflow (Cases 1 and 2): decay from the inlet")
     tu = np.logspace(-4.3, -1.0, 200)
     ax[1].semilogx(100 * tu, mack(tu), "k-", label="Mack: N = −8.43 − 2.4 ln Tu")
-    ax[1].axvspan(0.07, 3.0, color="#2ca02c", alpha=0.08, label="validity ≈ 0.07–3 %")
+    ax[1].axvspan(0.07, 3.0, color="#009E73", alpha=0.08, label="validity ≈ 0.07–3 %")
     for _, rr in T.iterrows():
-        col = "#1f5fa8" if rr.case.startswith("CFD") else "#c0392b"
+        col = "#0072B2" if rr.case.startswith("CFD") else "#D55E00"
         mk = {0.35: "o", 0.516: "s", 0.60: "^"}[rr.r_m]
         ax[1].plot(rr.Tu_W_pct, rr.Ncrit_Mack, mk, color=col, ms=6, mfc="none" if "hand" in rr.case or "20 %" in rr.case else col)
-    ax[1].plot([], [], "o", color="#1f5fa8", label="CFD inflow (filled: Fluent; open: hand calc)")
-    ax[1].plot([], [], "o", color="#c0392b", label="rig 3.32 m/s (filled: TI 10.4 %; open: 11.9 %)")
+    ax[1].plot([], [], "o", color="#0072B2", label="CFD inflow (filled: Fluent; open: hand calc)")
+    ax[1].plot([], [], "o", color="#D55E00", label="rig 3.32 m/s (filled: TI 10.4 %; open: 11.9 %)")
     ax[1].plot([], [], "ko", mfc="none", label="○ r 0.35 · □ r 0.516 · △ r 0.60")
-    ax[1].set_xlabel("Tu relative to W, %"); ax[1].set_ylabel("N_crit (e^N)"); ax[1].grid(alpha=0.3, which="both"); ax[1].legend(fontsize=7.5)
-    ax[1].set_title("Tu seen by the blade and Mack's N_crit", fontsize=10)
-    fig.suptitle("R3: inflow turbulence, CFD (Tu 0.5 % inlet) vs fan-wall rig (Case 5 TI at the rotor plane, TSR 7)", fontsize=11)
+    ax[1].set_xlabel("Tu relative to W, %"); ax[1].set_ylabel("N_crit (e^N)"); ax[1].grid(alpha=0.3, which="both"); ax[1].legend(fontsize="small")
+    ax[1].set_title("Tu seen by the blade and Mack's N_crit")
+    fig.suptitle("R3: inflow turbulence, CFD (Tu 0.5 % inlet) vs fan-wall rig (Case 5 TI at the rotor plane, TSR 7)")
     fig.text(0.99, 0.006, "CFD = Fluent export of C1-1 (coarse mesh, Ansys Student licence) and Case 5 TI (RANS, fan-exit TI assumed); "
-             "hand calc = SST decay ODE, W geometric, Mack correlation", ha="right", fontsize=6.5, style="italic")
+             "hand calc = SST decay ODE, W geometric, Mack correlation", ha="right", fontsize="x-small", style="italic")
     fig.tight_layout(rect=(0, 0.03, 1, 0.95)); fig.savefig(os.path.join(FIG, "R3_inflow_turbulence.png"), dpi=300); plt.close(fig)
 
 

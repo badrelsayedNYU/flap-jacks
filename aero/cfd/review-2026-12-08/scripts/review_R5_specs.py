@@ -33,6 +33,12 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from pathlib import Path  # noqa: E402
+sys.path.insert(0, next(str(p / "plot_style") for p in Path(__file__).resolve().parents
+                        if (p / "plot_style").is_dir()))
+import house_style as hs  # noqa: E402
+hs.use("web")
+plt.rcParams["figure.constrained_layout.use"] = False  # layout done below with tight_layout
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
@@ -48,7 +54,6 @@ RHO, NU, V, TSR = 1.225, 1.5e-5, 5.0, 7.0
 FLAP = (0.460, 0.572)
 XP = 0.3026                       # pitch axis x/c (case1_deliverables)
 CFD_DP = {10.0: -9.084, -10.0: -22.949}
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
 
 
 FLAP_POL = ROOT + r"\results\review\R4_plant\data\R4_xfoil_flap_polars.csv"
@@ -179,23 +184,23 @@ def main():
     print(TW.drop(columns=["source"]).round(5).to_string())
 
     # ---- figure
-    fig, ax = plt.subplots(1, 2, figsize=(13, 5))
+    fig, ax = plt.subplots(1, 2, figsize=hs.fs(13, 5))
     x = np.arange(2); w = 0.35
-    ax[0].bar(x - w / 2, 1000 * TO.dT_CFD_Nm.abs(), w, color="#1f5fa8", label="CFD |ΔT| at the root")
-    ax[0].bar(x + w / 2, 1000 * TO.dT_strip_XFOIL_Nm.abs(), w, color="#ff7f0e", label="strip theory, XFOIL ΔCm, ΔCl (check)")
+    ax[0].bar(x - w / 2, 1000 * TO.dT_CFD_Nm.abs(), w, color="#0072B2", label="CFD |ΔT| at the root")
+    ax[0].bar(x + w / 2, 1000 * TO.dT_strip_XFOIL_Nm.abs(), w, color="#E69F00", label="strip theory, XFOIL ΔCm, ΔCl (check)")
     ax[0].axhline(1000 * 0.1 * abs(T0), color="k", ls="--", lw=1, label="current spec: 10 %% of baseline = %.2f mN·m" % (100 * abs(T0)))
     ax[0].set_xticks(x); ax[0].set_xticklabels(["flap +10° (C1-2)", "flap −10° (C1-3)"])
-    ax[0].set_ylabel("|Δ torsion| about the pitch axis, mN·m"); ax[0].set_ylim(0, 8); ax[0].grid(alpha=0.3, axis="y"); ax[0].legend(fontsize=8)
-    ax[0].set_title("torsion change at ±10° flap, D7", fontsize=10)
-    ax[1].plot(PW.flap_deg, PW.dCp_BEM_pct, "o-", color="#ff7f0e", label="BEM + XFOIL 6.99 flapped polars (Ncrit 5)")
-    ax[1].plot([10, -10], [CFD_DP[10.0], CFD_DP[-10.0]], "s", ms=8, color="#1f5fa8", label="CFD (C1-2, C1-3)")
-    ax[1].axhspan(-5, 0, color="#2ca02c", alpha=0.1, label="spec: power loss ≤ 5 %")
+    ax[0].set_ylabel("|Δ torsion| about the pitch axis, mN·m"); ax[0].set_ylim(0, 8); ax[0].grid(alpha=0.3, axis="y"); ax[0].legend(fontsize="small")
+    ax[0].set_title("torsion change at ±10° flap, D7")
+    ax[1].plot(PW.flap_deg, PW.dCp_BEM_pct, "o-", color="#E69F00", label="BEM + XFOIL 6.99 flapped polars (Ncrit 5)")
+    ax[1].plot([10, -10], [CFD_DP[10.0], CFD_DP[-10.0]], "s", ms=8, color="#0072B2", label="CFD (C1-2, C1-3)")
+    ax[1].axhspan(-5, 0, color="#009E73", alpha=0.1, label="spec: power loss ≤ 5 %")
     ax[1].axhline(0, color="k", lw=0.6)
     ax[1].set_xlabel("flap angle δ, deg (+ = trailing edge to pressure side)"); ax[1].set_ylabel("ΔCp, % of δ = 0")
-    ax[1].grid(alpha=0.3); ax[1].legend(fontsize=8); ax[1].set_title("power change with the flap, D7", fontsize=10)
-    fig.suptitle("R5: torsion and power with the flap in absolute terms", fontsize=11)
+    ax[1].grid(alpha=0.3); ax[1].legend(fontsize="small"); ax[1].set_title("power change with the flap, D7")
+    fig.suptitle("R5: torsion and power with the flap in absolute terms")
     fig.text(0.99, 0.006, "CFD Case 1 (coarse mesh, Ansys Student licence); BEM with Ncrit-5 polars; flap span "
-             "replaced by XFOIL 6.99 flapped polars (Ncrit 5, Re 50k/70k, alpha-dependent)", ha="right", fontsize=6.5, style="italic")
+             "replaced by XFOIL 6.99 flapped polars (Ncrit 5, Re 50k/70k, alpha-dependent)", ha="right", fontsize="x-small", style="italic")
     fig.tight_layout(rect=(0, 0.03, 1, 0.95)); fig.savefig(os.path.join(FIG, "R5_torsion_power.png"), dpi=300); plt.close(fig)
 
 

@@ -16,6 +16,12 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from pathlib import Path  # noqa: E402
+sys.path.insert(0, next(str(p / "plot_style") for p in Path(__file__).resolve().parents
+                        if (p / "plot_style").is_dir()))
+import house_style as hs  # noqa: E402
+hs.use("web")
+plt.rcParams["figure.constrained_layout.use"] = False  # layout done below with tight_layout
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
@@ -24,7 +30,6 @@ import post_case5 as P  # noqa: E402
 
 C5 = r"C:\FlapJacks_CFD\case5\runs"
 OUT = r"C:\FlapJacks_CFD\results\review\R6_rig"
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
 
 
 def main():
@@ -46,20 +51,20 @@ def main():
     S = pd.DataFrame(rows); S.to_csv(os.path.join(OUT, "data", "R6_C5-d_summary.csv"), index=False)
     pd.set_option("display.width", 250); print(S.drop(columns=["source"]).round(3).to_string())
 
-    fig, ax = plt.subplots(1, 2, figsize=(12, 5.2))
+    fig, ax = plt.subplots(1, 2, figsize=hs.fs(12, 5.2))
     for a_, rid in zip(ax, ("C5-b-hi", "C5-d")):
         st = st_keep[(rid, 0.90, "1.5 m")]
-        tc = a_.tricontourf(st["y"], st["z"], st["u"], levels=np.linspace(0, 4.5, 19), cmap="viridis")
+        tc = a_.tricontourf(st["y"], st["z"], st["u"], levels=np.linspace(0, 4.5, 19), cmap="magma")
         a_.add_patch(plt.Circle((0, 0.90), 0.63, fill=False, color="w", lw=1.5))
         a_.set_aspect("equal"); a_.set_xlim(-1.4, 1.4); a_.set_ylim(0, 2.3)
         a_.set_xlabel("y, m"); a_.set_ylabel("z, m")
-        a_.set_title("%s (%s), 1.5 m: disc mean %.2f m/s, core %.2f m" % (rid, "3×3" if rid == "C5-b-hi" else "4×4", st["U"], st["core_d"]),
-                     fontsize=9.5)
+        a_.set_title("%s (%s), 1.5 m:\ndisc mean %.2f m/s, core %.2f m" % (rid, "3×3" if rid == "C5-b-hi" else "4×4", st["U"], st["core_d"]),
+                     fontsize="medium")
     fig.colorbar(tc, ax=ax, label="u, m/s", shrink=0.85)
     fig.suptitle("R6 / C5-d: rotor-plane axial velocity, 3×3 vs 4×4 fan wall at 1730 CFM per fan (white = rotor disc, hub 0.90 m)",
-                 fontsize=10.5)
+                 fontsize="medium")
     fig.text(0.01, 0.01, "CFD (k-ω SST RANS), coarse mesh, Ansys Student licence; same flow per fan in both (not a fan-curve match "
-             "for 4×4)", fontsize=6.5, style="italic")
+             "for 4×4)", fontsize="x-small", style="italic")
     fig.savefig(os.path.join(OUT, "figures", "R6_C5-d_rotor_plane.png"), dpi=300); plt.close(fig)
 
 

@@ -23,6 +23,12 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from pathlib import Path  # noqa: E402
+sys.path.insert(0, next(str(p / "plot_style") for p in Path(__file__).resolve().parents
+                        if (p / "plot_style").is_dir()))
+import house_style as hs  # noqa: E402
+hs.use("web")
+plt.rcParams["figure.constrained_layout.use"] = False  # layout done below with tight_layout
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
@@ -40,7 +46,6 @@ RADII = (0.35, 0.516, 0.60)
 
 def main():
     os.makedirs(FIG, exist_ok=True); os.makedirs(DAT, exist_ok=True)
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
     Mb = pd.read_csv(os.path.join(rb.DAT, "R1_bubble_metrics.csv"))
     MT = pd.read_csv(ROOT + r"\results\course\Case1_steady_rotor\data\C1_mesh_trend.csv")
     rows, prof = [], {}
@@ -76,24 +81,24 @@ def main():
     pd.set_option("display.width", 250); print(T.drop(columns=["source", "guidance_suction_cells_sep_induced", "guidance_expansion"]).round(4).to_string())
     print(MT.round(4).to_string())
 
-    fig, ax = plt.subplots(1, 2, figsize=(14, 5))
-    cols = {"M1": "#7f7f7f", "M2": "#1f5fa8", "M3": "#17becf"}
+    fig, ax = plt.subplots(1, 2, figsize=hs.fs(14, 5))
+    cols = {"M1": "#7f7f7f", "M2": "#0072B2", "M3": "#56B4E9"}
     for m in MESH:
         xm, dx = prof[(m, 0.516)]
         ax[0].semilogy(xm, dx, "o-", ms=3, color=cols[m], label="%s (%s cells)" % (m, format(CELLS[m], ",")))
         t = T[T.mesh == m]
         ax[1].plot(t.r_m, t.n_suction_chordwise, "o-", color=cols[m], label=m)
     mb = Mb[(Mb.run == "C1-1") & (Mb.r_m == 0.516)].iloc[0]
-    ax[0].axvspan(mb.x_sep, mb.x_reatt, color="#c0392b", alpha=0.1, label="C1-1 (M2) reversed-shear region")
+    ax[0].axvspan(mb.x_sep, mb.x_reatt, color="#D55E00", alpha=0.1, label="C1-1 (M2) reversed-shear region")
     ax[0].set_xlabel("x/c"); ax[0].set_ylabel("suction-side chordwise cell size Δx/c"); ax[0].grid(alpha=0.3, which="both")
-    ax[0].legend(fontsize=8); ax[0].set_title("r = 0.516 m: suction-side first-layer cell spacing", fontsize=10)
-    ax[1].axhspan(100, 150, color="#2ca02c", alpha=0.12, label="Ansys guidance, separation-induced\ntransition: 100–150 per side")
-    ax[1].axhspan(75, 100, color="#2ca02c", alpha=0.05, label="flat plate: 75–100 nodes")
+    ax[0].legend(fontsize="small"); ax[0].set_title("r = 0.516 m: suction-side first-layer cell spacing")
+    ax[1].axhspan(100, 150, color="#009E73", alpha=0.12, label="Ansys guidance, separation-induced\ntransition: 100–150 per side")
+    ax[1].axhspan(75, 100, color="#009E73", alpha=0.05, label="flat plate: 75–100 nodes")
     ax[1].set_ylim(0, 160); ax[1].set_xlabel("r, m"); ax[1].set_ylabel("suction-side cells along the chord")
-    ax[1].grid(alpha=0.3); ax[1].legend(fontsize=8); ax[1].set_title("chordwise cell count vs the Transition SST guidance", fontsize=10)
-    fig.suptitle("R2.3: chordwise resolution of M1 / M2 / M3 (cut by the planes y = 0.35 / 0.516 / 0.60 m; first prism 8 µm, rate 1.2, 15 layers)", fontsize=11)
+    ax[1].grid(alpha=0.3); ax[1].legend(fontsize="small"); ax[1].set_title("chordwise cell count vs the Transition SST guidance")
+    fig.suptitle("R2.3: chordwise resolution of M1 / M2 / M3 (cut by the planes y = 0.35 / 0.516 / 0.60 m; first prism 8 µm, rate 1.2, 15 layers)")
     fig.text(0.99, 0.006, "CFD mesh, read-only Fluent export of C1-1-M1/M2/M3 · coarse mesh, Ansys Student licence · guidance: Ansys "
-             "Fluent Theory Guide 4.7.3 Mesh Requirements (Transition SST)", ha="right", fontsize=6.5, style="italic")
+             "Fluent Theory Guide 4.7.3 Mesh Requirements (Transition SST)", ha="right", fontsize="x-small", style="italic")
     fig.tight_layout(rect=(0, 0.03, 1, 0.95)); fig.savefig(os.path.join(FIG, "R2_mesh_resolution.png"), dpi=300); plt.close(fig)
 
 
