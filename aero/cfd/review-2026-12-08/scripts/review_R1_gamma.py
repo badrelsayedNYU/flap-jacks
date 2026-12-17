@@ -27,6 +27,12 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from pathlib import Path  # noqa: E402
+sys.path.insert(0, next(str(p / "plot_style") for p in Path(__file__).resolve().parents
+                        if (p / "plot_style").is_dir()))
+import house_style as hs  # noqa: E402
+hs.use("web")
+plt.rcParams["figure.constrained_layout.use"] = False  # layout done below with tight_layout
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from scipy.spatial import cKDTree  # noqa: E402
@@ -58,10 +64,9 @@ def tie(R, d, r0):
 
 
 def main():
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
     R1 = rb.load("C1-1-M2"); R6 = rb.load("C1-6")
     M = pd.read_csv(os.path.join(rb.DAT, "R1_bubble_metrics.csv"))
-    fig, ax = plt.subplots(4, 3, figsize=(16, 12.5), sharex=True)
+    fig, ax = plt.subplots(4, 3, figsize=hs.fs(16, 12.5), sharex=True)
     bins = np.linspace(0, 1, 41); xm = 0.5 * (bins[1:] + bins[:-1])
     for j, r0 in enumerate(RADII):
         W = np.hypot(V, OM * r0)
@@ -86,7 +91,7 @@ def main():
         print("r=%.3f: gamma_wall LE-0.3c median %.3f; first x/c with gamma_wall>0.5: %s; Tu_local/W C1-1 %.4f C1-6 %.4f"
               % (r0, g[g.x_over_c < 0.3].gamma_wall.median(), on, G.Tu_local_W_C1_1.median(), G.Tu_local_W_C1_6.median()))
         print(G[["x_over_c", "gamma_wall", "gamma_inner", "mut_ratio_inner_C1_1", "mut_ratio_inner_C1_6", "n_cells"]].round(3).to_string())
-        for name, col in (("C1-1", "#1f5fa8"), ("C1-6", "#c0392b")):
+        for name, col in (("C1-1", "#0072B2"), ("C1-6", "#D55E00")):
             t = pd.read_csv(os.path.join(rb.DAT, "R1_section_%s_r%03d.csv" % (name, round(r0 * 1000)))).dropna(subset=["Cp_suction"])
             ax[0, j].plot(t.x_over_c, t.Cp_suction, "-", color=col, label=rb.LABEL[name] + ", suction")
             ax[1, j].plot(t.x_over_c, t.Cf_c_suction * 1e3, ".-", color=col, ms=3, label=rb.LABEL[name])
@@ -95,27 +100,27 @@ def main():
                 for xx, ls in ((mm.x_sep, "--"), (mm.x_reatt, "-.")):
                     if np.isfinite(xx):
                         a.axvline(xx, color=col, lw=0.7, ls=ls)
-        ax[2, j].plot(g.x_over_c, g.gamma_wall, "o-", color="#2ca02c", ms=3, label="γ, first cells (d < 0.1 mm), C1-1")
-        gi = G.dropna(subset=["gamma_inner"]); ax[2, j].plot(gi.x_over_c, gi.gamma_inner, "s--", color="#17becf", ms=3, label="γ max for d < 0.3 mm, C1-1")
-        m1 = G.dropna(subset=["mut_ratio_inner_C1_1"]); ax[3, j].semilogy(m1.x_over_c, m1.mut_ratio_inner_C1_1.clip(lower=1e-4), "o-", color="#1f5fa8", ms=3, label="C1-1 Transition SST")
-        m6 = G.dropna(subset=["mut_ratio_inner_C1_6"]); ax[3, j].semilogy(m6.x_over_c, m6.mut_ratio_inner_C1_6.clip(lower=1e-4), "o-", color="#c0392b", ms=3, label="C1-6 SST")
+        ax[2, j].plot(g.x_over_c, g.gamma_wall, "o-", color="#009E73", ms=3, label="γ, first cells (d < 0.1 mm), C1-1")
+        gi = G.dropna(subset=["gamma_inner"]); ax[2, j].plot(gi.x_over_c, gi.gamma_inner, "s--", color="#56B4E9", ms=3, label="γ max for d < 0.3 mm, C1-1")
+        m1 = G.dropna(subset=["mut_ratio_inner_C1_1"]); ax[3, j].semilogy(m1.x_over_c, m1.mut_ratio_inner_C1_1.clip(lower=1e-4), "o-", color="#0072B2", ms=3, label="C1-1 Transition SST")
+        m6 = G.dropna(subset=["mut_ratio_inner_C1_6"]); ax[3, j].semilogy(m6.x_over_c, m6.mut_ratio_inner_C1_6.clip(lower=1e-4), "o-", color="#D55E00", ms=3, label="C1-6 SST")
         ax[3, j].set_ylim(1e-4, 30); ax[3, j].set_xlabel("x/c")
         ax[0, j].invert_yaxis(); ax[0, j].set_title("r = %.3f m" % r0)
         ax[1, j].axhline(0, color="k", lw=0.6); ax[2, j].set_ylim(-0.02, 1.05)
         for a in ax[:, j]:
-            a.axvline(rb.G["xc_hinge"], color="orange", lw=0.8, ls=":"); a.grid(alpha=0.3)
+            a.axvline(rb.G["xc_hinge"], color="#E69F00", lw=0.8, ls=":"); a.grid(alpha=0.3)
     ax[0, 0].set_ylabel("suction-side Cp"); ax[1, 0].set_ylabel("chordwise Cf × 10³"); ax[2, 0].set_ylabel("intermittency γ (C1-1)"); ax[3, 0].set_ylabel("max μt/μ, d < 0.3 mm")
     for a in ax[:, 0]:
-        a.legend(fontsize=7, loc="best")
+        a.legend(fontsize="x-small", loc="best")
     fig.suptitle("R1: suction side, C1-1 (Transition SST) vs C1-6 (SST): Cp, chordwise skin friction and the C1-1 intermittency "
-                 "near the wall · dashed = separation, dash-dot = reattachment (Cf sign) · dotted = hinge", fontsize=10.5)
-    fig.text(0.99, 0.006, NOTE, ha="right", fontsize=6.5, style="italic")
+                 "near the wall · dashed = separation, dash-dot = reattachment (Cf sign) · dotted = hinge")
+    fig.text(0.99, 0.006, NOTE, ha="right", fontsize="x-small", style="italic")
     fig.tight_layout(rect=(0, 0.02, 1, 0.96)); fig.savefig(os.path.join(rb.FIG, "R1_gamma_cp_cf.png"), dpi=300); plt.close(fig)
 
     # upstream Tu (R3.1)
     rows = []
-    fig, ax = plt.subplots(1, 2, figsize=(13, 4.8))
-    for run, col in (("C1-1", "#1f5fa8"), ("C1-6", "#c0392b")):
+    fig, ax = plt.subplots(1, 2, figsize=hs.fs(13, 4.8))
+    for run, col in (("C1-1", "#0072B2"), ("C1-6", "#D55E00")):
         for r0, ls in zip(RADII, ("-", "--", ":")):
             d = plane(run, r0); W = np.hypot(V, OM * r0)
             u = d[(d["x-coordinate"].abs() < 0.05) & (d["z-coordinate"] < -0.005)].sort_values("z-coordinate")
@@ -132,10 +137,10 @@ def main():
     print(T.round(5).to_string())
     for a, lab in zip(ax, ("Tu = √(2k/3) / V,  %", "Tu = √(2k/3) / W (blade-relative),  %")):
         a.set_xlabel("z, m (inlet at −2.52 m; blade at z ≈ 0)"); a.set_ylabel(lab); a.grid(alpha=0.3); a.set_yscale("log")
-    ax[0].axhline(0.5, color="k", lw=0.6, ls=":"); ax[0].text(-2.4, 0.52, "inlet setting 0.5 %", fontsize=8)
-    ax[0].legend(fontsize=7, ncol=2)
-    fig.suptitle("R3.1: freestream turbulence decay upstream of the rotor, |x| < 0.05 m on the planes y = 0.35 / 0.516 / 0.60 m", fontsize=11)
-    fig.text(0.99, 0.006, NOTE, ha="right", fontsize=6.5, style="italic")
+    ax[0].axhline(0.5, color="k", lw=0.6, ls=":"); ax[0].text(-2.4, 0.52, "inlet setting 0.5 %", fontsize="small")
+    ax[0].legend(fontsize="x-small", ncol=2)
+    fig.suptitle("R3.1: freestream turbulence decay upstream of the rotor, |x| < 0.05 m on the planes y = 0.35 / 0.516 / 0.60 m")
+    fig.text(0.99, 0.006, NOTE, ha="right", fontsize="x-small", style="italic")
     fig.tight_layout(rect=(0, 0.03, 1, 0.95)); fig.savefig(os.path.join(rb.FIG, "R1_upstream_Tu.png"), dpi=300); plt.close(fig)
 
 

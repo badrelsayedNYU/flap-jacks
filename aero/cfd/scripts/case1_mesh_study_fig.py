@@ -15,6 +15,13 @@ import os
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import sys  # noqa: E402
+from pathlib import Path  # noqa: E402
+sys.path.insert(0, next(str(p / "plot_style") for p in Path(__file__).resolve().parents
+                        if (p / "plot_style").is_dir()))
+import house_style as hs  # noqa: E402
+hs.use("web")
+plt.rcParams["figure.constrained_layout.use"] = False  # layout done below with tight_layout
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
@@ -25,7 +32,6 @@ BEM_SPAN = ROOT + r"\case1\bem_rerun\bem_V5_p0_hub130_span_TSR7.csv"
 BEM_CP, BEM_CT = 0.39049, 0.82643
 RHO, V, RPM = 1.225, 5.0, 530.5
 NOTE = "coarse mesh, Ansys Student licence"
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
 
 
 def bem_span():
@@ -66,25 +72,25 @@ def main():
     t.to_csv(OUTD + r"\data\C1_mesh_study.csv", index=False)
     print(t.round(4).to_string())
 
-    fig, ax = plt.subplots(1, 2, figsize=(11, 4.6))
+    fig, ax = plt.subplots(1, 2, figsize=hs.fs(11, 4.6))
     for k, (q, bem) in enumerate((("Cp", BEM_CP), ("Ct", BEM_CT))):
         x = t.cells.values / 1e3
         y = t["%s_CFD" % q].values
         err = [y - t["%s_min" % q].values, t["%s_max" % q].values - y]
-        ax[k].errorbar(x, y, yerr=err, fmt="o-", color="#1f5fa8", capsize=4, label="%s (CFD, mean of last %d it)" % (q, a.avg_last))
+        ax[k].errorbar(x, y, yerr=err, fmt="o-", color="#0072B2", capsize=4, label="%s (CFD, mean of last %d it)" % (q, a.avg_last))
         for xi, yi, rn in zip(x, y, t.run):
-            ax[k].annotate(rn.split("-")[-1], (xi, yi), textcoords="offset points", xytext=(6, 6), fontsize=9)
-        ax[k].axhline(bem, color="#c0392b", ls="--", label="%s (BEM) = %.3f" % (q, bem))
-        ax[k].axhspan(0.75 * bem, 1.25 * bem, color="#c0392b", alpha=0.08, label="BEM ± 25 %")
+            ax[k].annotate(rn.split("-")[-1], (xi, yi), textcoords="offset points", xytext=(6, 6), fontsize="small")
+        ax[k].axhline(bem, color="#D55E00", ls="--", label="%s (BEM) = %.3f" % (q, bem))
+        ax[k].axhspan(0.75 * bem, 1.25 * bem, color="#D55E00", alpha=0.08, label="BEM ± 25 %")
         ax[k].set_xlabel("cells (thousands)"); ax[k].set_ylabel(q)
         ax[k].set_title("%s vs mesh, TSR 7, V 5 m/s, 530.5 rpm, flap 0°" % q)
-        ax[k].grid(alpha=0.3); ax[k].legend(fontsize=8, loc="best")
-    fig.text(0.99, 0.01, NOTE, ha="right", fontsize=8, style="italic")
+        ax[k].grid(alpha=0.3); ax[k].legend(fontsize="small", loc="best")
+    fig.text(0.99, 0.01, NOTE, ha="right", fontsize="small", style="italic")
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     fig.savefig(OUTD + r"\figures\C1_mesh_study.png", dpi=300)
 
     r, ft, fn = bem_span()
-    fig, ax = plt.subplots(1, 2, figsize=(11, 4.6))
+    fig, ax = plt.subplots(1, 2, figsize=hs.fs(11, 4.6))
     ax[0].plot(r, ft, "k--", label="BEM"); ax[1].plot(r, fn, "k--", label="BEM")
     for run, col in zip(t.run, ("#9ecae1", "#3182bd", "#08519c")):
         f = OUTD + r"\data\C1_spanwise_%s.csv" % run
@@ -93,10 +99,10 @@ def main():
             ax[0].plot(s.r_m, s.Ft_N_per_m, "o-", ms=3, color=col, label="CFD %s" % run.split("-")[-1])
             ax[1].plot(s.r_m, s.Fn_N_per_m, "o-", ms=3, color=col, label="CFD %s" % run.split("-")[-1])
     for k, lab in enumerate(("tangential force (N/m, + = driving)", "normal force (N/m, thrust direction)")):
-        ax[k].axvspan(0.460, 0.572, color="orange", alpha=0.12, label="flap span" if k == 0 else None)
-        ax[k].set_xlabel("r (m)"); ax[k].set_ylabel(lab); ax[k].grid(alpha=0.3); ax[k].legend(fontsize=8)
+        ax[k].axvspan(0.460, 0.572, color="#E69F00", alpha=0.12, label="flap span" if k == 0 else None)
+        ax[k].set_xlabel("r (m)"); ax[k].set_ylabel(lab); ax[k].grid(alpha=0.3); ax[k].legend(fontsize="small")
     ax[0].set_title("Spanwise tangential load per blade, TSR 7"); ax[1].set_title("Spanwise normal load per blade, TSR 7")
-    fig.text(0.99, 0.01, NOTE, ha="right", fontsize=8, style="italic")
+    fig.text(0.99, 0.01, NOTE, ha="right", fontsize="small", style="italic")
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     fig.savefig(OUTD + r"\figures\C1_spanwise_vs_BEM.png", dpi=300)
 

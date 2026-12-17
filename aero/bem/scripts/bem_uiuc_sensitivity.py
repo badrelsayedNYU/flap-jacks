@@ -19,6 +19,12 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from pathlib import Path  # noqa: E402
+sys.path.insert(0, next(str(p / "plot_style") for p in Path(__file__).resolve().parents
+                        if (p / "plot_style").is_dir()))
+import house_style as hs  # noqa: E402
+hs.use("web")
+plt.rcParams["figure.constrained_layout.use"] = False  # layout done below with tight_layout
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
@@ -32,7 +38,6 @@ BLADE = os.path.join(ROOT, "inputs", "FlapJacks_blade_stations_from_qpr.csv")
 N5 = sorted(glob.glob(os.path.join(ROOT, "xfoil", "2 - XFOIL polars", "sd7062_re*k.pol")))
 RHO, NU = 1.225, 1.5e-5
 TSRS = np.arange(3.0, 11.01, 0.5)
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
 
 
 def sweep(files_re, bl):
@@ -71,16 +76,16 @@ def main():
         q = out[np.isclose(out.TSR, t)].iloc[0]
         print("TSR %.0f: CFD %.3f/%.3f, BEM-XFOIL %.3f/%.3f, BEM-UIUC %.3f/%.3f" % (t, cp, ct, q.Cp_BEM_XFOIL, q.Ct_BEM_XFOIL, q.Cp_BEM_UIUC, q.Ct_BEM_UIUC))
 
-    fig, ax = plt.subplots(1, 2, figsize=(12, 4.6))
+    fig, ax = plt.subplots(1, 2, figsize=hs.fs(12, 4.6))
     for k, (a_, y) in enumerate(((ax[0], "Cp"), (ax[1], "Ct"))):
-        a_.plot(out.TSR, out["%s_BEM_XFOIL" % y], "-", color="#1f5fa8", label="BEM, XFOIL polars (Ncrit 5, 30k–85k)")
-        a_.plot(out.TSR, out["%s_BEM_UIUC" % y], "-", color="#c0392b", label="BEM, UIUC wind-tunnel polars (60k + 99k)")
+        a_.plot(out.TSR, out["%s_BEM_XFOIL" % y], "-", color="#0072B2", label="BEM, XFOIL polars (Ncrit 5, 30k–85k)")
+        a_.plot(out.TSR, out["%s_BEM_UIUC" % y], "-", color="#D55E00", label="BEM, UIUC wind-tunnel polars (60k + 99k)")
         a_.plot(cfd.TSR_BEM, cfd["%s_CFD" % y], "ks", ms=7, label="CFD Case 1 (coarse mesh, Student licence)")
-        a_.set_xlabel("TSR"); a_.set_ylabel(y); a_.grid(alpha=0.3); a_.legend(fontsize=7)
-    ax[0].axhline(0.30, color="g", ls=":", lw=0.8); ax[1].axhspan(0.692, 0.846, color="g", alpha=0.08)
-    fig.suptitle("BEM sensitivity to section data at D7: XFOIL vs UIUC wind-tunnel SD7062 polars (BEM)", fontsize=11)
+        a_.set_xlabel("TSR"); a_.set_ylabel(y); a_.grid(alpha=0.3); a_.legend(fontsize="x-small")
+    ax[0].axhline(0.30, color="#009E73", ls=":", lw=0.8); ax[1].axhspan(0.692, 0.846, color="#009E73", alpha=0.08)
+    fig.suptitle("BEM sensitivity to section data at D7: XFOIL vs UIUC wind-tunnel SD7062 polars (BEM)")
     fig.text(0.01, 0.01, "BEM flapjacks_bem.py, CFD blade, ρ 1.225, 5 m/s. UIUC Low-Speed Airfoil Tests Vol. 3 (Selig et al. 1996), "
-             "SD7062 (B) clean; 60k polar used below 60k.", fontsize=7, style="italic")
+             "SD7062 (B) clean; 60k polar used below 60k.", fontsize="x-small", style="italic")
     fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(os.path.join(RES, "figures", "bem_uiuc_sensitivity.png"), dpi=300)
     plt.close(fig)
 
