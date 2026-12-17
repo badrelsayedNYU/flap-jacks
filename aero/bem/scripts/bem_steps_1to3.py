@@ -24,6 +24,12 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from pathlib import Path  # noqa: E402
+sys.path.insert(0, next(str(p / "plot_style") for p in Path(__file__).resolve().parents
+                        if (p / "plot_style").is_dir()))
+import house_style as hs  # noqa: E402
+hs.use("web")
+plt.rcParams["figure.constrained_layout.use"] = False  # layout done below with tight_layout
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
@@ -40,7 +46,6 @@ RHO, NU, B, NEL = 1.225, 1.5e-5, 3, 60
 TSR_320 = 320 * 2 * np.pi / 60 * 0.63 / 3.3          # RIG controls point: 320 rpm at 3.3 m/s = TSR 6.397
 TSRS = np.sort(np.append(np.round(np.arange(3.0, 11.0 + 1e-9, 0.5), 2), TSR_320))
 CFD_HUB, TWIST_OFF = 0.130, 0.19
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
 
 
 def polarset(files, r, c):
@@ -116,9 +121,9 @@ def main():
         print(k + " RIG at TSR %.1f: rpm %.0f, Cp %.4f, Ct %.4f" % (t, t * 3.3 / 0.63 * 60 / (2 * np.pi),
               np.interp(t, rig.TSR, rig.Cp), np.interp(t, rig.TSR, rig.Ct)))
 
-    fig, ax = plt.subplots(1, 2, figsize=(13, 5))
-    styles = {"A": ("0.6", ":"), "B": ("#1f5fa8", "--"), "C": ("#e07b20", "--"), "D": ("#1f5fa8", "-."),
-              "E": ("#1f5fa8", "-"), "F": ("#e07b20", "-"), "H": ("#c0392b", "-")}
+    fig, ax = plt.subplots(1, 2, figsize=hs.fs(13, 5))
+    styles = {"A": ("0.6", ":"), "B": ("#0072B2", "--"), "C": ("#E69F00", "--"), "D": ("#0072B2", "-."),
+              "E": ("#0072B2", "-"), "F": ("#E69F00", "-"), "H": ("#D55E00", "-")}
     for name in S.case.unique():
         k = name[0]
         if k not in styles:
@@ -128,15 +133,15 @@ def main():
         ax[1].plot(s.TSR, s.Ct, color=col, ls=ls, lw=1.4, label=name)
     ax[0].plot(V.TSR, V.Cp_CFD, "ks", ms=7, label="CFD Case 1 (5 m/s; coarse mesh, Student licence)")
     ax[1].plot(V.TSR, V.Ct_CFD, "ks", ms=7, label="CFD Case 1")
-    ax[0].axhline(0.30, color="g", lw=0.8, ls=":"); ax[1].axhspan(0.692, 0.846, color="#e07b20", alpha=0.1)
+    ax[0].axhline(0.30, color="#009E73", lw=0.8, ls=":"); ax[1].axhspan(0.692, 0.846, color="#E69F00", alpha=0.1)
     ax[0].set_ylabel("Cp"); ax[1].set_ylabel("Ct")
     for a in ax:
         a.set_xlabel("TSR"); a.grid(alpha=0.3); a.set_xlim(3, 11)
-    ax[0].set_ylim(0, 0.5); ax[0].legend(fontsize=7, loc="lower center")
-    fig.suptitle("BEM steps 1–3: operating point, CFD blade and full polar set (BEM; CFD squares for reference)", fontsize=11)
+    ax[0].set_ylim(0, 0.5); ax[0].legend(fontsize="x-small", loc="lower center")
+    fig.suptitle("BEM steps 1–3: operating point, CFD blade and full polar set (BEM; CFD squares for reference)")
     fig.text(0.01, 0.01, "BEM: flapjacks_bem.py, 60 elements, Prandtl tip/hub loss, Buhl; ρ 1.225, ν 1.5e-5; polars XFOIL Ncrit 5 (H: Ncrit 1). "
              "CFD: Fluent Transition SST, coarse mesh, Ansys Student licence, ρ 1.225. Green = Cp target, band = NREL Ct.",
-             fontsize=7, style="italic")
+             fontsize="x-small", style="italic")
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     fig.savefig(os.path.join(RES, "figures", "bem_steps_1to3.png"), dpi=300); plt.close(fig)
 

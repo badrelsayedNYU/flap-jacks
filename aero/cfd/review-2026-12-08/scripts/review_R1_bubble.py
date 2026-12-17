@@ -33,6 +33,12 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from pathlib import Path  # noqa: E402
+sys.path.insert(0, next(str(p / "plot_style") for p in Path(__file__).resolve().parents
+                        if (p / "plot_style").is_dir()))
+import house_style as hs  # noqa: E402
+hs.use("web")
+plt.rcParams["figure.constrained_layout.use"] = False  # layout done below with tight_layout
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
@@ -55,7 +61,6 @@ LABEL = {"C1-1": "C1-1 Transition SST (M2)", "C1-6": "C1-6 k-ω SST, fully turbu
          "C1-1-M3": "C1-1 on M3"}
 NOTE = ("CFD · coarse mesh, Ansys Student licence · uniform axial inflow, Tu 0.5 %, no tilt/shear · hinge cove and "
         "flap-end gaps sealed (course-track deviation) · final-iteration face export, drawn in matplotlib")
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
 G = bg.R3
 ST = pd.read_csv(bg.INP + r"\FlapJacks_blade_stations_from_qpr.csv")
 E_S = pc.E_S; E_X = np.array([1.0, 0, 0]); E_N = np.cross(E_X, E_S); E_N /= np.linalg.norm(E_N); E_X = np.cross(E_S, E_N)
@@ -166,7 +171,7 @@ def reversed_fraction(R):
 
 
 def foot(fig):
-    fig.text(0.99, 0.006, NOTE, ha="right", fontsize=6.5, style="italic")
+    fig.text(0.99, 0.006, NOTE, ha="right", fontsize="x-small", style="italic")
 
 
 def main():
@@ -186,9 +191,9 @@ def main():
     print(M.round(3).to_string()); print(Fr.round(2).to_string())
 
     # 1) Cp and Cf_c overlay C1-1 vs C1-6 at five radii
-    fig, ax = plt.subplots(2, 5, figsize=(17, 7), sharex=True)
+    fig, ax = plt.subplots(2, 5, figsize=hs.fs(17, 7), sharex=True)
     for j, r0 in enumerate(RADII):
-        for name, col in (("C1-1", "#1f5fa8"), ("C1-6", "#c0392b")):
+        for name, col in (("C1-1", "#0072B2"), ("C1-6", "#D55E00")):
             t = data[name]["secs"][r0].dropna(subset=["Cp_suction", "Cp_pressure"])
             ax[0, j].plot(t.x_over_c, t.Cp_suction, "-", color=col, lw=1.4, label=LABEL[name] + ", suction")
             ax[0, j].plot(t.x_over_c, t.Cp_pressure, "--", color=col, lw=0.9, label=LABEL[name] + ", pressure")
@@ -197,43 +202,43 @@ def main():
             for xx, mk in ((mm.x_sep, "v"), (mm.x_reatt, "^")):
                 if np.isfinite(xx):
                     ax[1, j].plot(xx, 0, mk, color=col, ms=7)
-        ax[0, j].invert_yaxis(); ax[0, j].set_title("r = %.3f m" % r0, fontsize=10)
+        ax[0, j].invert_yaxis(); ax[0, j].set_title("r = %.3f m" % r0)
         ax[1, j].axhline(0, color="k", lw=0.6)
         for a in ax[:, j]:
-            a.axvline(G["xc_hinge"], color="orange", lw=0.8, ls=":"); a.grid(alpha=0.3)
+            a.axvline(G["xc_hinge"], color="#E69F00", lw=0.8, ls=":"); a.grid(alpha=0.3)
         ax[1, j].set_xlabel("x/c")
     ax[0, 0].set_ylabel("Cp = p / (½ρW²), W geometric"); ax[1, 0].set_ylabel("suction-side chordwise Cf × 10³")
-    ax[0, 0].legend(fontsize=7, loc="lower right"); ax[1, 0].legend(fontsize=7, loc="upper right")
+    ax[0, 0].legend(fontsize="x-small", loc="lower right"); ax[1, 0].legend(fontsize="x-small", loc="upper right")
     fig.suptitle("R1: section Cp and suction-side chordwise skin friction, C1-1 (Transition SST) vs C1-6 (fully "
                  "turbulent SST), D7 · ▼ separation, ▲ reattachment (Cf_c sign change) · dotted = hinge x/c 0.794",
-                 fontsize=11)
+                 fontsize="medium")
     foot(fig); fig.tight_layout(rect=(0, 0.02, 1, 0.97)); fig.savefig(os.path.join(FIG, "R1_cp_cf_C1-1_vs_C1-6.png"), dpi=300)
     plt.close(fig)
 
     # 2) C1-6 suction-side wall-shear map, same style as case1_shots_mpl
     R = data["C1-6"]["R"]
     m = R["suc"] & (R["xc"] > -0.02) & (R["xc"] < 1.02); rev = m & (R["tc"] < 0)
-    fig, ax = plt.subplots(figsize=(11, 4.8))
+    fig, ax = plt.subplots(figsize=hs.fs(11, 4.8))
     ax.scatter(R["s"][m & ~rev], R["xc"][m & ~rev], s=3, c="#9ecae1", label="attached: chordwise wall shear toward the TE")
-    ax.scatter(R["s"][rev], R["xc"][rev], s=4, c="#c0392b", label="reversed chordwise wall shear (separated / recirculating)")
+    ax.scatter(R["s"][rev], R["xc"][rev], s=4, c="#D55E00", label="reversed chordwise wall shear (separated / recirculating)")
     sel = np.where(m)[0][::3]
     u = R["ts"][sel] / (R["tmag"][sel] + 1e-12); w = R["tc"][sel] / (R["tmag"][sel] + 1e-12)
     ax.quiver(R["s"][sel], R["xc"][sel], u * 0.004, w * 0.02, angles="xy", scale_units="xy", scale=1, width=0.0012, color="k", alpha=0.6)
     for v in (G["flap_in"], G["flap_out"]):
         ax.axvline(v, color="k", lw=0.6, ls="--")
-    ax.axhline(G["xc_hinge"], color="orange", lw=0.8, ls=":")
+    ax.axhline(G["xc_hinge"], color="#E69F00", lw=0.8, ls=":")
     ax.set_ylim(1.05, -0.05); ax.set_xlabel("radius along the pitch axis, m"); ax.set_ylabel("x/c")
     fr = Fr[Fr.run == "C1-6"].iloc[0]
     ax.set_title("C1-6 (D7, fully turbulent k-ω SST): suction-side wall shear (arrows = direction; %.0f %% of "
-                 "suction-side faces reversed)" % fr.rev_count_pct, fontsize=11)
-    ax.legend(fontsize=8, loc="lower left")
+                 "suction-side faces reversed)" % fr.rev_count_pct)
+    ax.legend(fontsize="small", loc="lower left")
     foot(fig); fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(os.path.join(FIG, "R1_wallshear_C1-6_suction.png"), dpi=300)
     plt.close(fig)
 
     # 3) metrics vs radius, all runs
-    cols = {"C1-1": "#1f5fa8", "C1-6": "#c0392b", "C1-2": "#2ca02c", "C1-3": "#9467bd", "C1-7": "#e67e22",
-            "C1-8": "#8c564b", "C1-1-M1": "#7f7f7f", "C1-1-M3": "#17becf"}
-    fig, ax = plt.subplots(1, 3, figsize=(16, 5))
+    cols = {"C1-1": "#0072B2", "C1-6": "#D55E00", "C1-2": "#009E73", "C1-3": "#CC79A7", "C1-7": "#E69F00",
+            "C1-8": "#000000", "C1-1-M1": "#7f7f7f", "C1-1-M3": "#56B4E9"}
+    fig, ax = plt.subplots(1, 3, figsize=hs.fs(16, 5))
     for name in RUNS:
         mm = M[M.run == name]
         ax[0].plot(mm.r_m, mm.x_sep, "v-", color=cols[name], label=LABEL[name])
@@ -243,14 +248,14 @@ def main():
     ax[1].set_ylabel("bubble length (x/c)")
     for a in ax[:2]:
         a.set_xlabel("r, m"); a.grid(alpha=0.3)
-    fig.legend(*ax[0].get_legend_handles_labels(), loc="lower center", ncol=8, fontsize=8, bbox_to_anchor=(0.5, 0.03))
+    fig.legend(*ax[0].get_legend_handles_labels(), loc="lower center", ncol=8, fontsize="small", bbox_to_anchor=(0.5, 0.03))
     xb = np.arange(len(Fr))
     ax[2].bar(xb - 0.2, Fr.rev_area_pct, 0.4, color=[cols[n] for n in Fr.run], label="whole blade")
     ax[2].bar(xb + 0.2, Fr.rev_area_pct_r_gt_045, 0.4, color=[cols[n] for n in Fr.run], alpha=0.45, edgecolor="k",
               hatch="//", label="r > 0.45 m")
     ax[2].set_xticks(np.arange(len(Fr))); ax[2].set_xticklabels(Fr.run, rotation=45, ha="right")
-    ax[2].set_ylabel("suction-side area with reversed chordwise shear, %"); ax[2].legend(fontsize=8); ax[2].grid(alpha=0.3, axis="y")
-    fig.suptitle("R1: suction-side separation metrics from the chordwise wall-shear sign (binned, 40 x/c bins, ±4 mm strips)", fontsize=11)
+    ax[2].set_ylabel("suction-side area with\nreversed chordwise shear, %"); ax[2].legend(fontsize="small"); ax[2].grid(alpha=0.3, axis="y")
+    fig.suptitle("R1: suction-side separation metrics from the chordwise wall-shear sign (binned, 40 x/c bins, ±4 mm strips)")
     foot(fig); fig.tight_layout(rect=(0, 0.09, 1, 0.95)); fig.savefig(os.path.join(FIG, "R1_bubble_metrics.png"), dpi=300)
     plt.close(fig)
 

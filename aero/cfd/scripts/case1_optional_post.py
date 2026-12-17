@@ -20,6 +20,12 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from pathlib import Path  # noqa: E402
+sys.path.insert(0, next(str(p / "plot_style") for p in Path(__file__).resolve().parents
+                        if (p / "plot_style").is_dir()))
+import house_style as hs  # noqa: E402
+hs.use("web")
+plt.rcParams["figure.constrained_layout.use"] = False  # layout done below with tight_layout
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
@@ -34,7 +40,7 @@ OPT = {
 }
 BASE = dict(folder="C1-1-M2", flap=0.0, pitch=0.0, V=5.0, rpm=530.5, label="D7 baseline", model="Transition SST")
 CELLS = 278044   # Fluent's count for M2_d0 (case1_deliverables.SOLVER_CELLS["C1-1-M2"])
-BLUE, RED, GREEN, GREY, ORANGE = "#1f5fa8", "#c0392b", "#2ca02c", "#7f7f7f", "#e67e22"
+BLUE, RED, GREEN, GREY, ORANGE = "#0072B2", "#D55E00", "#009E73", "#7f7f7f", "#E69F00"
 
 
 def analyse(name, r):
@@ -83,23 +89,27 @@ def main():
     tc = pd.DataFrame(tc); tc.to_csv(os.path.join(cd.DAT, "C1_tsr_curve.csv"), index=False)
     print(tc.round(4).to_string())
 
-    fig, ax = plt.subplots(1, 2, figsize=(12, 4.6))
-    for a, q, lim in ((ax[0], "Cp", (0, 0.5)), (ax[1], "Ct", (0, 1.4))):
+    fig, ax = plt.subplots(1, 2, figsize=hs.fs(12, 4.6))
+    for a, q, lim in ((ax[0], "Cp", (0, 0.62)), (ax[1], "Ct", (0, 1.4))):
         a.plot(bem.TSR, bem[q], "-", color=RED, label="BEM rerun (5 m/s, 1.225 kg/m³, hub 0.130 m)")
         a.plot(bem_o.TSR, bem_o[q], ":", color="k", lw=1, label="BEM original (5.7 m/s, 1.2 kg/m³)")
         a.plot(tc.TSR, tc[q + "_CFD"], "o-", color=BLUE, ms=7, label="CFD, Transition SST (C1-7, C1-1, C1-8)")
         a.plot([res["C1-6"]["row"]["TSR"]], [res["C1-6"]["row"][q]], "s", color=ORANGE, ms=8, mfc="none", mew=2,
                label="CFD, fully turbulent SST (C1-6)")
+        offs = {"Cp": {"C1-7": (6, -28, "left"), "C1-1": (8, 6, "left"), "C1-8": (-8, -28, "right")},
+                "Ct": {"C1-7": (-8, 8, "right"), "C1-1": (-8, 8, "right"), "C1-8": (-8, 8, "right")}}[q]
         for _, t in tc.iterrows():
+            dx, dy, ha = offs[t.run]
             a.annotate("%s\n%.3f (BEM %.3f)" % (t.run, t[q + "_CFD"], t[q + "_BEM"]), (t.TSR, t[q + "_CFD"]),
-                       xytext=(6, -26 if q == "Cp" else 8), textcoords="offset points", fontsize=7.5)
+                       xytext=(dx, dy), textcoords="offset points", fontsize="small", ha=ha,
+                       bbox=dict(fc="white", ec="none", alpha=0.85, pad=1))
         if q == "Cp":
             a.axhline(0.30, color=GREEN, ls="-.", lw=1, label="target Cp ≥ 0.30")
         else:
             a.axhspan(0.692, 0.846, color=ORANGE, alpha=0.12, label="NREL Ct band 0.692–0.846")
         a.set_xlim(2.5, 11); a.set_ylim(*lim); a.set_xlabel("tip-speed ratio λ = ΩR/V"); a.set_ylabel(q)
-        a.grid(alpha=0.3); a.legend(fontsize=7, loc="lower right" if q == "Ct" else "upper right")
-        a.set_title("%s vs TSR at 5 m/s, flap 0°, pitch 0°: CFD vs BEM" % q, fontsize=10)
+        a.grid(alpha=0.3); a.legend(fontsize="x-small", loc="lower right" if q == "Ct" else "upper right")
+        a.set_title("%s vs TSR at 5 m/s, flap 0°, pitch 0°: CFD vs BEM" % q)
     cd.save(fig, "C1_cp_ct_vs_tsr.png")
 
     # ---- transition vs fully turbulent ----
@@ -117,32 +127,32 @@ def main():
     tv = pd.DataFrame(tv); tv.to_csv(os.path.join(cd.DAT, "C1_transition_vs_sst.csv"), index=False)
     print(tv.round(4).to_string())
 
-    fig, ax = plt.subplots(1, 3, figsize=(14, 4.4))
+    fig, ax = plt.subplots(1, 3, figsize=hs.fs(14, 4.4))
     s0, s6 = b0["fa"]["span"], b6["fa"]["span"]
     ax[0].plot(s0.r_m, s0.Fn_N_per_m, "o-", ms=3, color=BLUE, label="C1-1 Transition SST")
     ax[0].plot(s6.r_m, s6.Fn_N_per_m, "s--", ms=3, color=ORANGE, label="C1-6 fully turbulent SST")
-    ax[0].set_ylabel("normal (thrust) load, N/m, 1 blade"); ax[0].set_title("Spanwise normal load (CFD)", fontsize=10)
+    ax[0].set_ylabel("normal (thrust) load, N/m, 1 blade"); ax[0].set_title("Spanwise normal load (CFD)")
     ax[1].plot(s0.r_m, s0.Ft_N_per_m, "o-", ms=3, color=BLUE, label="C1-1 Transition SST")
     ax[1].plot(s6.r_m, s6.Ft_N_per_m, "s--", ms=3, color=ORANGE, label="C1-6 fully turbulent SST")
-    ax[1].set_ylabel("tangential (torque) load, N/m, 1 blade"); ax[1].set_title("Spanwise tangential load (CFD)", fontsize=10)
+    ax[1].set_ylabel("tangential (torque) load, N/m, 1 blade"); ax[1].set_title("Spanwise tangential load (CFD)")
     for a in ax[:2]:
-        a.set_xlabel("r, m"); a.grid(alpha=0.3); a.legend(fontsize=8)
+        a.set_xlabel("r, m"); a.grid(alpha=0.3); a.legend(fontsize="small")
     for r0, col in ((0.35, GREEN), (0.516, RED)):
         c0, c6 = b0["fa"]["secs"][r0], b6["fa"]["secs"][r0]
         ax[2].plot(c0.x_over_c, -c0.Cp_upper, "-", color=col, lw=1.3, label="r = %.3f m, Transition SST" % r0)
         ax[2].plot(c0.x_over_c, -c0.Cp_lower, "-", color=col, lw=1.3)
         ax[2].plot(c6.x_over_c, -c6.Cp_upper, "--", color=col, lw=1.1, label="r = %.3f m, fully turbulent SST" % r0)
         ax[2].plot(c6.x_over_c, -c6.Cp_lower, "--", color=col, lw=1.1)
-    ax[2].set_xlabel("x/c"); ax[2].set_ylabel("−Cp (p / ½ρW², W without induction)"); ax[2].grid(alpha=0.3); ax[2].legend(fontsize=7)
-    ax[2].set_title("Section pressure (CFD)", fontsize=10)
+    ax[2].set_xlabel("x/c"); ax[2].set_ylabel("−Cp (p / ½ρW², W without induction)"); ax[2].grid(alpha=0.3); ax[2].legend(fontsize="x-small")
+    ax[2].set_title("Section pressure (CFD)")
     t = tv.set_index("quantity")
     fig.suptitle("D7 (TSR 7): Transition SST (C1-1) vs fully turbulent k-ω SST (C1-6), same M2 mesh. "
                  "ΔCp %+.1f %%, ΔCt %+.1f %%, ΔM_oop %+.1f %%" % (t.loc["Cp", "diff_pct"], t.loc["Ct", "diff_pct"],
-                                                              t.loc["M_oop_Nm (root, 1 blade)", "diff_pct"]), fontsize=10.5)
+                                                              t.loc["M_oop_Nm (root, 1 blade)", "diff_pct"]), fontsize="medium")
     cd.save(fig, "C1_transition_vs_sst.png")
 
     # ---- spanwise at TSR 5 / 7 / 9 with BEM ----
-    fig, ax = plt.subplots(1, 2, figsize=(12, 4.4))
+    fig, ax = plt.subplots(1, 2, figsize=hs.fs(12, 4.4))
     for k, col in (("C1-7", GREEN), ("C1-1", BLUE), ("C1-8", RED)):
         R = res[k]; r = R["r"]; sp = R["fa"]["span"].copy()
         tsr = R["row"]["TSR"]
@@ -156,20 +166,20 @@ def main():
     ax[0].plot(b7.r_m, b7.Fn_BEM, "k--", lw=1, label="BEM rerun, TSR 7"); ax[1].plot(b7.r_m, b7.Ft_BEM, "k--", lw=1, label="BEM rerun, TSR 7")
     ax[0].set_ylabel("normal load, N/m, 1 blade"); ax[1].set_ylabel("tangential load, N/m, 1 blade")
     for a in ax:
-        a.set_xlabel("r, m"); a.grid(alpha=0.3); a.legend(fontsize=8)
-    fig.suptitle("Spanwise loads at TSR 5 / 7 / 9 (5 m/s, flap 0°): CFD (BEM spanwise stored at TSR 7 only)", fontsize=10.5)
+        a.set_xlabel("r, m"); a.grid(alpha=0.3); a.legend(fontsize="small")
+    fig.suptitle("Spanwise loads at TSR 5 / 7 / 9 (5 m/s, flap 0°): CFD (BEM spanwise stored at TSR 7 only)")
     cd.save(fig, "C1_spanwise_tsr.png")
     sp6 = res["C1-6"]["fa"]["span"]; sp6.to_csv(os.path.join(cd.DAT, "C1_spanwise_C1-6.csv"), index=False)
 
     # ---- convergence ----
     for k in OPT:
         R = res[k]; h = R["hist"]
-        fig, ax = plt.subplots(1, 2, figsize=(11, 4))
+        fig, ax = plt.subplots(1, 2, figsize=hs.fs(11, 4))
         for a, col, lab in ((ax[0], "torque_Nm", "rotor torque (N·m), CFD"), (ax[1], "thrust_N", "rotor thrust (N), CFD")):
             a.plot(h.iter, h[col], color=BLUE)
             mu = h[h.iter > h.iter.max() - 500][col].mean()
-            a.axhspan(0.995 * mu, 1.005 * mu, color="green", alpha=0.15, label="±0.5 % of the last-500-it mean")
-            a.set_xlabel("iteration"); a.set_ylabel(lab); a.grid(alpha=0.3); a.legend(fontsize=8)
+            a.axhspan(0.995 * mu, 1.005 * mu, color="#009E73", alpha=0.15, label="±0.5 % of the last-500-it mean")
+            a.set_xlabel("iteration"); a.set_ylabel(lab); a.grid(alpha=0.3); a.legend(fontsize="small")
             lo = np.nanpercentile(h[col][h.iter > 300], 1); hi = np.nanpercentile(h[col][h.iter > 300], 99)
             a.set_ylim(lo - 0.1 * abs(hi - lo), hi + 0.1 * abs(hi - lo))
         fig.suptitle("%s (%s, %s): monitor convergence; last-500-it torque band %.1f %%"

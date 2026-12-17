@@ -31,6 +31,12 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from pathlib import Path  # noqa: E402
+sys.path.insert(0, next(str(p / "plot_style") for p in Path(__file__).resolve().parents
+                        if (p / "plot_style").is_dir()))
+import house_style as hs  # noqa: E402
+hs.use("web")
+plt.rcParams["figure.constrained_layout.use"] = False  # layout done below with tight_layout
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from scipy.interpolate import LinearNDInterpolator  # noqa: E402
@@ -49,7 +55,6 @@ DPSI = np.radians(5.0)
 OPS = {"D7": dict(V=5.0, rpm=530.5, pol="sd7062_re*k.pol", TI=0.10, L=3.4),
        "RIG350": dict(V=3.3, rpm=350.1, pol="sd7062_re*k_n1.pol", TI=0.104, L=0.2),
        "RIG320": dict(V=3.3, rpm=320.0, pol="sd7062_re*k_n1.pol", TI=0.104, L=0.2)}
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
 
 
 class Rotor:
@@ -217,26 +222,26 @@ def main():
     pd.set_option("display.width", 250); pd.set_option("display.max_colwidth", 40)
     print(H.drop(columns=["source", "method"]).round(4).to_string())
 
-    fig, ax = plt.subplots(1, 3, figsize=(15, 4.4), sharey=False)
+    fig, ax = plt.subplots(1, 3, figsize=hs.fs(15, 4.4), sharey=False)
     for a_, opn in zip(ax, OPS):
         for (o, cname), (ps, m) in az_plot.items():
             if o == opn:
                 srt = np.argsort(ps); a_.plot(ps[srt], m[srt], label=cname)
-        a_.set_title(opn); a_.set_xlabel("blade azimuth ψ, deg (0 = up)"); a_.grid(alpha=0.3); a_.legend(fontsize=7)
+        a_.set_title(opn); a_.set_xlabel("blade azimuth ψ, deg (0 = up)"); a_.grid(alpha=0.3); a_.legend(fontsize="x-small")
     ax[0].set_ylabel("root out-of-plane moment, blade 1, N·m")
-    fig.suptitle("Unsteady BEM: root M_oop over one revolution (BEM, Øye dynamic inflow)", fontsize=11)
+    fig.suptitle("Unsteady BEM: root M_oop over one revolution (BEM, Øye dynamic inflow)")
     fig.text(0.01, 0.01, "BEM, CFD blade, ρ 1.225; shear exponent 0.2 (assumed); fan wall = CFD Case 5 C5-b-hi at 1.5 m "
-             "(coarse mesh, Student licence). No tower, no dynamic stall.", fontsize=7, style="italic")
+             "(coarse mesh, Student licence). No tower, no dynamic stall.", fontsize="x-small", style="italic")
     fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(os.path.join(RES, "figures", "bem_unsteady_azimuth.png"), dpi=300); plt.close(fig)
 
-    fig, ax = plt.subplots(figsize=(7.5, 4.5))
+    fig, ax = plt.subplots(figsize=hs.fs(7.5, 4.5))
     for opn, (x, P) in spec_plot.items():
         ax.semilogy(x, P, label=opn)
     for h in (1, 2, 3):
         ax.axvline(h, color="0.6", ls=":")
     ax.set_xlim(0, 5); ax.set_xlabel("frequency / 1P"); ax.set_ylabel("PSD of M_oop, (N·m)²/Hz"); ax.grid(alpha=0.3); ax.legend()
-    ax.set_title("Root M_oop spectrum in synthetic turbulence (BEM)", fontsize=10)
-    fig.text(0.01, 0.01, "Synthetic frozen von Kármán field, longitudinal only; TI and length scale assumed (see CSV).", fontsize=7, style="italic")
+    ax.set_title("Root M_oop spectrum in synthetic turbulence (BEM)")
+    fig.text(0.01, 0.01, "Synthetic frozen von Kármán field, longitudinal only; TI and length scale assumed (see CSV).", fontsize="x-small", style="italic")
     fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(os.path.join(RES, "figures", "bem_unsteady_turb_spectrum.png"), dpi=300); plt.close(fig)
 
 
