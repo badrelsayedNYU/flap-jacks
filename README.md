@@ -26,8 +26,9 @@ Project-wide material:
 | [Project overview](project/) | Problem, requirements and key parameters, system concept, sub-assemblies, spring plan |
 | [Product concept](project/PRODUCT_CONCEPT.md) | The full Senior Design I product concept: alternatives, analysis, sub-assemblies, cost and weight |
 | [Bill of materials](integration/bom/) | Costed BOM, FJ-0000 Rev A ($1,423.20 parts, $1,488.20 with shipping and reserve), **in progress** |
+| [Reports](reports/) | Fall 2026 term reports (PDF): the Senior Design I interim design report and the FEM course's CFD and finite-element analysis report |
 
-The interim design report will be added here once it is final.
+The Fall 2026 [interim design report](reports/FlapJacks_Interim_Design_Report_2026-12-13.pdf) and [CFD and finite-element analysis report](reports/FlapJacks_FEM_Final_Report_2026-12-15.pdf) are in [reports/](reports/).
 
 Analysis and CAD requests to the team's tool hubs (SolidWorks, ANSYS, MATLAB) run through GitHub issues and pull requests here; see [HUBS.md](HUBS.md).
 
