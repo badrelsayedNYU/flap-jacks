@@ -5,6 +5,7 @@ import argparse
 import glob
 import json
 import os
+import sys
 import shutil
 
 import pandas as pd
@@ -40,17 +41,21 @@ def main():
     if os.path.exists(f1):
         import matplotlib
         matplotlib.use("Agg")
-        import matplotlib.pyplot as plt
-        plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
+        import matplotlib.pyplot as plt  # house style below
+        from pathlib import Path
+        sys.path.insert(0, next(str(p / "plot_style") for p in Path(__file__).resolve().parents if (p / "plot_style").is_dir()))
+        import house_style as hs
+        hs.use("web")
+        plt.rcParams["figure.constrained_layout.use"] = False  # layout done below with tight_layout
         S1 = json.load(open(f1)); m1 = S1["metrics"]
-        fig, ax = plt.subplots(figsize=(10, 4.8))
-        for lab, fn, col in (("2nd-order implicit (C2-1)", "C2_timeseries_%s.csv" % a.run, "#1f5fa8"),
-                             ("1st-order implicit (C2-1-1st)", "C2_timeseries_%s.csv" % S1["run"], "#c0392b")):
+        fig, ax = plt.subplots(figsize=hs.fs(10, 4.8))
+        for lab, fn, col in (("2nd-order implicit (C2-1)", "C2_timeseries_%s.csv" % a.run, "#0072B2"),
+                             ("1st-order implicit (C2-1-1st)", "C2_timeseries_%s.csv" % S1["run"], "#D55E00")):
             d = pd.read_csv(os.path.join(OUT, "data", fn)); b = d[(d.step > 20) & (d.step <= 30)].M_oop_Nm.mean()
             ax.plot(1e3 * (d.t_s - 30 * S["dt"]), d.M_oop_Nm - b, color=col, lw=1.3, label=lab)
-        ax.set_xlabel("time from ramp start, ms"); ax.set_ylabel("ΔM_root,oop, N·m (one blade)"); ax.grid(alpha=0.3); ax.legend(fontsize=8)
-        ax.set_title("C2-1 time-scheme sensitivity: flap step 0 → +10° (CFD)", fontsize=11)
-        fig.text(0.99, 0.01, "CFD · coarse mesh, Ansys Student licence (%s cells, dynamic-mesh flap) · dt = 2° = 0.628 ms at 530.5 rpm · uniform axial inflow, no tilt or shear" % format(S["cells"], ","), ha="right", fontsize=6.5, style="italic")
+        ax.set_xlabel("time from ramp start, ms"); ax.set_ylabel("ΔM_root,oop, N·m (one blade)"); ax.grid(alpha=0.3); ax.legend(fontsize="small")
+        ax.set_title("C2-1 time-scheme sensitivity: flap step 0 → +10° (CFD)")
+        fig.text(0.99, 0.01, "CFD · coarse mesh, Ansys Student licence (%s cells, dynamic-mesh flap) · dt = 2° = 0.628 ms at 530.5 rpm · uniform axial inflow, no tilt or shear" % format(S["cells"], ","), ha="right", fontsize="x-small", style="italic")
         fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(os.path.join(OUT, "figures", "C2_time_scheme_check.png"), dpi=300); plt.close(fig)
         rows = []
         for k, lab in (("peak_dM_Nm", "peak ΔM (N·m)"), ("final_dM_Nm", "end ΔM (N·m)"), ("t63_ms", "t63 (ms)"), ("t90_ms", "t90 (ms)"),

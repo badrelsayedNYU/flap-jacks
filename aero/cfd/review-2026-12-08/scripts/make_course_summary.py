@@ -10,10 +10,16 @@ import shutil
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import sys  # noqa: E402
+from pathlib import Path  # noqa: E402
+sys.path.insert(0, next(str(p / "plot_style") for p in Path(__file__).resolve().parents
+                        if (p / "plot_style").is_dir()))
+import house_style as hs  # noqa: E402
+hs.use("web")
+plt.rcParams["figure.constrained_layout.use"] = False  # layout done below with tight_layout
 import pandas as pd  # noqa: E402
 
 R = r"C:\FlapJacks_CFD\results\course"
-plt.rcParams.update({"font.family": "DejaVu Sans"})
 
 
 def five_lines(report):
@@ -86,12 +92,12 @@ def main():
     for (i, j), cell in tb.get_celld().items():
         cell.set_height(unit * (1.3 if i == 0 else nl[i - 1] + 0.3))
         if i == 0:
-            cell.set_facecolor("#1f5fa8"); cell.set_text_props(color="w", weight="bold")
+            cell.set_facecolor("#0072B2"); cell.set_text_props(color="w", weight="bold")
         elif j == 6 and ("FAIL" in str(T.iloc[i - 1, 6]) or "FLAG" in str(T.iloc[i - 1, 6])):
             cell.set_facecolor("#f6d5d1")
-    ax.set_title("FlapJacks CFD — critical results (course track)", fontsize=14, weight="bold")
+    ax.set_title("FlapJacks CFD — critical results (course track)", weight="bold")
     ax.text(1.0, -0.01, "CFD: ANSYS Fluent, coarse mesh, Ansys Student licence · uniform axial inflow, no tilt or shear · sealed flap gaps (course track)",
-            transform=ax.transAxes, ha="right", va="top", fontsize=9, style="italic")
+            transform=ax.transAxes, ha="right", va="top", fontsize="small", style="italic")
     fig.savefig(os.path.join(R, "Critical_results_table.png"), dpi=300, bbox_inches="tight"); plt.close(fig)
 
     # presentation figures

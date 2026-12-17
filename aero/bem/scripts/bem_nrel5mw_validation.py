@@ -23,6 +23,12 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from pathlib import Path  # noqa: E402
+sys.path.insert(0, next(str(p / "plot_style") for p in Path(__file__).resolve().parents
+                        if (p / "plot_style").is_dir()))
+import house_style as hs  # noqa: E402
+hs.use("web")
+plt.rcParams["figure.constrained_layout.use"] = False  # layout done below with tight_layout
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
@@ -36,7 +42,6 @@ AF_ORDER = ["Cylinder1", "Cylinder2", "DU40_A17", "DU35_A17", "DU30_A17", "DU25_
 R, RHUB, B, RHO = 63.0, 1.5, 3, 1.225
 REF_CP, REF_TSR = 0.482, 7.55          # Jonkman et al. 2009, Section 7.1 (FAST with AeroDyn, 8 m/s, pitch 0)
 REF_PMECH, V_RATED, RPM_RATED = 5.296610e6, 11.4, 12.1   # rated mechanical power, Section 7 / Table 1-1
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
 
 
 def read_blade():
@@ -151,19 +156,19 @@ def main():
                  ).assign(source="BEM vs Jonkman et al. 2009 (NREL/TP-500-38060), FAST with AeroDyn"
                           ).to_csv(os.path.join(RES, "bem_nrel5mw_validation_summary.csv"), index=False)
 
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.3))
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=hs.fs(11, 4.3))
     for case, g in df.groupby("case", sort=False):
         ls = "-" if case.startswith("17") else "--"
-        a1.plot(g.tsr, g.Cp, ls, color="#1565c0", label=f"BEM, {case}")
-        a2.plot(g.tsr, g.Ct, ls, color="#1565c0", label=f"BEM, {case}")
+        a1.plot(g.tsr, g.Cp, ls, color="#0072B2", label=f"BEM, {case}")
+        a2.plot(g.tsr, g.Ct, ls, color="#0072B2", label=f"BEM, {case}")
     a1.plot(REF_TSR, REF_CP, "ks", ms=8, label="NREL reference: Cp max 0.482 at TSR 7.55\n(FAST + AeroDyn, Jonkman et al. 2009)")
-    a1.set_ylim(0, 0.55); a1.set_xlabel("TSR"); a1.set_ylabel("Cp"); a1.grid(alpha=0.3); a1.legend(fontsize=8, loc="lower center")
-    a1.set_title("(a) Power coefficient, 8 m/s, pitch 0", fontsize=10)
-    a2.set_xlabel("TSR"); a2.set_ylabel("Ct"); a2.grid(alpha=0.3); a2.legend(fontsize=8, loc="lower right")
-    a2.set_title("(b) Thrust coefficient (BEM only; no published curve used)", fontsize=10)
+    a1.set_ylim(0, 0.55); a1.set_xlabel("TSR"); a1.set_ylabel("Cp"); a1.grid(alpha=0.3); a1.legend(fontsize="small", loc="lower center")
+    a1.set_title("(a) Power coefficient, 8 m/s, pitch 0")
+    a2.set_xlabel("TSR"); a2.set_ylabel("Ct"); a2.grid(alpha=0.3); a2.legend(fontsize="small", loc="lower right")
+    a2.set_title("(b) Thrust coefficient (BEM only; no published curve used)")
     fig.text(0.01, 0.01, f"BEM: inputs\\flapjacks_bem.py solver, NREL 5-MW OpenFAST r-test blade and airfoil tables, rho 1.225, "
              f"no precone/tilt. Rated check: BEM {rated['P_W']/1e6:.3f} MW vs reference {REF_PMECH/1e6:.3f} MW mechanical at 11.4 m/s, 12.1 rpm.",
-             fontsize=7, style="italic")
+             fontsize="x-small", style="italic")
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     fig.savefig(os.path.join(RES, "figures", "bem_nrel5mw_validation.png"), dpi=300)
 

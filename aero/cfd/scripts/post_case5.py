@@ -15,6 +15,13 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import sys  # noqa: E402
+from pathlib import Path  # noqa: E402
+sys.path.insert(0, next(str(p / "plot_style") for p in Path(__file__).resolve().parents
+                        if (p / "plot_style").is_dir()))
+import house_style as hs  # noqa: E402
+hs.use("web")
+plt.rcParams["figure.constrained_layout.use"] = False  # layout done below with tight_layout
 from matplotlib.patches import Circle, Rectangle  # noqa: E402
 from scipy.interpolate import griddata  # noqa: E402
 
@@ -28,11 +35,10 @@ CFM = 0.000471947443
 ZH, RD = 0.90, 0.63
 FOOT = ("CFD (k-omega SST RANS), coarse mesh, Ansys Student licence. Defaults: room (floor, open sides/top), "
         "fan curve, straightener/screen losses assumed. RANS TI is indicative until the anemometer survey.")
-plt.rcParams.update({"axes.labelsize": 12, "axes.titlesize": 14, "xtick.labelsize": 11, "ytick.labelsize": 11})
 
 
 def foot(fig):
-    fig.text(0.01, 0.005, FOOT, fontsize=7.5, color="0.35", ha="left", va="bottom", wrap=True)
+    fig.text(0.01, 0.005, FOOT, fontsize="small", color="0.35", ha="left", va="bottom", wrap=True)
 
 
 def read_csv(f):
@@ -113,12 +119,12 @@ def main():
                                     w_m_s=gi["w"].ravel(), TI_pct=gi["TI"].ravel(), swirl_deg=gi["swirl"].ravel()))
             gdf.to_csv(os.path.join(OUT, "data", "C5_grid_%s_%s.csv" % (rid, lab)), index=False)
             # 5x5 figure
-            fig, ax = plt.subplots(figsize=(10, 5.6))
+            fig, ax = plt.subplots(figsize=hs.fs(10, 5.6))
             ax.add_patch(Circle((0, ZH), RD, fill=False, lw=1.5, color="k"))
-            ax.add_patch(Circle((0, ZH), st["core_d"] / 2, fill=False, lw=1.2, ls="--", color="tab:green"))
-            sc = ax.scatter(GY, GZ, c=gi["u"], s=900, cmap="viridis", vmin=np.nanmin(gi["u"]) * 0.95, vmax=np.nanmax(gi["u"]) * 1.02)
+            ax.add_patch(Circle((0, ZH), st["core_d"] / 2, fill=False, lw=1.2, ls="--", color="#009E73"))
+            sc = ax.scatter(GY, GZ, c=gi["u"], s=900, cmap="magma", vmin=np.nanmin(gi["u"]) * 0.95, vmax=np.nanmax(gi["u"]) * 1.02)
             for yy, zz2, uu2 in zip(GY.ravel(), GZ.ravel(), gi["u"].ravel()):
-                ax.text(yy, zz2, "%.2f" % uu2, ha="center", va="center", fontsize=9, color="w")
+                ax.text(yy, zz2, "%.2f" % uu2, ha="center", va="center", fontsize="small", color="k" if sc.norm(uu2) > 0.6 else "w")  # dark text on the pale end of magma
             cb = fig.colorbar(sc, ax=ax); cb.set_label("axial velocity u, m/s (CFD)")
             ax.set_aspect("equal"); ax.set_xlabel("y (lateral), m"); ax.set_ylabel("z (height above floor), m")
             ax.set_title("%s, %s m: disc mean %.2f m/s, core (±10%%, dashed) %.2f m" % (rid, lab[0] + "." + lab[2], st["U"], st["core_d"]))
@@ -131,13 +137,13 @@ def main():
                     continue
                 if fn == "C5_swirl" and info["swirl"] == 0:
                     continue
-                fig, ax = plt.subplots(figsize=(10, 5.6))
+                fig, ax = plt.subplots(figsize=hs.fs(10, 5.6))
                 m2 = (np.abs(st["y"]) < 2.0) & (st["z"] < 2.8)
-                tc = ax.tricontourf(st["y"][m2], st["z"][m2], st[q][m2], 30, cmap="viridis")
+                tc = ax.tricontourf(st["y"][m2], st["z"][m2], st[q][m2], 30, cmap="magma")
                 cb = fig.colorbar(tc, ax=ax); cb.set_label(cl + " (CFD)")
                 ax.add_patch(Circle((0, ZH), RD, fill=False, lw=1.5, color="w"))
                 if q == "u":
-                    ax.add_patch(Circle((0, ZH), st["core_d"] / 2, fill=False, lw=1.2, ls="--", color="r"))
+                    ax.add_patch(Circle((0, ZH), st["core_d"] / 2, fill=False, lw=1.2, ls="--", color="#D55E00"))
                 ax.add_patch(Rectangle((meta["wall"]["y0"], meta["wall"]["z0"]), meta["wall"]["W"], meta["wall"]["H"],
                                        fill=False, lw=0.8, ls=":", color="w"))
                 ax.set_aspect("equal"); ax.set_xlabel("y, m"); ax.set_ylabel("z above floor, m")
@@ -145,9 +151,9 @@ def main():
                 foot(fig); fig.tight_layout(rect=(0, 0.04, 1, 1))
                 fig.savefig(os.path.join(OUT, "screenshots", "%s_%s_%s.png" % (fn, rid, lab)), dpi=300); plt.close(fig)
         # vertical profile figure + CSV
-        fig, ax = plt.subplots(figsize=(10, 5.6))
+        fig, ax = plt.subplots(figsize=hs.fs(10, 5.6))
         prof = {}
-        for lab, col in (("1p5m", "tab:blue"), ("2p0m", "tab:red")):
+        for lab, col in (("1p5m", "#0072B2"), ("2p0m", "#D55E00")):
             st = stats[(rid, lab)]
             m = np.abs(st["y"]) < 0.02
             o = np.argsort(st["z"][m])
@@ -167,12 +173,12 @@ def main():
         mid = read_csv(os.path.join(ROOT, "runs", rid, "mid.csv"))
         mm = np.isclose(mid["y-coordinate"], 0.0, atol=1e-6) & (mid["x-coordinate"] < 5.0) & (mid["z-coordinate"] < 3.0)
         if mm.sum() > 100:
-            fig, ax = plt.subplots(figsize=(10, 5.6))
-            tc = ax.tricontourf(mid["x-coordinate"][mm], mid["z-coordinate"][mm], mid["x-velocity"][mm], 30, cmap="viridis")
+            fig, ax = plt.subplots(figsize=hs.fs(10, 5.6))
+            tc = ax.tricontourf(mid["x-coordinate"][mm], mid["z-coordinate"][mm], mid["x-velocity"][mm], 30, cmap="magma")
             cb = fig.colorbar(tc, ax=ax); cb.set_label("axial velocity u, m/s (CFD)")
             for xp in (X1, X2):
                 ax.plot([xp, xp], [ZH - RD, ZH + RD], "w-", lw=2)
-            ax.add_patch(Rectangle((0, meta["wall"]["z0"]), meta["L_STR"], meta["wall"]["H"], fill=False, color="r", lw=1))
+            ax.add_patch(Rectangle((0, meta["wall"]["z0"]), meta["L_STR"], meta["wall"]["H"], fill=False, color="#D55E00", lw=1))
             ax.set_aspect("equal"); ax.set_xlabel("x downstream of fan exit, m"); ax.set_ylabel("z above floor, m")
             ax.set_title("%s: vertical mid-plane y = 0 (rotor discs at 1.5 and 2.0 m in white)" % rid)
             foot(fig); fig.tight_layout(rect=(0, 0.04, 1, 1))
@@ -187,17 +193,17 @@ def main():
         s20 = S[(S.plane_m == 2.0) & S.run.isin(opts)].set_index("run").loc[opts]
         lbl = ["9 x standard\nshut-off 20 Pa", "9 x standard\nshut-off 40 Pa", "9 x high-vel.\nshut-off 29 Pa", "9 x high-vel.\nshut-off 57 Pa"][:len(opts)]
         xx = np.arange(len(opts))
-        fig, ax = plt.subplots(figsize=(10, 5.6))
+        fig, ax = plt.subplots(figsize=hs.fs(10, 5.6))
         ax.bar(xx - 0.2, s15.U_mean_m_s, 0.4, label="CFD, rotor at 1.5 m")
         ax.bar(xx + 0.2, s20.U_mean_m_s, 0.4, label="CFD, rotor at 2.0 m")
         ax.axhline(5.0, color="k", ls="--", label="design 5.0 m/s"); ax.axhline(5.66, color="k", ls=":", label="rated 5.66 m/s")
         ax.axhline(3.3, color="tab:gray", ls="-.", lw=1, label="hand calc 3.3 m/s (9 x 2000 CFM free air)")
         ax.axhline(3.9, color="tab:gray", ls=(0, (1, 3)), lw=1.5, label="hand calc 3.9 m/s (9 x 2390 CFM free air)")
         ax.set_xticks(xx); ax.set_xticklabels(lbl); ax.set_ylabel("disc-mean axial speed, m/s")
-        ax.set_title("Achievable mean speed over the 1.26 m rotor disc"); ax.set_ylim(0, 7.6); ax.legend(fontsize=9, loc="upper left", ncol=2); ax.grid(axis="y", alpha=0.3)
+        ax.set_title("Achievable mean speed over the 1.26 m rotor disc"); ax.set_ylim(0, 7.6); ax.legend(fontsize="small", loc="upper left", ncol=2); ax.grid(axis="y", alpha=0.3)
         foot(fig); fig.tight_layout(rect=(0, 0.04, 1, 1))
         fig.savefig(os.path.join(OUT, "figures", "C5_speed_vs_option.png"), dpi=300); plt.close(fig)
-        fig, ax = plt.subplots(figsize=(10, 5.6))
+        fig, ax = plt.subplots(figsize=hs.fs(10, 5.6))
         ax.bar(xx - 0.2, s15.core_diameter_m, 0.4, label="CFD, 1.5 m"); ax.bar(xx + 0.2, s20.core_diameter_m, 0.4, label="CFD, 2.0 m")
         ax.axhline(1.26, color="k", ls="--", label="rotor diameter 1.26 m")
         ax.set_xticks(xx); ax.set_xticklabels(lbl); ax.set_ylabel("usable core diameter (±10 % of disc mean), m")
@@ -206,22 +212,22 @@ def main():
         fig.savefig(os.path.join(OUT, "figures", "C5_core_diameter.png"), dpi=300); plt.close(fig)
     creq = [r for r in ("C5-c-5p00", "C5-c-5p66") if r in runs]
     if creq:
-        fig, ax = plt.subplots(figsize=(10, 5.6))
+        fig, ax = plt.subplots(figsize=hs.fs(10, 5.6))
         q = [runs[r]["q_cfm"] for r in creq]
-        ax.bar(range(len(creq)), q, color="tab:purple", label="CFD required flow per fan (delivered)")
+        ax.bar(range(len(creq)), q, color="#CC79A7", label="CFD required flow per fan (delivered)")
         for i, r in enumerate(creq):
-            ax.text(i, q[i] * 1.01, "%.0f CFM\nfan static rise %.0f Pa" % (q[i], runs[r]["fan_exit_static_Pa"]), ha="center", fontsize=10)
+            ax.text(i, q[i] * 1.01, "%.0f CFM\nfan static rise %.0f Pa" % (q[i], runs[r]["fan_exit_static_Pa"]), ha="center", fontsize="medium")
         ax.axhline(2000, color="k", ls="--", label="standard box fan, rated free air 2000 CFM")
         ax.axhline(2390, color="k", ls=":", label="high-velocity fan, rated free air 2390 CFM")
         ax.set_xticks(range(len(creq))); ax.set_xticklabels(["5.0 m/s at 1.5 m", "5.66 m/s at 1.5 m"][:len(creq)])
         ax.set_ylabel("flow per fan, CFM"); ax.set_title("Flow per fan needed (9-fan wall) vs rated free-air flow")
-        ax.legend(fontsize=9, loc="lower right"); ax.set_ylim(0, max(q) * 1.25); ax.grid(axis="y", alpha=0.3)
+        ax.legend(fontsize="small", loc="lower right"); ax.set_ylim(0, max(q) * 1.25); ax.grid(axis="y", alpha=0.3)
         foot(fig); fig.tight_layout(rect=(0, 0.04, 1, 1))
         fig.savefig(os.path.join(OUT, "figures", "C5_flow_required.png"), dpi=300); plt.close(fig)
     if "C5-a-hi-TI20" in runs and "C5-a-hi" in runs:
-        fig, ax = plt.subplots(figsize=(10, 5.6))
+        fig, ax = plt.subplots(figsize=hs.fs(10, 5.6))
         vals = [S[(S.run == r) & (S.plane_m == p)].TI_pct.iloc[0] for r in ("C5-a-hi", "C5-a-hi-TI20") for p in (1.5, 2.0)]
-        ax.bar([0, 1, 3, 4], vals, color=["tab:blue", "tab:red"] * 2)
+        ax.bar([0, 1, 3, 4], vals, color=["#0072B2", "#D55E00"] * 2)
         ax.set_xticks([0, 1, 3, 4]); ax.set_xticklabels(["fan exit 10 %\n1.5 m", "fan exit 10 %\n2.0 m", "fan exit 20 %\n1.5 m", "fan exit 20 %\n2.0 m"])
         ax.axhline(10, color="k", ls="--", label="target <= 10 %")
         for xx_, v in zip([0, 1, 3, 4], vals):
@@ -233,14 +239,14 @@ def main():
     res = residuals()
     if len(res):
         res.to_csv(os.path.join(OUT, "data", "C5_residuals_all_runs.csv"), index=False)
-        fig, ax = plt.subplots(1, 2, figsize=(12, 5.6))
+        fig, ax = plt.subplots(1, 2, figsize=hs.fs(12, 5.6))
         for c in ("continuity", "x-velocity", "y-velocity", "z-velocity", "k", "omega"):
             ax[0].semilogy(np.arange(len(res)), res[c], label=c, lw=0.8)
-        ax[0].set_xlabel("cumulative iteration (all chained runs)"); ax[0].set_ylabel("scaled residual"); ax[0].legend(fontsize=8); ax[0].grid(alpha=0.3)
-        for rid, info in runs.items():
+        ax[0].set_xlabel("cumulative iteration (all chained runs)"); ax[0].set_ylabel("scaled residual"); ax[0].legend(fontsize="small"); ax[0].grid(alpha=0.3)
+        for i_, (rid, info) in enumerate(runs.items()):
             h = np.array(info["monitor_hist"])
-            ax[1].plot(h[:, 0], h[:, 1], "o-", label=rid)
-        ax[1].set_xlabel("iteration within run"); ax[1].set_ylabel("disc-mean u at 1.5 m, m/s"); ax[1].legend(fontsize=7); ax[1].grid(alpha=0.3)
+            ax[1].plot(h[:, 0], h[:, 1], "o-" if i_ < 7 else "s--", label=rid)  # palette has 7 colours
+        ax[1].set_xlabel("iteration within run"); ax[1].set_ylabel("disc-mean u at 1.5 m, m/s"); ax[1].legend(fontsize="x-small"); ax[1].grid(alpha=0.3)
         fig.suptitle("Case 5 convergence: residuals and disc-velocity monitor")
         foot(fig); fig.tight_layout(rect=(0, 0.04, 1, 1))
         fig.savefig(os.path.join(OUT, "figures", "C5_convergence.png"), dpi=300); plt.close(fig)

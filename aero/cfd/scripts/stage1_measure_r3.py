@@ -16,6 +16,13 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import sys  # noqa: E402
+from pathlib import Path  # noqa: E402
+sys.path.insert(0, next(str(p / "plot_style") for p in Path(__file__).resolve().parents
+                        if (p / "plot_style").is_dir()))
+import house_style as hs  # noqa: E402
+hs.use("web")
+plt.rcParams["figure.constrained_layout.use"] = False  # layout done below with tight_layout
 
 G = r"C:\FlapJacks_CFD\geometry"
 INP = r"C:\FlapJacks_CFD\inputs"
@@ -221,32 +228,32 @@ def main():
             dd = cKDTree(P).query(q)[0].mean()
             if best is None or dd < best[0]:
                 best = (dd, q, flip)
-        fig, ax = plt.subplots(figsize=(10, 5.6))
+        fig, ax = plt.subplots(figsize=hs.fs(10, 5.6))
         ax.plot(P[:, 0], P[:, 1], ".", ms=1.5, color="0.3", label="R3 CAD section (tessellated)")
-        ax.plot(best[1][:, 0], best[1][:, 1], "-", color="tab:red", lw=1.2,
+        ax.plot(best[1][:, 0], best[1][:, 1], "-", color="#D55E00", lw=1.2,
                 label="Station table + SD7062, chord %.1f mm (R3 chord line)" % ct)
         ax.plot(0, 0, "k+", ms=12, label="pitch axis")
         ax.set_aspect("equal")
-        ax.set_xlabel("x in rotor plane, mm (R3 hub frame)", fontsize=12)
-        ax.set_ylabel("n along shaft axis, mm", fontsize=12)
+        ax.set_xlabel("x in rotor plane, mm (R3 hub frame)", fontsize="large")
+        ax.set_ylabel("n along shaft axis, mm", fontsize="large")
         ax.set_title("r = %d mm: chord R3 %.2f vs table %.2f mm; twist R3 %.2f vs table %.2f deg" % (
-            r, row.chord_mm, ct, row.twist_deg, np.degrees(tt)), fontsize=13)
-        ax.legend(fontsize=10, loc="best")
+            r, row.chord_mm, ct, row.twist_deg, np.degrees(tt)), fontsize="large")
+        ax.legend(fontsize="medium", loc="best")
         ax.grid(alpha=0.3)
         fig.tight_layout()
         fig.savefig(os.path.join(FIG, "S1_overlay_r%d.png" % r), dpi=300)
         plt.close(fig)
     # chord / twist distributions
-    fig, ax = plt.subplots(1, 2, figsize=(10, 5.6))
+    fig, ax = plt.subplots(1, 2, figsize=hs.fs(10, 5.6))
     ax[0].plot(df.r_mm, df.chord_mm, ".-", label="R3 CAD (measured)")
     ax[0].plot(st.r_m * 1000, st.chord_mm, "o", label="Station table")
-    ax[0].set_xlabel("r, mm", fontsize=12); ax[0].set_ylabel("chord, mm", fontsize=12); ax[0].legend()
+    ax[0].set_xlabel("r, mm", fontsize="large"); ax[0].set_ylabel("chord, mm", fontsize="large"); ax[0].legend()
     ax[1].plot(df.r_mm, df.twist_deg, ".-", label="R3 CAD (measured)")
     ax[1].plot(st.r_m * 1000, st.twist_deg, "o", label="Station table")
-    ax[1].set_xlabel("r, mm", fontsize=12); ax[1].set_ylabel("twist, deg", fontsize=12); ax[1].legend()
+    ax[1].set_xlabel("r, mm", fontsize="large"); ax[1].set_ylabel("twist, deg", fontsize="large"); ax[1].legend()
     for a in ax:
         a.grid(alpha=0.3)
-    fig.suptitle("R3 CAD vs station table", fontsize=14)
+    fig.suptitle("R3 CAD vs station table")
     fig.tight_layout()
     fig.savefig(os.path.join(FIG, "S1_chord_twist_R3_vs_table.png"), dpi=300)
 

@@ -25,6 +25,12 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from pathlib import Path  # noqa: E402
+sys.path.insert(0, next(str(p / "plot_style") for p in Path(__file__).resolve().parents
+                        if (p / "plot_style").is_dir()))
+import house_style as hs  # noqa: E402
+hs.use("web")
+plt.rcParams["figure.constrained_layout.use"] = False  # layout done below with tight_layout
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from scipy.special import hankel2  # noqa: E402
@@ -139,33 +145,33 @@ def main():
 
     extra = " · steps 0–531 (k divergence at step 532)"
     # full history
-    fig, axs = plt.subplots(3, 1, figsize=(11, 7), sharex=True)
+    fig, axs = plt.subplots(3, 1, figsize=hs.fs(11, 7), sharex=True)
     axs[0].plot(ts.rev, ts.delta_deg, color=ORANGE); axs[0].set_ylabel("δ, deg")
     axs[1].plot(ts.rev, ts.M_oop_Nm, color=BLUE); axs[1].set_ylabel("M_root,oop, N·m")
     axs[2].plot(ts.rev, ts.thrust_N, color=RED); axs[2].set_ylabel("thrust, N"); axs[2].set_xlabel("revolutions from start")
     for a in axs:
         a.axvspan(ts.rev[ts.step == WIN[0]].iloc[0], ts.rev.iloc[-1], color=GREEN, alpha=0.08); a.grid(alpha=0.3)
-    axs[0].set_title("C2-2 ±10° flap at 1P (8.84 Hz): full history (CFD). Green = fit window (last 2 clean cycles)", fontsize=11)
+    axs[0].set_title("C2-2 ±10° flap at 1P (8.84 Hz): full history (CFD). Green = fit window (last 2 clean cycles)")
     cp.note(fig, cells, dt, nrev, extra); fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(os.path.join(OUT, "figures", "C2_sine_full_%s.png" % RUN), dpi=300); plt.close(fig)
 
     # response + fit
-    fig, axs = plt.subplots(2, 1, figsize=(11, 6.5), sharex=True)
+    fig, axs = plt.subplots(2, 1, figsize=hs.fs(11, 6.5), sharex=True)
     tw = ts[win]
     for a, q in zip(axs, ("M_oop_Nm", "thrust_N")):
         f, yf = fits[q]; fr = fitdf.set_index("quantity").loc[q]
-        a2 = a.twinx(); a2.plot(tw.rev, tw.delta_deg, color=ORANGE, lw=1, alpha=0.7, label="δ (commanded)"); a2.set_ylabel("δ, deg", color=ORANGE)
+        a2 = a.twinx(); a2.grid(False); a2.plot(tw.rev, tw.delta_deg, color=ORANGE, lw=1, alpha=0.7, label="δ (commanded)"); a2.set_ylabel("δ, deg", color=ORANGE)
         a.plot(tw.rev, tw[q], ".", ms=2.5, color=BLUE, label="CFD")
         a.plot(tw.rev, yf, color=RED, lw=1.3, label="least-squares fit (mean + drift + 1P/2P/3P): 1P amp %.4g, phase %+.1f°, 2P %.1f %%, R² %.4f"
                % (fr.amp_1P, fr.phase_deg, fr.second_harmonic_pct, fr.fit_R2))
-        a.set_ylabel(dict(QTY)[q], color=BLUE, fontsize=9); a.grid(alpha=0.3)
+        a.set_ylabel(dict(QTY)[q], color=BLUE, fontsize="small"); a.grid(alpha=0.3)
         h1, l1 = a.get_legend_handles_labels(); h2, l2 = a2.get_legend_handles_labels(); lo, hi = tw[q].min(), tw[q].max(); a.set_ylim(lo - 0.05 * (hi - lo), hi + 0.5 * (hi - lo)); a2.set_ylim(-11, 21)
-        a2.legend(h1 + h2, l1 + l2, fontsize=7.5, loc="upper center", ncol=2, framealpha=0.95)
+        a2.legend(h1 + h2, l1 + l2, fontsize="small", loc="upper center", ncol=2, framealpha=0.95)
     axs[1].set_xlabel("revolutions from start")
-    axs[0].set_title("C2-2: response over the fit window, steps %d–%d (2 cycles), with the sinusoid fit (CFD)" % WIN, fontsize=11)
+    axs[0].set_title("C2-2: response over the fit window, steps %d–%d (2 cycles), with the sinusoid fit (CFD)" % WIN)
     cp.note(fig, cells, dt, nrev, extra); fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(os.path.join(OUT, "figures", "C2_sine_response_%s.png" % RUN), dpi=300); plt.close(fig)
 
     # hysteresis
-    fig, axs = plt.subplots(1, 3, figsize=(14, 4.6))
+    fig, axs = plt.subplots(1, 3, figsize=hs.fs(14, 4.6))
     last = ts[(ts.step >= cyc[1][0]) & (ts.step <= cyc[1][1])]; prev = ts[(ts.step >= cyc[0][0]) & (ts.step <= cyc[0][1])]
     for a, q in zip(axs, ("M_oop_Nm", "thrust_N", "torque_Nm")):
         a.plot(prev.delta_deg, prev[q], color=GREY, lw=0.9, label="cycle 1 of window (steps %d–%d)" % cyc[0])
@@ -174,14 +180,14 @@ def main():
         a.annotate("", xy=(last.delta_deg.iloc[i + 3], last[q].iloc[i + 3]), xytext=(last.delta_deg.iloc[i], last[q].iloc[i]),
                    arrowprops=dict(arrowstyle="->", color=BLUE))
         a.plot([-10, 0, 10], c1pts[q], "s--", color=GREEN, ms=6, label="Case 1 steady (C1-3, C1-1, C1-2)")
-        a.set_xlabel("flap angle δ, deg"); a.set_ylabel(dict(QTY)[q], fontsize=9); a.grid(alpha=0.3); a.legend(fontsize=7)
+        a.set_xlabel("flap angle δ, deg"); a.set_ylabel(dict(QTY)[q], fontsize="small"); a.grid(alpha=0.3); a.legend(fontsize="x-small")
     fig.suptitle("C2-2 hysteresis loops at 1P (CFD, integrated loads; arrow = direction of travel). "
-                 "Strip Cl–δ loop not available: flap-surface snapshots only every 45 steps", fontsize=10)
+                 "Strip Cl–δ loop not available: flap-surface snapshots only every 45 steps")
     cp.note(fig, cells, dt, nrev, extra); fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(os.path.join(OUT, "figures", "C2_hysteresis_%s.png" % RUN), dpi=300); plt.close(fig)
 
     # Theodorsen comparison
     kk = np.logspace(-3, 0, 200); tt = np.array([theodorsen(x)[0] for x in kk]); tc = np.array([theodorsen(x)[1] for x in kk])
-    fig, axs = plt.subplots(1, 2, figsize=(12, 4.6))
+    fig, axs = plt.subplots(1, 2, figsize=hs.fs(12, 4.6))
     axs[0].semilogx(kk, np.abs(tt), color="k", label="Theodorsen, flapped airfoil (total)")
     axs[0].semilogx(kk, np.abs(tc), color=GREY, ls="--", label="Theodorsen, circulatory part only")
     axs[1].semilogx(kk, np.degrees(np.angle(tt)), color="k", label="Theodorsen (total)")
@@ -193,12 +199,12 @@ def main():
         axs[1].plot(k, fr.phase_deg, sym, color=col, ms=8, label="CFD %s" % q)
     for a in axs:
         a.axvline(k, color=ORANGE, ls=":", lw=1); a.grid(alpha=0.3, which="both"); a.set_xlabel("reduced frequency k = ωb/W")
-        a.legend(fontsize=7)
+        a.legend(fontsize="x-small")
     axs[0].set_ylabel("amplitude ratio (1P gain / quasi-steady gain)"); axs[1].set_ylabel("phase vs δ, deg (− = lag)")
-    axs[0].set_title("Amplitude ratio at 1P (k = %.3f at r = %.3f m)" % (k, R_MID), fontsize=10)
-    axs[1].set_title("Phase at 1P", fontsize=10)
+    axs[0].set_title("Amplitude ratio at 1P (k = %.3f at r = %.3f m)" % (k, R_MID))
+    axs[1].set_title("Phase at 1P")
     fig.suptitle("C2-2 vs Theodorsen (2D thin airfoil, hinge x/c 0.794). CFD = rotor loads incl. 3D/wake effects; "
-                 "quasi-steady gain from Case 1 steady CFD", fontsize=10)
+                 "quasi-steady gain from Case 1 steady CFD")
     cp.note(fig, cells, dt, nrev, extra); fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(os.path.join(OUT, "figures", "C2_theodorsen_%s.png" % RUN), dpi=300); plt.close(fig)
 
     for f in ("C2_sine_fit_%s.csv" % RUN, "C2_timeseries_%s.csv" % RUN):
