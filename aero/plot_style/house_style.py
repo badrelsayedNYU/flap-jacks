@@ -3,9 +3,12 @@
 Base reference: AIAA journal figure guidelines (aiaa.org, "Guidelines for Journal Figures and
 Tables"): 3.25 in column width, lettering at least 8 pt at final size, lines at least 0.28 pt,
 line art at 600 dpi, uniform lettering across figures, SI or dual units, and no title inside the
-figure that repeats the caption. Colour rules, which AIAA leaves open, follow the Okabe-Ito
-colour-blind-safe palette for lines and perceptually uniform colormaps (viridis, cividis, RdBu)
-for fields; jet, rainbow, hsv and turbo are refused.
+figure that repeats the caption. Colour rules, which AIAA leaves open, follow Paul Tol's "muted"
+colour-blind-safe palette for lines (house default since 2026-12-17; TOL_MUTED / SERIES) and
+perceptually uniform colormaps (viridis, cividis, RdBu)
+for one-sided fields; Mach fields use the "thermal" map (mach_thermal) with a white M = 1 line
+(KEY_LINE) and the drawing style of shock-tube-solver's scripts/flow_field.py; other fields with a
+threshold (Cp, signed quantities) use the "sonic split" map (mach_split); jet, rainbow and hsv are refused.
 
 Usage
 -----
@@ -36,7 +39,24 @@ import matplotlib.pyplot as plt
 
 STYLE_FILE = Path(__file__).with_name("house.mplstyle")
 
-# Okabe & Ito (2008), "Color Universal Design"; also Wong, Nature Methods 8, 441 (2011).
+# Line/series colours: Paul Tol's "muted" qualitative scheme (personal.sron.nl/~pault, 2021),
+# distinct for the common colour-vision deficiencies and in print. SERIES is the default order
+# (also the matplotlib colour cycle in house.mplstyle): dark, saturated colours first; the light
+# sand and pale cyan last, for the 8th and 9th series only.
+TOL_MUTED = {
+    "indigo": "#332288",
+    "teal": "#44AA99",
+    "wine": "#882255",
+    "green": "#117733",
+    "rose": "#CC6677",
+    "olive": "#999933",
+    "purple": "#AA4499",
+    "cyan": "#88CCEE",
+    "sand": "#DDCC77",
+}
+SERIES = [TOL_MUTED[k] for k in ("indigo", "teal", "wine", "green", "rose", "olive", "purple", "cyan", "sand")]
+
+# Okabe & Ito (2008), "Color Universal Design". Former line default, kept so older scripts run.
 OKABE_ITO = {
     "black": "#000000",
     "orange": "#E69F00",
@@ -54,7 +74,7 @@ GREY = "#6E6E6E"                 # secondary annotations
 CMAP_SEQUENTIAL = "viridis"
 CMAP_SEQUENTIAL_CVD = "cividis"
 CMAP_DIVERGING = "RdBu_r"
-FORBIDDEN_CMAPS = {"jet", "rainbow", "hsv", "gist_rainbow", "turbo", "nipy_spectral", "gist_ncar"}
+FORBIDDEN_CMAPS = {"jet", "rainbow", "hsv", "gist_rainbow", "nipy_spectral", "gist_ncar"}
 
 
 @dataclass(frozen=True)
@@ -154,6 +174,69 @@ def cmap(name: str = CMAP_SEQUENTIAL):
         raise ValueError(f"colormap {name!r} is not perceptually uniform; use "
                          f"{CMAP_SEQUENTIAL!r}, {CMAP_SEQUENTIAL_CVD!r} or {CMAP_DIVERGING!r}")
     return mpl.colormaps[name]
+
+
+# Mach fields (house default since 2026-12-18): cmocean's "thermal" colours (Thyng et al., 2016), the
+# look of recent NASA Langley wake figures. Lightness rises steadily with Mach number, so brighter is
+# always faster, also in greyscale. The colours are spread unevenly: 40% of them sit below M = 1 (25%
+# if linear), so a slow wake is not one flat navy. The scale itself stays linear in M.
+THERMAL = ("#042333", "#13306D", "#403891", "#6B4596", "#90548B", "#B8627D", "#DE7065", "#F68F46", "#F9B641", "#E8FA5B")
+KEY_LINE = "white"     # M = 1 iso-line; always draw it, the map has no break there
+
+
+def mach_thermal(free_stream: float, n: int = 1024):
+    """Return (cmap, norm) for a Mach field on [0, free_stream]. Faster flow takes the top colour:
+    pass extend="max" to the colour bar if there is any."""
+    import numpy as np
+    from matplotlib.colors import LinearSegmentedColormap, Normalize
+    if free_stream <= 1:
+        raise ValueError("mach_thermal needs a supersonic free stream")
+    above = 1 + (free_stream - 1) * np.array([1 / 3, 2 / 3, 1])
+    t = np.interp(np.linspace(0, free_stream, n), [0, 0.3, 0.6, 1, *above], [0, 0.14, 0.27, 0.40, 0.62, 0.81, 1])
+    thermal = LinearSegmentedColormap.from_list("thermal", THERMAL, N=n)
+    return LinearSegmentedColormap.from_list("mach_thermal", thermal(t), N=n), Normalize(0, free_stream)
+
+
+# Other fields with a physical threshold (Cp about 0, signed quantities): the "sonic split" map B.
+# Blue below the threshold, cream to red above it, with a hard break at the threshold. Mach fields use
+# mach_thermal above; mach_split keeps its name so older scripts still run.
+SPLIT_SUB = ("#08306B", "#2F7EBC", "#A9D0EA")      # 0 -> threshold
+SPLIT_SUP = ("#FFF1C9", "#F6B48A", "#A50F15")      # threshold -> free stream -> max
+SPLIT_SUP_TOP = SPLIT_SUP[1]                        # free stream is always peach, also when it is the max
+
+
+def mach_split(vmax: float, free_stream: float | None = None, vmin: float = 0.0,
+               threshold: float = 1.0, n: int = 1024):
+    """Return (cmap, norm) for a Mach-type field on [vmin, vmax], split at `threshold`.
+
+    `free_stream` puts the calm peach tone at that value (default: middle of the supersonic range);
+    if it is at or near vmax (blunt bodies), the ramp ends at that same peach, so the free stream has
+    the same colour in every figure: cream just above M = 1, peach at the free stream, red only for
+    flow faster than the free stream.
+    """
+    from matplotlib.colors import LinearSegmentedColormap, Normalize, to_rgb
+    span = vmax - vmin
+    t = (threshold - vmin) / span
+    eps = 1e-6
+    sub = [(0.0, SPLIT_SUB[0]), (0.6 * t, SPLIT_SUB[1]), (t - eps, SPLIT_SUB[2])]
+    fs = free_stream if free_stream is not None else 0.5 * (threshold + vmax)
+    if fs >= vmax - 0.05 * span:
+        sup = [(t, SPLIT_SUP[0]), (1.0, SPLIT_SUP_TOP)]
+    else:
+        sup = [(t, SPLIT_SUP[0]), ((fs - vmin) / span, SPLIT_SUP[1]), (1.0, SPLIT_SUP[2])]
+    stops = [(x, to_rgb(c)) for x, c in sub + sup]
+    cm = LinearSegmentedColormap.from_list("mach_split", stops, N=n)
+    return cm, Normalize(vmin, vmax)
+
+
+# Key iso-line on the split map (stall boundary, zero crossing): bright cyan core on a black casing, so it
+# reads on both the dark and the light end of any colour map. Pair it with a direct text label.
+KEY_LINE_SPLIT = "#2EE6FF"
+
+
+def key_line(width: float = 1.2):
+    """Path effects for a key iso-line drawn with color=KEY_LINE_SPLIT and linewidth=width."""
+    return [pe.Stroke(linewidth=width + 1.5, foreground="black"), pe.Normal()]
 
 
 def halo(width: float = 2.5, color: str = "white"):
