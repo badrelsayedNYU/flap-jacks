@@ -32,6 +32,8 @@ The Fall 2026 [interim design report](reports/FlapJacks_Interim_Design_Report_20
 
 Analysis and CAD requests to the team's tool hubs (SolidWorks, ANSYS, MATLAB) run through GitHub issues and pull requests here; see [HUBS.md](HUBS.md).
 
+Analysis and CAD requests to the team's tool hubs (SolidWorks, ANSYS, MATLAB) run through GitHub issues and pull requests here; see [HUBS.md](HUBS.md).
+
 ## Results so far
 
 - **The flap has authority, but less at the rig.** At the 5 m/s design point it moves the root moment by 0.035 N·m per degree of flap (steady CFD), 3× what the original control model assumed, and 0.046 N·m/deg at the 1P frequency. At the rig's 3.32 m/s the CFD gain is 0.0151 N·m/deg at 352 rpm and 0.0126 at 320 rpm, scaling with dynamic pressure, and +10° flap costs only 3.4 % of power at 320 rpm ([Aerodynamics](aero/)). Both rig gains sit below the range the controller was checked over, so a controls re-run at the rig gain is next.
