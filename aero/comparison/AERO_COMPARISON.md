@@ -23,7 +23,7 @@ Every number is labelled CFD, BEM, XFOIL, UIUC (wind tunnel), hand calc or assum
   - Drag: CFD Cd 0.063, which is 2.2× XFOIL's 0.029 and close to the UIUC tunnel's 0.058 at Re 60k.
   - But the tunnel section at 60k also loses lift (Cl 0.53). The CFD keeps attached-flow lift and carries tunnel-level drag.
   - That combination explains why the CFD Cp (0.249) lies between BEM on XFOIL polars (0.391) and BEM on UIUC polars (0.151).
-  - The 8 Dec drag review (`results\review\R2_drag`) found that about half of the CFD section drag is numerical: no trailing-edge pressure recovery on the coarse chordwise mesh. So the CFD Cp is not a third independent estimate; it is a low-drag-accuracy one.
+  - The 8 Dec drag review (`results\review\R2_drag`) found that about half of the CFD section drag is numerical: no trailing-edge pressure recovery on the coarse chordwise mesh *(Withdrawn 10 Dec: the 2-D section CFD gives 1.1–1.2× XFOIL drag from 45 to 400 cells per side, so the chordwise mesh is an unlikely cause; see [`section2d/SECTION_2D_report.md`](../section2d/SECTION_2D_report.md).)* So the CFD Cp is not a third independent estimate; it is a low-drag-accuracy one.
 - **Power is therefore uncertain by more than 2×:** Cp 0.15–0.39 (BEM bounds) at D7. Only a rig measurement, or a better-resolved CFD mesh, will narrow it.
 - **Pitch response:** at +1.5° the CFD's ΔCt is 1.20× BEM's (−11.0 % against −9.2 %).
 - **The flap is stronger in CFD than in either lower-order model, and by consistent amounts.**
@@ -93,7 +93,7 @@ Section near α 4° (`section_r516.csv`):
 **Reading the tables:**
 - **Rotor power.** At 99k, the tunnel, XFOIL and the BEM input agree (Cl 0.84–0.85, Cd 0.021–0.029). At 60k the tunnel section is in a different flow state.
   - The rotor sits between: Re 35k–71k at D7.
-  - The CFD, with quiet inflow, gives the attached-flow lift and tunnel-like drag. Half of that drag is numerical (R2).
+  - The CFD, with quiet inflow, gives the attached-flow lift and tunnel-like drag. Half of that drag is numerical (R2) *(Withdrawn 10 Dec: the 2-D section CFD gives 1.1–1.2× XFOIL drag from 45 to 400 cells per side, so the chordwise mesh is an unlikely cause; see [`section2d/SECTION_2D_report.md`](../section2d/SECTION_2D_report.md).)*
   - So the three Cp values bracket the answer but do not settle it.
 - **Rotor thrust.** Lift is predicted consistently by the CFD, XFOIL and the BEM input (within 6 %), so Ct agrees within 10–12 % at TSR 5–7. The TSR 9 gap (1.20) grows with the CFD drag excess, as the Case 1 report found.
 - **Flap.** The CFD/BEM gain ratio (1.69) breaks into two parts:

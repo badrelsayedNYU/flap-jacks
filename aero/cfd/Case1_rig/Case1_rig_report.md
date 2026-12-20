@@ -39,6 +39,8 @@ Every number is labelled CFD, BEM or hand calc.
 | **Gain, mean (N·m/deg)** | **0.0151** | 0.0092 | 0.0354 | 0.0156 |
 | Power change at +10° | −9.6 % | −7.1 % | −10.8 % | |
 | Power change at −10° | −21.7 % | −5.8 % | −22.8 % | |
+
+*Note on power changes:* this table (and `data/C1R_gain_table.csv`) takes power from the final-iteration surface export of each run. The Case 1 report and `Critical_results_table.csv` use the mean of the last 500 iterations, which gives −9.1 % / −22.9 % for D7 at +10° / −10°; quote those for D7. The two differ because the D7 baseline torque still oscillates over a 4.8 % band in its last 500 iterations (`C1_integrated.csv`), so the rig-table power changes carry about ±2 points from the snapshot.
 | Hinge moment at +10° (aerodynamic) | −0.48 N·mm | | −1.10 N·mm | |
 
 **Flap authority, 320 rpm (TSR 6.36, controls test point), rig turbulence:**

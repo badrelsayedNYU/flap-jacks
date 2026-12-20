@@ -17,7 +17,8 @@ Case,Quantity,Value,Unit,Source,Target / reference,Pass/fail
 1,Peak torsion change with flap +10° / −10° (aero only),+38 / -37,%,CFD,≤ 10 %,FAIL
 1,"Root torsion change with flap +10° / −10°, absolute (aero only; added 7 Dec review)",-6.0 / +5.8,mN·m,CFD,"proposed |ΔT| ≤ 6 mN·m or twist ≤ 0.25° (CFD basis, 8 Dec); old 10 % = 1.56 mN·m",AT LIMIT (twist needs the structures lead's GJ)
 2,"Step response K, τ, τd (first-order + delay form)","0.0361, 0.02, 0.00","N·m/deg, ms, ms",CFD,"τ, τd below dt (0.63 ms)",—
-2,Lead-lag model: K_ss / gain at 1P / τ_f / τᵢ,0.0295 / 0.0407 / 0.4 / 147,"N·m/deg, N·m/deg, ms, ms",CFD,SIL 0.0115 N·m/deg,FLAG
+2,"Lead-lag model, C2-1 1.5-rev fit (superseded by the C2-1-long refit, next row): K_ss / gain at 1P / τ_f / τᵢ",0.0295 / 0.0407 / 0.4 / 147,"N·m/deg, N·m/deg, ms, ms",CFD,SIL 0.0115 N·m/deg,FLAG
+2,"Lead-lag model, C2-1-long 4-rev refit (use this): K_ss / gain at 1P / τ_f / τᵢ",0.0325 / 0.041 / 0.5 / 78,"N·m/deg, N·m/deg, ms, ms",CFD,SIL 0.0115 N·m/deg,FLAG
 2,Time to 63 % / 90 % (from ramp start),1.9 / 2.8,ms,CFD,1P period 113 ms,—
 2,Hinge moment peak / RMS (aero only),0.96 / 0.85,N·mm,CFD,"D131MW, arm ≥ 8.97 mm",—
 2,1P sinusoid ±10° (C2-2): M_oop gain / phase / amplitude ratio vs steady,0.0457 / -0.6 / 1.29,"N·m/deg, deg, —",CFD (steps 172–531; diverged at 532; collective flap),"Theodorsen 0.94 / -5.1° (hand calc, k = 0.035)",FLAG (4.0× SIL)

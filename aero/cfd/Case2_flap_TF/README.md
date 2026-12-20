@@ -10,6 +10,8 @@ Source: **CFD**, ANSYS Fluent (Student licence), coarse mesh (278,044 cells). UR
 | ΔM(s)/δ(s) = K·e^(−s·τd)/(τs + 1) (requested form) | K = 0.0361 N·m/deg, τ = 0.00002 s, τd = 0.00000 s | 0.903 |
 | ΔM(s)/δ(s) = K_ss·(1 + (1 + b)τᵢs)/((1 + τᵢs)(1 + τ_f s)) (recommended; fast lag + dynamic inflow) | K_ss = 0.0295 N·m/deg, b = 0.379 (initial gain 0.0407 N·m/deg), τ_f = 0.00042 s, τᵢ = 0.1474 s | 0.976 |
 
+> *Superseded:* the 4-revolution C2-1-long refit (8 Dec review, [`review-2026-12-08/REVIEW_RESPONSE.md`](../review-2026-12-08/REVIEW_RESPONSE.md)) gives K_ss = 0.0325 N·m/deg, 0.041 N·m/deg at 1P, τ_f = 0.5 ms, τᵢ = 78 ms (R² 0.973). Use those values; the 1.5-revolution fit below is kept as the original record (the 1P gain differs by only 1 %).
+
 **Step metrics:** t63 = 1.9 ms and t90 = 2.8 ms, both from the start of the ramp; overshoot 24.3 %.
 
 **Comparison of the gain:**

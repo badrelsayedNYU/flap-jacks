@@ -36,7 +36,7 @@ Every number below is taken from the reports in this folder and labelled with it
 - The gain scales with dynamic pressure: 0.43× the design-point value against a (3.32/5)² ratio of 0.44, and 0.83× from 352 to 320 rpm against (320/352.3)² = 0.83. So the lower Reynolds number and the rig turbulence barely change the flap's authority per unit dynamic pressure.
 - CFD/BEM stays at about 1.6×, as at the design point; the 2-D section CFD points to 3-D effects at the flap for that excess.
 - **Power cost:** at 320 rpm, +10° flap costs 3.4 % of power, inside the 5 % limit; −10° costs 17 %. At 352 rpm the costs are 9.6 % and 21.7 %.
-- **Rotor loads at 352 rpm:** Ct 0.888 and root moment 0.92 N·m per blade, within 0.4 % of BEM; Cp 0.20 against BEM's 0.36, the same power gap as at the design point. The rig turbulence costs 14 % of Cp but only 1 % of thrust and root moment.
+- **Rotor loads at 352 rpm:** root moment 0.92 N·m per blade, within 0.4 % of BEM (0.93 N·m); Ct 0.888, 17 % above BEM's 0.762; Cp 0.20 against BEM's 0.36, the same power gap as at the design point. The rig turbulence costs 14 % of Cp but only 1 % of thrust and root moment.
 - **For controls:** both rig gains sit below the 0.020–0.046 N·m/deg range the controller was checked over, and the 320 rpm SIL used the BEM gain (0.0079). A SIL re-run with 0.0126 is the next controls step ([Controls](../controls/)).
 - Report: [`cfd/Case1_rig/Case1_rig_report.md`](cfd/Case1_rig/Case1_rig_report.md).
 
@@ -135,7 +135,11 @@ Every number below is taken from the reports in this folder and labelled with it
 
 ## Running the scripts
 
-- **BEM:** `python flapjacks_bem.py --blade FlapJacks_blade_stations_from_qpr.csv --polar sd7062_re70k.pol`, run inside [`xfoil/1 - Inputs and code/`](xfoil/1%20-%20Inputs%20and%20code/), with the polars from `xfoil/2 - XFOIL polars/`. It needs NumPy, plus Matplotlib for plots.
+- **BEM:** run from [`xfoil/1 - Inputs and code/`](xfoil/1%20-%20Inputs%20and%20code/) (needs NumPy, plus Matplotlib for the plot):
+  - `python flapjacks_bem.py --blade FlapJacks_blade_stations_from_qpr.csv --polar "../2 - XFOIL polars/sd7062_re70k.pol"` reproduces [`bem/bem_70k_sweep.csv`](bem/bem_70k_sweep.csv) exactly (TSR 7: Cp 0.41478, Ct 0.85953). Add `--polar "../2 - XFOIL polars/sd7062_re50k.pol"` before the 70k polar to reproduce [`bem/bem_sweep.csv`](bem/bem_sweep.csv).
+  - The script defaults to the 30 Nov setup, 5.7 m/s. Add `--V 5` for the 5 m/s design point: with a single-Re polar, Cp and Ct are unchanged and only rpm, power and thrust scale.
+  - Outputs go to `bem_sweep.csv`, `bem_span_TSR7.csv` and `bem_cp_ct.png` in the current folder (`--out` sets the prefix).
+  - The design-point BEM values used against CFD (Cp 0.390, Ct 0.826) come from [`bem/scripts/bem_steps_1to3.py`](bem/scripts/bem_steps_1to3.py), which uses the local project paths below.
 - **XFOIL flap authority:** `python flap_authority_xfoil.py --xfoil path/to/xfoil.exe --airfoil sd7062.dat --re 50000 70000`. It writes `flap_results.csv` and the figures, and needs XFOIL 6.99 and NumPy.
 - **XFOIL and BEM studies (9 Dec):**
   - The scripts in `xfoil/scripts/`, `bem/scripts/` and `comparison/scripts/` were run from a local project folder (`C:\FlapJacks_CFD`, with XFOIL at `C:\XFOIL\xfoil.exe`) and use its paths.
