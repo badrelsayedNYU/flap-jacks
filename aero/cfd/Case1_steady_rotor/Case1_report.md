@@ -202,5 +202,5 @@ Original CFD numbers are unchanged. Text edits only, from the review follow-up (
 - §9: mesh-guidance hand calc (R2.3), the CFD-vs-rig inflow note (R3) and the absolute torsion numbers (R5) added.
 
 ## Revisions (8 Dec review follow-up)
-- §1 item 2: XFOIL 6.99 drag and the panel-app / XFOIL / CFD Cp overlay added (R2.1–2.2); the drag excess is called mostly numerical.
+- §1 item 2: XFOIL 6.99 drag and the panel-app / XFOIL / CFD Cp overlay added (R2.1–2.2); the drag excess is called mostly numerical *(Withdrawn 10 Dec: the 2-D section CFD gives 1.1–1.2× XFOIL drag from 45 to 400 cells per side, so the chordwise mesh is an unlikely cause; see [`section2d/SECTION_2D_report.md`](../../section2d/SECTION_2D_report.md).)*
 - §9: the torsion spec basis is CFD (8 Dec) and the proposed absolute limit is stated.

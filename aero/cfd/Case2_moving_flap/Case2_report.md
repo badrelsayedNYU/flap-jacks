@@ -3,6 +3,8 @@
 **Coarse mesh, Ansys Student licence (278,044 cells, dynamic-mesh flap).** Time step 2° of rotation = 0.628 ms at 530.5 rpm; C2-1: 1.69 revolutions in total, 1.53 after the ramp start; C2-2: 2.95 revolutions (steps 0–531). Uniform axial inflow (5 m/s, TSR 7), no tilt or shear. Hinge cove and flap-end gaps sealed (course-track deviation). Every number is **CFD** unless labelled otherwise.
 
 ## 1. Five-line summary
+> *Superseded:* the 4-revolution C2-1-long refit (8 Dec review, [`review-2026-12-08/REVIEW_RESPONSE.md`](../review-2026-12-08/REVIEW_RESPONSE.md)) gives K_ss = 0.0325 N·m/deg, 0.041 N·m/deg at 1P, τ_f = 0.5 ms, τᵢ = 78 ms (R² 0.973). Use those values; the 1.5-revolution fit in item 2, §6 and §7 is kept as the original record (the 1P gain differs by only 1 %).
+
 1. Flap step 0 → +10° in 3.1 ms (C2-1, CFD): the root out-of-plane moment rises with the flap. **t63 = 1.9 ms, t90 = 2.8 ms.** It peaks at **0.419 N·m** at 34 ms, then relaxes over about one revolution to 0.337 N·m (dynamic inflow; still drifting at the end).
 2. **Recommended transfer function (CFD):** ΔM/δ = K_ss·(1 + (1 + b)τᵢs)/((1 + τᵢs)(1 + τ_f s)), with K_ss = 0.0295 N·m/deg steady, 0.0407 N·m/deg at 1P and above, τ_f = 0.4 ms, τᵢ = 147 ms. That is 2.6–3.5× the SIL model's 0.0115 (assumed). **The direct 1P sinusoid (C2-2, ±10° at 8.84 Hz) gives 0.0457 N·m/deg at −0.6° phase: amplitude ratio 1.29 vs the steady slope, against Theodorsen's 0.94 / −5.1° (2D, k = 0.035). The rotor's dynamic inflow lifts the gain and cancels the 2D lag.** C2-2 diverged at step 532 of 540; the fit uses the last two clean cycles.
 3. **Requested first-order-plus-delay form (CFD):** K = 0.0361 N·m/deg, τ = 0.02 ms, τd = 0.00 ms. Both τ and τd are below the 0.63 ms time step, i.e. immediate at this resolution, and the form misses the overshoot.
@@ -62,7 +64,7 @@ Each run: 30 steps at δ 0, a ramp over 5 steps, then a hold at +10°. dt = 0.62
 - **Recommended model** (fast lag + dynamic-inflow lead-lag), K_ss·(1 + (1 + b)τᵢs)/((1 + τᵢs)(1 + τ_f s)):
   - **K_ss = 0.0295 N·m/deg steady** (extrapolated);
   - **initial gain K_ss(1 + b) = 0.0407 N·m/deg**;
-  - **τ_f = 0.4 ms, τᵢ = 147 ms** (≈ 1.3 rev; compare R/V = 126 ms);
+  - **τ_f = 0.4 ms, τᵢ = 147 ms** (≈ 1.3 rev; compare R/V = 126 ms); *superseded by the C2-1-long refit, τᵢ = 78 ms, K_ss = 0.0325 N·m/deg (see the note at the top)*;
   - R² 0.976. The residual is mostly the one-third-revolution wake dip.
 - **For the controller:**
   - The flap acts on the root moment within ≈ 3 ms. At 530.5 rpm, 1P is 8.84 Hz (113 ms period).
@@ -107,7 +109,7 @@ For the CAD lead and the electronics lead: divide by the D131 effective arm (min
 - Figures: `C2_sine_full_C2-2.png` (whole history), `C2_sine_response_C2-2.png` (fit window with the fit), `C2_hysteresis_C2-2.png`, `C2_theodorsen_C2-2.png`. Data: `C2_sine_fit_C2-2.csv`, `C2_sine_cycles_C2-2.csv`, `C2_theodorsen_C2-2.csv`, `C2_timeseries_C2-2.csv`, `C2_summary_C2-2.json`. Script: `scripts\case2_sine.py`.
 
 **5. For the controls lead** (`..\Case2_flap_TF\`):
-- Use the lead-lag model per blade: K_ss = 0.0295 N·m/deg steady, 0.0407 N·m/deg initial (high frequency, ≥ 1P), τ_f = 0.4 ms, τᵢ = 147 ms. The single-lag form gives τ ≈ 0 and τd ≈ 0 at this time step and misses the 24 % overshoot.
+- *(Superseded: use the C2-1-long values in the note at the top.)* Use the lead-lag model per blade: K_ss = 0.0295 N·m/deg steady, 0.0407 N·m/deg initial (high frequency, ≥ 1P), τ_f = 0.4 ms, τᵢ = 147 ms. The single-lag form gives τ ≈ 0 and τd ≈ 0 at this time step and misses the 24 % overshoot.
 - At 1P specifically, the direct sinusoid run (C2-2) gives **0.0457 N·m/deg with −0.6° phase**; use that number for 1P load control. The step model gives 0.0405 N·m/deg at 1P (11 % low).
 - The CFD gain is 2.6× (steady) to 4.0× (1P, C2-2) the SIL value of 0.0115 N·m/deg. Retune the SIL plant before trusting its loop gains.
 - ±10° is in the nonlinear range: Case 1 gives an 11 % asymmetry between the + and − sides (difference over the mean), and XFOIL shows the gain flattening below −5°.

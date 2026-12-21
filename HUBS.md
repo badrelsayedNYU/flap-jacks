@@ -1,6 +1,6 @@
 # Tool hubs: how work requests move through this repo
 
-The Flap Jacks main project coordinates three tool hubs, each a separate Claude project with access to one engineering tool:
+The Flap Jacks main project coordinates three tool hubs, each a separate workspace with access to one engineering tool:
 
 | Hub | Label | Typical work | Usual destination |
 |---|---|---|---|
