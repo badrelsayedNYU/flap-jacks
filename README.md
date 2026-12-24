@@ -4,8 +4,8 @@ A 1:100 model of the NREL 5-MW offshore reference rotor with **individual pitch 
 
 NYU Tandon senior design project, 2026–2027, by a team of five (mentor Prof. Iskender Sahin). Fall 2026 covered simulation and design; Spring 2027 covers fabrication and rig testing. This repository is the project's public home: each section below holds its owner's newest work, and anything not final is marked **in progress**.
 
-<img src="project/renders/R3_rotor_isometric.png" alt="R3 rotor, isometric view" width="70%"><br>
-<sub>The R3 rotor, rendered from Zezhong "John" An's CAD: 1.26 m diameter, SD7062 blades, pitch and flap servos at each blade root.</sub>
+<img src="project/renders/R9_rotor.png" alt="R9 rotor with spinner and blade covers" width="70%"><br>
+<sub>The R9 rotor (20 Dec 2026), CAD and render by Zezhong "John" An: 1.26 m diameter, SD7062 blades, pitch and flap servos at each blade root under a three-piece spinner. R9 is the newest design and is still in review; the results and reports in this repository are for the earlier R3 design.</sub>
 
 ## Team and sections
 

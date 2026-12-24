@@ -6,8 +6,8 @@ A 1:100 model of the NREL 5-MW offshore reference rotor that combines **individu
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="renders/R3_rotor_isometric.png" alt="R3 rotor isometric"><br><sub>R3 rotor, isometric view, rendered from Zezhong "John" An's R3 CAD.</sub></td>
-<td width="50%" valign="top"><img src="renders/R3_hub_isometric_closeup.png" alt="R3 hub close-up"><br><sub>Hub close-up: pitch servos, flap servos and pushrods at the blade roots.</sub></td>
+<td width="50%" valign="top"><img src="renders/R9_rotor.png" alt="R9 rotor with spinner and blade covers"><br><sub>R9 rotor (20 Dec 2026) with its spinner and blade covers on. CAD and render by Zezhong "John" An. R9 is the newest design, still in review; the results below are for the earlier R3 design.</sub></td>
+<td width="50%" valign="top"><img src="renders/R9_blade_root.png" alt="R9 blade root with the spinner removed"><br><sub>One R9 blade root with the spinner removed: the pitch servo and its linkage, and the flap servo in line with the blade.</sub></td>
 </tr>
 </table>
 
