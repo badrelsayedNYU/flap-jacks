@@ -29,7 +29,7 @@ Every number is labelled BEM, CFD, XFOIL, hand calc or assumed. Commands and che
   - 320 rpm: Cp 0.362, Ct 0.700.
 - **The section data is the largest uncertainty in Cp.** The XFOIL polars give 0.391 at D7, and the UIUC wind-tunnel SD7062 polars give **0.151**. The CFD's 0.249 lies between the two. At Re 60k, XFOIL over-predicts Cl by about 0.25 and gives half the measured drag (`xfoil\XFOIL_report.md` §2).
 - **Flap gain (BEM, flap at 73–91 % R):**
-  - D7: 0.021 N·m/deg against CFD's 0.0354, so **CFD is 1.7× BEM**. The gap is explained in §5 and nothing was tuned.
+  - D7: 0.021 N·m/deg against CFD's 0.0354, so CFD is 1.7× BEM as tabulated. The BEM gain is about the rotor axis and the CFD gain about r = 0.060 m; about r = 0.060 m the BEM gain is 0.0185, so **CFD is 1.9× BEM** (§5). The gap is explained in §5 and nothing was tuned.
   - RIG: 0.0090 at 350 rpm and 0.0079 at 320 rpm, close to the controls model's 0.0115 (assumed).
 - **1P/2P disturbance for the controls lead (BEM, unsteady, per blade):**
   - RIG at 320 rpm:
@@ -187,6 +187,8 @@ Root out-of-plane moment per blade; flap −10° to +10°; flap at 73–91 % R, 
 
 All values are BEM. For comparison:
 - CFD Case 1 steady at D7: 0.0354 N·m/deg, with 2.128 N·m at δ 0.
+  - The CFD moment is taken about r = 0.060 m on the pitch axis; the BEM moments in the table above are about the rotor axis. Moved to r = 0.060 m (M − 0.060 m × thrust per blade), the BEM mean at D7 is 1.941 N·m, 8.8 % below the CFD. At rig speed (3.32 m/s line-up, `bem_rig_lineup.csv`) BEM is 13.5 % below at 352 rpm and 13.7 % below at 320 rpm.
+  - The gains move the same way: gain about r = 0.060 m = gain about the axis − 0.060 m × thrust change per blade per degree (`bem_flap_sweep.csv`), a factor of 0.884 at all three points. That gives 0.0185 N·m/deg at D7 and 0.0079 and 0.0070 at 350 and 320 rpm, so the CFD's 0.0354 at D7 is 1.9× BEM, not 1.7×. (Notes added 25 Dec.)
 - The controls model: 0.0115 N·m/deg (assumed).
 
 **Why BEM is lower than CFD (0.021 against 0.035).** Comparing the load change along the span, dFn/dδ, between BEM and the CFD spanwise loads from C1-2 and C1-3 (`bem_vs_cfd_flap_spanwise.csv`):
@@ -284,7 +286,7 @@ No shed-wake lag (Theodorsen) and no dynamic stall, so the fast CFD lag (≈ 1 m
 | RIG 350 | 0.0091 | 0.55 | 251 | 0.0141 |
 | RIG 320 | 0.0080 | 0.40 | 230 | 0.0111 |
 
-These are BEM numbers with the BEM's 1.7× low steady flap gain (§5). Scaled to the CFD's frozen-wake level the D7 tilt plant is K_ss ≈ 0.021–0.029 N·m/deg. Only a full-rotor cyclic CFD run (C2-3) would pin this down; it stays an option, not a requirement, since both inflow models agree on the direction and the size.
+These are BEM numbers about the rotor axis, with the BEM's low steady flap gain (1.7× below the CFD as tabulated, 1.9× about a common point, §5). Scaled to the CFD's frozen-wake level the D7 tilt plant is K_ss ≈ 0.021–0.029 N·m/deg. Only a full-rotor cyclic CFD run (C2-3) would pin this down; it stays an option, not a requirement, since both inflow models agree on the direction and the size.
 
 ## 7. Checks
 | Check | Result |
@@ -294,7 +296,7 @@ These are BEM numbers with the BEM's 1.7× low steady flap gain (§5). Scaled to
 | Elements clamped in Re, D7 polar set / RIG rig set | Pass (0 / 0) |
 | Ct against CFD Case 1 (±15 %) | Pass at TSR 5 and 7; fail at TSR 9 (CFD/BEM 1.20) |
 | Cp against CFD Case 1 (±15 %) | **Fail** (0.41–0.77). The CFD lies between the XFOIL-polar and UIUC-polar BEM curves (§3). Not tuned |
-| Flap gain against CFD (±15 %) | **Fail: CFD is 1.7× BEM.** Explained in §5. Not tuned |
+| Flap gain against CFD (±15 %) | **Fail: CFD is 1.9× BEM** about a common point (1.7× as tabulated). Explained in §5. Not tuned |
 | ΔCt at +1.5° pitch against CFD | BEM −9.2 %, CFD −11.0 % (BEM's response is 84 % of the CFD's) |
 | Unsteady code against steady BEM and the earlier fan-wall check | Pass (§2) |
 | Flap model: constant flap in the unsteady code against the steady flap sweep (§5) | Pass (2.4691 vs 2.4663 N·m at +10°, D7) |

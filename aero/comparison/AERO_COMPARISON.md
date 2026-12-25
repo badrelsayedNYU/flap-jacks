@@ -27,7 +27,7 @@ Every number is labelled CFD, BEM, XFOIL, UIUC (wind tunnel), hand calc or assum
 - **Power is therefore uncertain by more than 2×:** Cp 0.15–0.39 (BEM bounds) at D7. Only a rig measurement, or a better-resolved CFD mesh, will narrow it.
 - **Pitch response:** at +1.5° the CFD's ΔCt is 1.20× BEM's (−11.0 % against −9.2 %).
 - **The flap is stronger in CFD than in either lower-order model, and by consistent amounts.**
-  - Root-moment gain (CFD/BEM): 1.69 overall and 1.60 on the flap span itself; the remaining 23 % of the CFD gain comes from outside the flap span.
+  - Root-moment gain (CFD/BEM): 1.92 overall about r = 0.060 m (1.69 with the BEM moment about the rotor axis, as in the table below), and 1.60 in section load on the flap span itself; the remaining 23 % of the CFD gain comes from outside the flap span.
   - Hinge moment (CFD / XFOIL hand calc): 2.71 at δ 0 and 2.61 at δ +10°. The section Cp ratio over the flap is the same, 2.6.
   - All of these say the CFD puts more load on the aft chord, and more change in load per degree of flap, than XFOIL's 2D viscous solution does.
 
@@ -71,7 +71,7 @@ CFD / lower-order model at D7 (`aero_comparison.csv`):
 | Ct, TSR 9 | 1.129 | BEM, XFOIL polars | 0.943 | 1.20 | Fail |
 | Ct, TSR 7 | 0.901 | BEM, UIUC polars | 0.640 | 1.41 | Fail |
 | ΔCt at +1.5° pitch, % | −11.0 | BEM, XFOIL polars | −9.2 | 1.20 | Fail |
-| Flap root-moment gain, N·m/deg | 0.0354 | BEM, XFOIL flapped polars | 0.0209 | 1.69 | Fail |
+| Flap root-moment gain, N·m/deg | 0.0354 | BEM, XFOIL flapped polars | 0.0209 about the rotor axis (0.0185 about r = 0.060 m, as the CFD) | 1.69 (1.92 about r = 0.060 m) | Fail |
 | On-flap dFn/dδ, N/m/deg (mean) | 0.597 | BEM, XFOIL flapped polars | 0.373 | 1.60 | Fail |
 | Hinge moment, δ 0, N·mm | 0.476 | XFOIL Ch with BEM W (hand calc) | 0.175 | 2.71 | Fail |
 | Hinge moment, δ +10°, N·mm | 1.099 | XFOIL Ch with BEM W (hand calc) | 0.422 | 2.61 | Fail |
@@ -96,7 +96,7 @@ Section near α 4° (`section_r516.csv`):
   - The CFD, with quiet inflow, gives the attached-flow lift and tunnel-like drag. Half of that drag is numerical (R2) *(Withdrawn 10 Dec: the 2-D section CFD gives 1.1–1.2× XFOIL drag from 45 to 400 cells per side, so the chordwise mesh is an unlikely cause; see [`section2d/SECTION_2D_report.md`](../section2d/SECTION_2D_report.md).)*
   - So the three Cp values bracket the answer but do not settle it.
 - **Rotor thrust.** Lift is predicted consistently by the CFD, XFOIL and the BEM input (within 6 %), so Ct agrees within 10–12 % at TSR 5–7. The TSR 9 gap (1.20) grows with the CFD drag excess, as the Case 1 report found.
-- **Flap.** The CFD/BEM gain ratio (1.69) breaks into two parts:
+- **Flap.** The CFD/BEM gain ratio (1.92 about r = 0.060 m; 1.69 as tabulated) breaks into two parts:
   - the on-flap section response, 1.60, which the XFOIL hinge-moment comparison independently puts at 2.6× in aft loading;
   - the spill outside the flap span, which BEM cannot model.
   - Neither part is a BEM bug.
@@ -113,11 +113,11 @@ Figure: `comparison\results\figures\aero_comparison.png`:
 ## 4. Which number to use (by consumer)
 | Consumer | Quantity | Use | Range to carry |
 |---|---|---|---|
-| Controls lead | Flap gain at D7 | CFD 0.035 N·m/deg steady (0.041–0.046 at 1P, CFD Case 2) | BEM 0.021 as the lower bound |
-| Controls lead | Flap gain at RIG | BEM 0.009 (350 rpm), 0.008 (320 rpm), steady | CFD scaled to rig speed: 0.019 collective, 0.012 cyclic at 1P (CFD Summary, model-scaled) |
+| Controls lead | Flap gain at D7 | CFD 0.035 N·m/deg steady (0.041–0.046 at 1P, CFD Case 2) | BEM as the lower bound: 0.0185 about r = 0.060 m, as the CFD (0.021 about the rotor axis) |
+| Controls lead | Flap gain at RIG | BEM 0.009 (350 rpm), 0.008 (320 rpm), steady, about the rotor axis (0.008 and 0.007 about r = 0.060 m) | CFD scaled to rig speed: 0.019 collective, 0.012 cyclic at 1P (CFD Summary, model-scaled) |
 | Controls lead | 1P/2P disturbance on the rig | BEM unsteady: fan wall 1P 0.015–0.019, 2P 0.018–0.024, 4P 0.06–0.075 N·m | Turbulence adds about 0.02–0.03 N·m at 1P and 2P (assumed length scale) |
 | CAD and electronics leads | Hinge moment for servo sizing | CFD Case 2 peak 0.96 N·mm (aerodynamic only) | XFOIL hand calc 0.42 N·mm at +10° as the lower bound. Size on the CFD value plus margin |
-| Structures lead | Root moment, mean | CFD 2.13 N·m and BEM 2.25 N·m at D7 (within 6 %) | Unsteady swing from BEM: up to 1.76 N·m peak-to-peak (D7, turbulence) |
+| Structures lead | Root moment, mean | CFD 2.13 N·m at D7, about r = 0.060 m on the pitch axis. BEM is 1.94 N·m about the same point, 9 % lower (2.25 N·m about the rotor axis) | Unsteady swing from BEM: up to 1.76 N·m peak-to-peak (D7, turbulence) |
 | Rig and project | Power, Cp at D7 | No single value. BEM range 0.15–0.39; CFD 0.25 (coarse mesh) | Decided by the rig test |
 
 ## 5. Checks
@@ -153,9 +153,11 @@ Case 1 was re-run at the fan-wall speed, 3.32 m/s, with the rig's inlet turbulen
 | 352.3 rpm (TSR 7), flap 0 unless stated | CFD rig | BEM rig (Ncrit 1) |
 |---|---|---|
 | Cp / Ct | 0.201 / 0.888 | 0.364 / 0.762 |
-| Root out-of-plane moment per blade | 0.924 N·m | 0.927 N·m |
-| Flap gain, mean | 0.0151 N·m/deg | 0.0092 N·m/deg |
-| Flap gain at 320 rpm (TSR 6.36) | 0.0126 N·m/deg | 0.0079 N·m/deg |
+| Root out-of-plane moment per blade, about r = 0.060 m | 0.924 N·m | 0.799 N·m (0.927 about the rotor axis) |
+| Flap gain, mean, about r = 0.060 m | 0.0151 N·m/deg | 0.0082 N·m/deg (0.0092 about the rotor axis) |
+| Flap gain at 320 rpm (TSR 6.36), about r = 0.060 m | 0.0126 N·m/deg | 0.0070 N·m/deg (0.0079 about the rotor axis) |
 
-The pattern is the same as at the design point: thrust and root moment agree, power does not, and the flap is about 1.6× stronger in CFD than in BEM.
+The pattern is the same as at the design point: BEM is low on thrust and root moment by a similar amount (14 % here, 9 to 10 % at the design point), power does not agree, and the flap is 1.8 to 1.9× stronger in CFD than in BEM.
+
+*Corrected 25 Dec:* earlier versions of this page said the mean root moment agreed within 6 % at the design point and showed 0.924 against 0.927 N·m at rig speed. Those compared the CFD moment about r = 0.060 m with the BEM moment about the rotor axis. The BEM values here are moved to r = 0.060 m (moment about the axis − 0.060 m × thrust per blade). The flap gains move the same way (× 0.884, from the thrust change in `../bem/results/bem_flap_sweep.csv`), so the CFD/BEM gain ratio is 1.8 to 1.9×, not 1.6 to 1.7×. `results/aero_comparison.csv` and the comparison figure still hold the 1.69 ratio.
 

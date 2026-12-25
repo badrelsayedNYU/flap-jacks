@@ -70,7 +70,7 @@ Data: `results\data\sec2d_summary.csv`, `xfoil_points.csv`, `sec2d_cp_<run>.csv`
 
 ## 2. What it says about the three 3-D CFD gaps
 
-The 3-D CFD (Case 1, coarse mesh) gave a section drag 2.2× XFOIL's, a flap gain 1.7× the BEM's (on-flap section response 1.6×), and a hinge moment 2.6–2.7× the XFOIL hand calc. The open question was how much of each is the mesh.
+The 3-D CFD (Case 1, coarse mesh) gave a section drag 2.2× XFOIL's, a flap gain 1.7× the BEM's (1.9× with both moments about r = 0.060 m; on-flap section response 1.6×), and a hinge moment 2.6–2.7× the XFOIL hand calc. The open question was how much of each is the mesh.
 
 | Gap | 3-D CFD vs XFOIL/BEM | 2-D CFD vs XFOIL | 2-D mesh effect (45 → 400 per side) |
 |---|---|---|---|
