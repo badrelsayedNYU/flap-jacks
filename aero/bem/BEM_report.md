@@ -187,6 +187,7 @@ Root out-of-plane moment per blade; flap −10° to +10°; flap at 73–91 % R, 
 
 All values are BEM. For comparison:
 - CFD Case 1 steady at D7: 0.0354 N·m/deg, with 2.128 N·m at δ 0.
+  - The CFD moment is taken about r = 0.060 m on the pitch axis; the BEM moments in the table above are about the rotor axis. Moved to r = 0.060 m (M − 0.060 m × thrust per blade), the BEM mean at D7 is 1.941 N·m, 8.8 % below the CFD. At rig speed (3.32 m/s line-up, `bem_rig_lineup.csv`) BEM is 13.5 % below at 352 rpm and 13.7 % below at 320 rpm. (Note added 25 Dec.)
 - The controls model: 0.0115 N·m/deg (assumed).
 
 **Why BEM is lower than CFD (0.021 against 0.035).** Comparing the load change along the span, dFn/dδ, between BEM and the CFD spanwise loads from C1-2 and C1-3 (`bem_vs_cfd_flap_spanwise.csv`):

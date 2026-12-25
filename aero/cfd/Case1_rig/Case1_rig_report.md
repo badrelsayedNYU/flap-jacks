@@ -28,7 +28,7 @@ Every number is labelled CFD, BEM or hand calc.
 |---|---|---|---|---|
 | Cp | 0.201 | 0.234 | 0.364 | 0.250 |
 | Ct | 0.888 | 0.897 | 0.762 | 0.903 |
-| Root out-of-plane moment per blade | 0.924 N·m | 0.932 N·m | 0.927 N·m | 2.128 N·m |
+| Root out-of-plane moment per blade, about r = 0.060 m | 0.924 N·m | 0.932 N·m | 0.799 N·m (0.927 about the rotor axis) | 2.128 N·m |
 
 **Flap authority, 352.3 rpm, rig turbulence:**
 
@@ -48,7 +48,7 @@ Every number is labelled CFD, BEM or hand calc.
 | | CFD rig (C1R-4/5/6) | BEM rig (Ncrit 1) |
 |---|---|---|
 | Cp / Ct, flap 0 | 0.230 / 0.817 | 0.362 / 0.696 |
-| Root out-of-plane moment, flap 0 | 0.843 N·m | 0.845 N·m |
+| Root out-of-plane moment, flap 0, about r = 0.060 m | 0.843 N·m | 0.727 N·m (0.845 about the rotor axis) |
 | Gain, + side (N·m/deg) | 0.0122 | 0.0073 |
 | Gain, − side (N·m/deg) | 0.0130 | 0.0086 |
 | **Gain, mean (N·m/deg)** | **0.0126** | 0.0079 |
@@ -63,7 +63,8 @@ Data: [`data/C1R_runs.csv`](data/C1R_runs.csv), [`C1R_gain_table.csv`](data/C1R_
 - **The CFD flap gain at the rig is 0.0151 N·m/deg.** That is 0.43× the D7 value, almost exactly the dynamic-pressure ratio (3.32/5)² = 0.44.
   - The lower Re and the rig turbulence barely change the flap's authority per unit dynamic pressure.
   - The CFD/BEM ratio stays at 1.6×, as at D7. The 2-D section CFD ([`section2d/SECTION_2D_report.md`](../../section2d/SECTION_2D_report.md)) puts that excess in 3-D effects at the flap, not in the airfoil.
-- **Thrust and root moment agree with BEM.** Ct is within 17 % (check: 25 %) and the root moment within 0.4 %.
+- **BEM is low on thrust and root moment by about the same amount.** CFD Ct is 17 % above BEM (check: 25 %), so BEM is 14 % below the CFD. About the same point, r = 0.060 m, the BEM root moment is 13.5 % below the CFD at 352 rpm and 13.7 % below at 320 rpm.
+  - *Corrected 25 Dec:* this line used to say the root moment was within 0.4 % of BEM. That compared the CFD moment about r = 0.060 m on the pitch axis with the BEM moment about the rotor axis. The BEM values above are moved to r = 0.060 m (moment about the axis − 0.060 m × thrust per blade). The BEM flap gains in this report and in `data/C1R_gain_table.csv` are still about the rotor axis.
 - **Power does not agree with BEM** (Cp 0.20 against 0.36), the same pattern as at D7.
 - **Reynolds number vs turbulence (C1-1 → C1R-0 → C1R-1):**
   - Going from Re 70k to 46k in quiet inflow costs 6 % of Cp and 1 % of Ct.
