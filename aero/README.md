@@ -32,9 +32,9 @@ Every number below is taken from the reports in this folder and labelled with it
 **Rotor performance (Case 1).** At TSR 7 the CFD gives Cp 0.249 and Ct 0.901, against BEM's 0.390 and 0.826. The Cp shortfall is outboard pressure drag. A fully turbulent run changes Cp by only +3 %, so the laminar separation bubble that Transition SST predicts is not the cause. In the 8 Dec review, XFOIL gave section drag of Cd 0.029–0.044 at the CFD section angles, against the CFD's 0.062–0.076. The 8 Dec review first blamed the coarse chordwise mesh (33–56 cells on the suction side), but the 10 Dec 2-D section check makes that unlikely: in 2-D the same airfoil gives 1.1–1.2× XFOIL drag from 45 to 400 cells per side, against 2.2× backed out of the 3-D run. So 3-D flow over the blade (flap ends, tip and root) is the likely contributor, along with the section back-out; a 3-D mesh-sensitivity check, which the Student cell cap doesn't allow, would confirm it. The CFD is used for differences between runs, with BEM alongside for absolute performance.
 
 **Flap authority at rig speed (Case 1 rig, 10–11 Dec).** The fan wall gives 3.32 m/s, not 5 m/s, so Case 1 was re-run at the rig operating point with the rig's inlet turbulence:
-- **Flap gain: 0.0151 N·m/deg at 352.3 rpm and 0.0126 N·m/deg at 320 rpm (CFD).** BEM gives 0.0092 and 0.0079, and a hand calc (design-point gain × dynamic-pressure ratio) gives 0.0156.
+- **Flap gain: 0.0151 N·m/deg at 352.3 rpm and 0.0126 N·m/deg at 320 rpm (CFD).** BEM gives 0.0082 and 0.0070 about the same point, r = 0.060 m (0.0092 and 0.0079 about the rotor axis), and a hand calc (design-point gain × dynamic-pressure ratio) gives 0.0156.
 - The gain scales with dynamic pressure: 0.43× the design-point value against a (3.32/5)² ratio of 0.44, and 0.83× from 352 to 320 rpm against (320/352.3)² = 0.83. So the lower Reynolds number and the rig turbulence barely change the flap's authority per unit dynamic pressure.
-- CFD/BEM stays at about 1.6×, as at the design point; the 2-D section CFD points to 3-D effects at the flap for that excess.
+- CFD/BEM is 1.8 to 1.9× on that common point, against 1.9× at the design point; the 2-D section CFD points to 3-D effects at the flap for that excess.
 - **Power cost:** at 320 rpm, +10° flap costs 3.4 % of power, inside the 5 % limit; −10° costs 17 %. At 352 rpm the costs are 9.6 % and 21.7 %.
 - **Rotor loads at 352 rpm:** root moment 0.923 N·m per blade about r = 0.060 m; BEM gives 0.799 N·m about the same point, 13.5 % lower (0.927 N·m is the BEM moment about the rotor axis); Ct 0.888, 17 % above BEM's 0.762; Cp 0.20 against BEM's 0.36, the same power gap as at the design point. The rig turbulence costs 14 % of Cp but only 1 % of thrust and root moment.
 - **For controls:** both rig gains sit below the 0.020–0.046 N·m/deg range the controller was checked over, and the 320 rpm SIL used the BEM gain (0.0079). A SIL re-run with 0.0126 is the next controls step ([Controls](../controls/)).
@@ -54,7 +54,7 @@ Every number below is taken from the reports in this folder and labelled with it
 - **Thrust agrees, power does not.** CFD/BEM Ct is 1.10–1.12 at TSR 5–7; CFD/BEM Cp is 0.41–0.77.
 - **Why:** at the flap mid-span section, the CFD has XFOIL's lift (Cl 0.888 against 0.835) but wind-tunnel-level drag (Cd 0.063, against 0.029 from XFOIL and 0.058 from the tunnel at Re 60k). That puts its Cp between the two BEM curves.
 - **The flap is consistently stronger in CFD:**
-  - root-moment gain 1.69× BEM, of which 1.60× is on the flap span itself; BEM cannot model the load that spills past the flap ends;
+  - root-moment gain 1.9× BEM about r = 0.060 m (1.69× with the BEM moment about the rotor axis); the section load on the flap span itself responds 1.60× more strongly; BEM cannot model the load that spills past the flap ends;
   - hinge moment 2.6–2.7× XFOIL.
 - Write-up: [`comparison/AERO_COMPARISON.md`](comparison/AERO_COMPARISON.md).
 
