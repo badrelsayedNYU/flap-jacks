@@ -222,17 +222,26 @@ def main():
     pd.set_option("display.width", 250); pd.set_option("display.max_colwidth", 40)
     print(H.drop(columns=["source", "method"]).round(4).to_string())
 
-    fig, ax = plt.subplots(1, 3, figsize=hs.fs(15, 4.4), sharey=False)
+    # plain names in one legend under the panels: legends inside covered the fan-wall and yaw 20 curves
+    NAMES = {"uniform": "uniform inflow", "shear 0.2": "wind shear, exponent 0.2", "yaw 10": "yaw 10°", "yaw 20": "yaw 20°",
+             "fan wall C5-b-hi": "fan-wall inflow (from the fan-wall CFD)"}
+    STYLE = dict(zip(NAMES, zip(hs.SERIES, ("-", "--", "-.", ":", "-"))))
+    TITLES = {"D7": "Design point", "RIG350": "Rig, tip-speed ratio 7", "RIG320": "Rig, tip-speed ratio 6.4"}
+    fig, ax = plt.subplots(1, 3, figsize=hs.fs(12, 4.6), sharey=False)
     for a_, opn in zip(ax, OPS):
         for (o, cname), (ps, m) in az_plot.items():
             if o == opn:
-                srt = np.argsort(ps); a_.plot(ps[srt], m[srt], label=cname)
-        a_.set_title(opn); a_.set_xlabel("blade azimuth ψ, deg (0 = up)"); a_.grid(alpha=0.3); a_.legend(fontsize="x-small")
-    ax[0].set_ylabel("root out-of-plane moment, blade 1, N·m")
-    fig.suptitle("Unsteady BEM: root M_oop over one revolution (BEM, Øye dynamic inflow)")
-    fig.text(0.01, 0.01, "BEM, CFD blade, ρ 1.225; shear exponent 0.2 (assumed); fan wall = CFD Case 5 C5-b-hi at 1.5 m "
+                srt = np.argsort(ps); col, ls = STYLE[cname]
+                a_.plot(ps[srt], m[srt], ls, color=col, label=NAMES[cname])
+        a_.set_title("%s\n%.1f m/s, %.0f rpm" % (TITLES[opn], OPS[opn]["V"], OPS[opn]["rpm"]))
+        a_.set_xlabel("blade azimuth ψ, deg (0 = up)"); a_.set_xticks([0, 90, 180, 270, 360]); a_.grid(alpha=0.3)
+    ax[0].set_ylabel("blade root out-of-plane moment, N·m")
+    h, lab = ax[-1].get_legend_handles_labels()
+    fig.legend(h, lab, loc="lower center", bbox_to_anchor=(0.5, 0.05), ncol=5, fontsize="small")
+    fig.suptitle("Unsteady BEM: blade root out-of-plane moment over one revolution")
+    fig.text(0.01, 0.01, "BEM with Øye dynamic inflow, CFD blade, ρ 1.225; shear exponent 0.2 (assumed); fan wall = CFD Case 5 at 1.5 m "
              "(coarse mesh, Student licence). No tower, no dynamic stall.", fontsize="x-small", style="italic")
-    fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(os.path.join(RES, "figures", "bem_unsteady_azimuth.png"), dpi=300); plt.close(fig)
+    fig.tight_layout(rect=(0, 0.11, 1, 1)); fig.savefig(os.path.join(RES, "figures", "bem_unsteady_azimuth.png"), dpi=300); plt.close(fig)
 
     fig, ax = plt.subplots(figsize=hs.fs(7.5, 4.5))
     for opn, (x, P) in spec_plot.items():
