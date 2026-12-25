@@ -81,12 +81,14 @@ def main():
         a_.plot(out.TSR, out["%s_BEM_XFOIL" % y], "-", color="#0072B2", label="BEM, XFOIL polars (Ncrit 5, 30k–85k)")
         a_.plot(out.TSR, out["%s_BEM_UIUC" % y], "-", color="#D55E00", label="BEM, UIUC wind-tunnel polars (60k + 99k)")
         a_.plot(cfd.TSR_BEM, cfd["%s_CFD" % y], "ks", ms=7, label="CFD Case 1 (coarse mesh, Student licence)")
-        a_.set_xlabel("TSR"); a_.set_ylabel(y); a_.grid(alpha=0.3); a_.legend(fontsize="x-small")
+        a_.set_xlabel("TSR"); a_.set_ylabel(y); a_.grid(alpha=0.3)
     ax[0].axhline(0.30, color="#009E73", ls=":", lw=0.8); ax[1].axhspan(0.692, 0.846, color="#009E73", alpha=0.08)
+    # one legend under both panels: inside, it covered the end of the wind-tunnel curve
+    fig.legend(*ax[0].get_legend_handles_labels(), loc="lower center", bbox_to_anchor=(0.5, 0.045), ncol=3, fontsize="small")
     fig.suptitle("BEM sensitivity to section data at D7: XFOIL vs UIUC wind-tunnel SD7062 polars (BEM)")
     fig.text(0.01, 0.01, "BEM flapjacks_bem.py, CFD blade, ρ 1.225, 5 m/s. UIUC Low-Speed Airfoil Tests Vol. 3 (Selig et al. 1996), "
              "SD7062 (B) clean; 60k polar used below 60k.", fontsize="x-small", style="italic")
-    fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig(os.path.join(RES, "figures", "bem_uiuc_sensitivity.png"), dpi=300)
+    fig.tight_layout(rect=(0, 0.1, 1, 1)); fig.savefig(os.path.join(RES, "figures", "bem_uiuc_sensitivity.png"), dpi=300)
     plt.close(fig)
 
 

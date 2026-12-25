@@ -84,8 +84,8 @@ Every number below is taken from the reports in this folder and labelled with it
 <td width="50%" valign="top"><img src="cfd/Presentation_figures/08_C1_spanwise_vs_BEM.png" alt="Spanwise loads, CFD vs BEM"><br><sub>Case 1 spanwise loads, CFD vs BEM.</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="cfd/Presentation_figures/11_C1_cp_ct_vs_tsr.png" alt="Cp and Ct vs TSR"><br><sub>Cp and Ct against tip-speed ratio. The CFD/BEM Cp ratio falls from 0.73 to 0.44 between TSR 5 and 9, as excess profile drag would cause.</sub></td>
-<td width="50%" valign="top"><img src="cfd/Presentation_figures/10_C2_step_fit.png" alt="Flap step response"><br><sub>Case 2: root-moment response to a 0→10° flap step, with the two transfer-function fits.</sub></td>
+<td width="50%" valign="top"><img src="cfd/Presentation_figures/11_C1_cp_ct_vs_tsr.png" alt="Cp and Ct vs TSR"><br><sub>Cp and Ct against tip-speed ratio. The CFD/BEM Cp ratio falls from 0.73 to 0.44 between TSR 5 and 9, as excess profile drag would cause. The BEM here is the 5 m/s rerun used in the Case 1 report; the comparison figure at the bottom of this table uses BEM case E, which gives 0.77 to 0.41.</sub></td>
+<td width="50%" valign="top"><img src="cfd/review-2026-12-08/C2-1-long/figures/C2_step_fit_long.png" alt="Flap step response"><br><sub>Case 2: root-moment response to a 0→10° flap step over 4 revolutions, with the two transfer-function fits. The lead-lag fit gives 0.0325 N·m/deg steady and τᵢ = 78 ms.</sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="cfd/Presentation_figures/12_C2_theodorsen_C2-2.png" alt="1P sinusoid vs Theodorsen"><br><sub>Case 2: 1P flap sinusoid compared with Theodorsen's 2D theory.</sub></td>
@@ -97,7 +97,7 @@ Every number below is taken from the reports in this folder and labelled with it
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="xfoil/results/figures/validation_uiuc.png" alt="XFOIL vs UIUC wind tunnel"><br><sub>XFOIL against the UIUC wind-tunnel SD7062 data at Re 60k and 100k.</sub></td>
-<td width="50%" valign="top"><img src="bem/results/figures/bem_uiuc_sensitivity.png" alt="BEM with XFOIL vs UIUC polars"><br><sub>BEM Cp and Ct with XFOIL polars and with wind-tunnel polars. CFD Case 1 lies between them.</sub></td>
+<td width="50%" valign="top"><img src="bem/results/figures/bem_uiuc_sensitivity.png" alt="BEM with XFOIL vs UIUC polars"><br><sub>BEM Cp and Ct with XFOIL polars and with wind-tunnel polars. CFD Case 1 Cp lies between them at TSR 5 and 7 and below both at TSR 9; CFD Ct is above both.</sub></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="bem/results/figures/bem_unsteady_azimuth.png" alt="Unsteady BEM root moment vs azimuth"><br><sub>Unsteady BEM: root moment against azimuth for shear, yaw and the fan-wall inflow.</sub></td>

@@ -120,7 +120,7 @@ STY = {"CFD C1-1 back-out, Re 70k": ("s", "k"),
 for r in sec.itertuples():
     m, c = STY[r.label]
     b.scatter(r.Cd, r.Cl, marker=m, color=c, s=60, zorder=3, edgecolor="k", linewidth=0.4, label=r.label)
-b.legend(loc="center right", bbox_to_anchor=(1.0, 0.58), fontsize="small")
+b.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=2, fontsize="small")   # below the axes: inside, it hid two points
 b.set_xlabel("Cd"); b.set_ylabel("Cl")
 b.set_xlim(0, 0.1); b.set_ylim(0.45, 0.95); b.grid(alpha=0.3)
 b.set_title("(b) SD7062 section, alpha about 4 deg, r 0.516 m")

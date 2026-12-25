@@ -215,27 +215,30 @@ def main():
 
     # ---- figures
     R = {r["run"]: r for r in res}
-    fig, ax = plt.subplots(1, 3, figsize=hs.fs(15, 4.6), sharey=True)
+    # stacked panels with one legend in plain names (three side by side were too small at README width)
+    fig, ax = plt.subplots(3, 1, figsize=hs.fs(8, 10.5), sharex=True, sharey=True)
     for a_, shp in zip(ax, ("00", "p10", "m10")):
-        for rn, col in (("R70_%s_fine" % ("f" + shp), "#0072B2"), ("R70_f00_coarse" if shp == "00" else "", "#7fa7d6"),
-                        ("R47_%s_fine" % ("f" + shp), "#E69F00")):
+        for rn, col, name in (("R70_%s_fine" % ("f" + shp), "#0072B2", "2-D CFD, Re 70k, fine mesh"),
+                              ("R70_f00_coarse" if shp == "00" else "", "#7fa7d6", "2-D CFD, Re 70k, coarse mesh (flap 0° only)"),
+                              ("R47_%s_fine" % ("f" + shp), "#E69F00", "2-D CFD, Re 47k, fine mesh")):
             if rn in R and "_cp" in R[rn]:
-                a_.plot(*R[rn]["_cp"], color=col, lw=1.2, label="CFD 2-D %s" % rn)
+                a_.plot(*R[rn]["_cp"], color=col, lw=1.2, label=name)
         for n_, ls in ((9.0, "--"), (1.2, ":")):
             f = os.path.join(DATA, "xfoil_cp_%s_70k_n%g.csv" % (shp, n_))
             if os.path.exists(f):
-                d = pd.read_csv(f); a_.plot(d.x, d.Cp, ls, color="k", lw=0.9, label="XFOIL Re 70k Ncrit %g" % n_)
+                d = pd.read_csv(f); a_.plot(d.x, d.Cp, ls, color="k", lw=0.9, label="XFOIL, Re 70k, Ncrit %g" % n_)
         f = os.path.join(C1, "C1_surface_cp_%s_r516.csv" % C1_RUN[shp])
         if os.path.exists(f):
             d = pd.read_csv(f)
-            a_.plot(d.x_over_c, d.Cp_upper, "o", ms=3, color="#D55E00", label="CFD 3-D %s, r 0.516 m" % C1_RUN[shp])
+            a_.plot(d.x_over_c, d.Cp_upper, "o", ms=3, color="#D55E00", label="3-D rotor CFD at r = 0.516 m (filled: upper, open: lower)")
             a_.plot(d.x_over_c, d.Cp_lower, "o", ms=3, color="#D55E00", mfc="none")
         a_.axvline(HINGE_X, color="0.6", lw=0.6, ls=":")
-        a_.set_title("flap %+.0f°" % DELTA[shp]); a_.set_xlabel("x/c"); a_.grid(alpha=0.3)
-        a_.legend(fontsize="x-small")
-    ax[0].invert_yaxis(); ax[0].set_ylabel("Cp")
+        a_.set_title("flap %+.0f°" % DELTA[shp]); a_.grid(alpha=0.3); a_.set_ylabel("Cp")
+    ax[0].invert_yaxis(); ax[-1].set_xlabel("x/c (dotted line: flap hinge)")
+    h, lab = ax[0].get_legend_handles_labels()
+    fig.legend(h, lab, loc="lower center", ncol=2, fontsize="small")
     fig.suptitle("SD7062 at r 0.516 m, α 4.09°: time-averaged 2-D CFD vs XFOIL vs 3-D CFD")
-    fig.tight_layout(); fig.savefig(os.path.join(FIG, "sec2d_cp.png"), dpi=300); plt.close(fig)
+    fig.tight_layout(rect=(0, 0.075, 1, 1)); fig.savefig(os.path.join(FIG, "sec2d_cp.png"), dpi=300); plt.close(fig)
 
     fig, ax = plt.subplots(figsize=hs.fs(8, 4.2))
     for rn, col in (("R70_f00_coarse", "#7fa7d6"), ("R70_f00_fine", "#0072B2"), ("R70_f00_xfine", "#0b2e59"),
