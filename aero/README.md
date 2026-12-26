@@ -7,7 +7,8 @@ ANSYS Fluent CFD, XFOIL and blade-element momentum (BEM) analysis of a 1:100-sca
 
 > **Status (11 Dec 2026):** fall results complete, including the CFD re-run at the rig operating point (3.32 m/s, 320 and 352 rpm, rig turbulence). **Next:** a 1P flap sine at rig speed, and the spring rig test.
 
-![Suction-side wall shear on the CFD blade](cfd/Presentation_figures/09_C1_wallshear_C1-1_suction.png)
+<img src="figures/showcase/blade_surface_pressure.png" alt="Pressure coefficient on both sides of the blade and at four radii" width="100%"><br>
+<sub>Surface pressure on the blade from the 3-D rotor CFD (Case 1, 5 m/s, 530.5 rpm, flap 0°).</sub>
 
 ## What was simulated
 
@@ -78,7 +79,17 @@ Every number below is taken from the reports in this folder and labelled with it
 
 ## Figures
 
+<img src="figures/showcase/flap_authority_and_step.png" alt="Flap authority and flap step response" width="100%"><br>
+<sub>a) Change in root moment with flap angle: CFD (about r = 0.060 m), BEM (about the rotor axis) and the gain first assumed. b) Response to a 0→10° flap step. Both at 5 m/s, 530.5 rpm.</sub>
+
+<img src="figures/showcase/fan_wall_wind_speed.png" alt="Wind speed behind the fan wall, from the side and at the rotor plane" width="100%"><br>
+<sub>Case 5, best 3 × 3 option: axial wind speed from the side and at the rotor plane, 1.5 m from the flow straightener. White: rotor positions. Dotted: wall outline. Dashed: the core within ±10 % of the mean. The nine fan jets have not yet merged.</sub>
+
 <table>
+<tr>
+<td width="50%" valign="top"><img src="cfd/Presentation_figures/09_C1_wallshear_C1-1_suction.png" alt="Suction-side wall shear on the CFD blade"><br><sub>Case 1: wall-shear direction on the suction side. Orange marks reversed flow, 24 % of the suction-side faces.</sub></td>
+<td width="50%" valign="top"><img src="figures/flow-separation/6_separation_model_vs_full_scale.png" alt="Flow separation at model and full scale"><br><sub>SD7062 at α = 4° from the <a href="https://github.com/badrelsayedNYU/vortex-panel-solver">panel solver</a>: the flow separates at model scale (a) and stays attached at full scale (b). Layer thickness is drawn 2×; the hatched wake is a sketch.</sub></td>
+</tr>
 <tr>
 <td width="50%" valign="top"><img src="cfd/Presentation_figures/03_C1_model_BC.png" alt="Case 1 model"><br><sub>Case 1 domain: 120° periodic sector, rotating frame, velocity inlet 2D upstream and pressure outlet 5D downstream.</sub></td>
 <td width="50%" valign="top"><img src="cfd/Presentation_figures/08_C1_spanwise_vs_BEM.png" alt="Spanwise loads, CFD vs BEM"><br><sub>Case 1 spanwise loads, CFD vs BEM.</sub></td>
@@ -92,7 +103,7 @@ Every number below is taken from the reports in this folder and labelled with it
 <td width="50%" valign="top"><img src="xfoil/flap-authority/flap_authority.png" alt="XFOIL flap authority"><br><sub>XFOIL: SD7062 lift vs flap angle, viscous (Re 50k, 70k) and inviscid.</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="cfd/Presentation_figures/07_C5_U_rotorplane_C5-b-hi_1p5m.png" alt="Fan wall velocity at the rotor plane"><br><sub>Case 5: axial velocity at the rotor plane, 1.5 m from the flow straightener. The nine fan jets have not yet merged.</sub></td>
+<td width="50%" valign="top"><img src="cfd/Presentation_figures/02_C5_model_BC.png" alt="Case 5 fan wall model"><br><sub>Case 5 domain: the 3 × 3 fan wall from the side and from the front.</sub></td>
 <td width="50%" valign="top"><img src="cfd/review-2026-12-08/R2_drag/figures/R2_cp_overlay_r516.png" alt="Cp overlay CFD vs XFOIL vs panel"><br><sub>8 Dec review: section Cp at r = 516 mm from the CFD, XFOIL and a panel method. The CFD does not recover pressure at the trailing edge.</sub></td>
 </tr>
 <tr>
@@ -125,6 +136,7 @@ Every number below is taken from the reports in this folder and labelled with it
 | [`cfd/review-2026-12-08/`](cfd/review-2026-12-08/) | Follow-up review (`REVIEW_RESPONSE.md`): laminar bubble (R1), drag vs XFOIL and mesh resolution (R2), inflow turbulence (R3), collective vs cyclic flap plant (R4), specs (R5), rig (R6), C2-2 divergence (R7), longer C2-1 run |
 | [`cfd/scripts/`](cfd/scripts/) | PyFluent scripts for meshing, solving and post-processing, plus figure scripts |
 | [`cfd/Presentation_figures/`](cfd/Presentation_figures/) | Summary figures |
+| [`figures/`](figures/) | Showcase figures for the front page, and the SD7062 and flow-separation figures |
 | [`xfoil/`](xfoil/) | SD7062 inputs, XFOIL polars, BEM code and results, run logs, and the flap authority script |
 | [`xfoil/flap-authority/`](xfoil/flap-authority/) | Flap authority report (PDF), results CSV and figures |
 | [`bem/`](bem/) | Rotor performance report (PDF) and Cp/Ct sweeps (30 Nov) |

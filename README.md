@@ -7,6 +7,43 @@ NYU Tandon senior design project, 2026–2027, by a team of five (mentor Prof. I
 <img src="project/renders/R9_rotor.png" alt="R9 rotor with spinner and blade covers" width="70%"><br>
 <sub>The R9 rotor (20 Dec 2026), CAD and render by Zezhong "John" An: 1.26 m diameter, SD7062 blades, pitch and flap servos at each blade root under a three-piece spinner. R9 is the newest design and is still in review; the results and reports in this repository are for the earlier R3 design.</sub>
 
+## Gallery
+
+**The rotor** · CAD and renders by Zezhong "John" An ([more](cad/))
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="project/renders/R9_blade_root.png" alt="R9 blade root with the spinner removed"><br><sub>R9 blade root with the spinner off: the pitch servo and its linkage, and the flap servo in line with the blade.</sub></td>
+<td width="50%" valign="top"><img src="cad/figures/R9_flap_drive_couplings.png" alt="R9 flap drive couplings"><br><sub>R9 flap drive: two flexible couplings and a bearing block lead the shaft to the flap (green).</sub></td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><img src="cad/figures/R9_flap_drive_covers_removed.png" alt="R9 blade with the flap drive covers lifted off"><br><sub>R9 blade with the covers lifted off the flap drive. R9 is in review.</sub></td>
+</tr>
+</table>
+
+**Aerodynamics** · CFD by Badr Elsayed ([more](aero/))
+
+<img src="aero/figures/showcase/blade_surface_pressure.png" alt="Pressure coefficient on both sides of the blade and at four radii" width="100%"><br>
+<sub>Surface pressure on the blade from the 3-D rotor CFD at the design point (5 m/s, 530.5 rpm, flap at 0°). The outlined patch near the tip is the flap.</sub>
+
+<img src="aero/figures/showcase/flap_authority_and_step.png" alt="Flap authority and flap step response" width="100%"><br>
+<sub>What the flap does at the design point. a) Its steady effect on the blade-root moment, 3× the gain first assumed. b) How fast the moment responds when the flap moves. Gains at the slower test rig are lower (see <a href="#results-so-far">Results</a>).</sub>
+
+<img src="aero/figures/showcase/fan_wall_wind_speed.png" alt="Wind speed behind the fan wall, from the side and at the rotor plane" width="100%"><br>
+<sub>Test rig CFD: a 3 × 3 box-fan wall, assumed fan curves. a) Side view, with two possible rotor positions as white lines. b) The rotor plane 1.5 m from the flow straightener, with the rotor as the white circle. The mean over the rotor is 3.3 m/s.</sub>
+
+**Controls and structures** · controller and modal analysis by Simon Song ([more](controls/)), stress analysis by Carl Lin ([more](structures/))
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="controls/sil/root_moment_on_off.png" alt="Root moment with the flap controller off and on"><br><sub>Flap controller off and on in simulation at 320 rpm, with a synthetic load. The 25.5 % cut uses the CFD flap model with its gain scaled to rig speed; with the lower BEM gains the cut is smaller.</sub></td>
+<td width="50%" valign="top"><img src="controls/case4-modal/Case4_Campbell_test_band_318-371rpm.png" alt="Campbell diagram"><br><sub>Campbell diagram: the rotor's natural frequencies against speed, used to pick a safe test speed.</sub></td>
+</tr>
+<tr>
+<td colspan="2" valign="top"><img src="structures/figures/root_hardware_vm_720rpm.png" alt="Von Mises stress in the root hardware"><br><sub>Von Mises stress (MPa) in the root hardware at 720 rpm, each part on its own scale. In progress: the carrier bracket peak is not mesh-converged yet.</sub></td>
+</tr>
+</table>
+
 ## Team and sections
 
 Each team member's work has its own section, credited at the top of that section.
