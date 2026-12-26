@@ -1,4 +1,6 @@
-# Reports
+# Reports and papers
+
+## Term reports
 
 *Whole-team reports for the Fall 2026 term. Each report credits every member's sections inside it; the discipline work behind them is in [Aerodynamics](../aero/) (Badr Elsayed), [Structures](../structures/) (Carl Lin), [Controls](../controls/) (Simon Song), [CAD](../cad/) (Zezhong "John" An) and [Integration, electronics and BOM](../integration/) (Tyler Morris).*
 
@@ -6,6 +8,12 @@
 |---|---|---|---|---|
 | [Interim Design Report](FlapJacks_Interim_Design_Report_2026-12-13.pdf) | ME-UY 4103 Senior Design I, Section A (Prof. Haverkamp), Team A03; mentor Prof. Iskender Sahin | Dec 13, 2026 | Badr Elsayed, Tyler Morris, Simon Song, Carl Lin, Zezhong (John) An | 12 |
 | [CFD and Finite-Element Analysis, Final Project Report](FlapJacks_FEM_Final_Report_2026-12-15.pdf) | ME-UY 4214 Finite Element Design, Modeling and Analysis (Prof. Dzung Dinh Luong), Group 7 | Dec 15, 2026 | Badr Elsayed, Tyler Morris, Simon Song, Carl Lin, Zezhong (John) An | 18 |
+
+## Conference papers
+
+| Paper | Venue | Status | Authors | Pages |
+|---|---|---|---|---|
+| [Laminar Flow Separation on a 1:100 Smart-Rotor Model of the NREL 5-MW Offshore Wind Turbine: Low-Reynolds-Number Effects and Their Absence at Full Scale](OMAE2027-207553_Accepted_Abstract.pdf) (abstract) | ASME OMAE 2027, The Hague, paper no. OMAE2027-207553 | Abstract accepted Nov 26, 2026. The full paper has not yet been peer reviewed or published. | Badr Elsayed-Gowayed, Nicholas DiZinno, Iskender Sahin (New York University) | 1 |
 
 ## Interim Design Report (Senior Design I)
 
@@ -30,6 +38,6 @@ The native ANSYS files for all five cases were submitted with the report and are
 
 ## Notes on these copies
 
-- Both PDFs are the submitted versions. Team members' email addresses were removed from the title blocks.
-- In the interim report, the text of Appendix F (an accepted conference abstract whose full paper is still in preparation) and one phrase in the Appendix G AI-use log were removed. Nothing else was changed.
+- Both term reports are the submitted versions. Team members' email addresses were removed from the title blocks.
+- In the interim report, the text of Appendix F (the accepted conference abstract, now listed under [Conference papers](#conference-papers)) and one phrase in the Appendix G AI-use log were removed. Nothing else was changed.
 - Both reports disclose their use of an AI assistant, as the courses require.
